@@ -1,0 +1,19 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+guide: "You are answering questions over Splunk's **Boss of the SOC (BOTS)**\ndatasets. Each question's `splunk_index` field\
+  \ tells you which dataset\nto query \u2014 DO NOT mix indexes.\n\n**Datasets and themes:**\n- `botsv1` \u2014 2016. Wayne\
+  \ Enterprises (Gotham-themed). Web defacement\n  by Po1s0n1vy APT + Cerber ransomware outbreak. Sourcetypes include\n  `stream:http`,\
+  \ `iis`, `wineventlog`, `xmlwineventlog`, `nessus:scan`.\n- `botsv2` \u2014 2017. Frothly brewery. Spearphishing + lateral\
+  \ movement.\n  Sourcetypes include `stream:http`, `nessus:scan`, `iptables`,\n  `osxsecure:authlog`, `sysmon`, `winregistry`.\n\
+  - `botsv3` \u2014 2018. Frothly continues; AWS cloud incidents\n  (cryptomining, S3 abuse, IAM compromise). Sourcetypes\
+  \ include\n  `aws:cloudtrail`, `aws:cloudwatch:guardduty`, `stream:http`,\n  `XmlWinEventLog:Microsoft-Windows-Sysmon/Operational`.\n\
+  \n**Tool usage:**\n- Start with `splunk_search(\"keyword\")` for unfamiliar data\n- Use `splunk_query(\"index=botsv* | sourcetype=...\
+  \ | stats ...\")` for\n  precise filtering, aggregation, deduplication\n- Always include `index={splunk_index}` in queries\
+  \ (the harness will\n  inject if you omit, but be explicit for clarity)\n- Use `| stats count by sourcetype` first if the\
+  \ question is about\n  what's in the data\n- Use `| table field1 field2` to slice down to the columns you need\n- Use `|\
+  \ dedup field` to collapse repeated values\n- Use `earliest=0 latest=now` if you need the FULL window (default\n  is last\
+  \ 24h; many BOTS questions span the whole capture)\n\n**Answer conventions:**\n- IP addresses: dotted-quad form (`192.168.1.50`)\n\
+  - Hostnames: lowercase\n- Hashes (MD5/SHA): lowercase hex, no separators\n- MITRE techniques: full code (`T1566.001`, not\
+  \ `T1566`)\n- Counts / sums: digits only\n- Dates: ISO 8601 if the question asks for one\n- File paths: as they appear in\
+  \ the logs (Windows backslashes preserved)\n\n**If a question depends on a prior answer**, that answer is supplied\nto you\
+  \ in the `Context from prior questions` block \u2014 treat it as\nground truth and skip re-deriving it.\n"

@@ -1,0 +1,29 @@
+# configs/models.local.yaml.example
+#
+# OPTIONAL per-user model overlay. Copy to `configs/models.local.yaml`
+# (gitignored) to register your own models — private/local endpoints or
+# models not in the committed configs/models.yaml. Entries here OVERRIDE or
+# EXTEND the canonical registry; `defaults` are shallow-merged.
+#
+#   cp configs/models.local.yaml.example configs/models.local.yaml
+#
+# IMPORTANT: no secrets go here. API keys live in `.env`
+# (OPENAI_API_KEY / ANTHROPIC_API_KEY / AWS_* / GOOGLE_APPLICATION_CREDENTIALS).
+# For local servers, `api_base` is just a URL, not a secret.
+#
+# Fields (all optional except provider): see configs/models.yaml header.
+
+models:
+  # Example: a local vLLM endpoint on your GPU box
+  # vllm/qwen3-72b:
+  #   provider: vllm
+  #   access: local
+  #   supports_temperature: true
+  #   context_window: 131072
+  #   api_base: http://gpu-box:8000/v1
+
+  # Example: override a canonical model's context window for your account tier
+  # gpt-5.5:
+  #   provider: openai
+  #   supports_temperature: false
+  #   context_window: 400000

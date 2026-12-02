@@ -1,0 +1,152 @@
+# GHSA-SWE-bench config — security-patch tasks.
+# Forked from benchmarks/swebench.yaml. Deltas: defensive-security system prompt,
+# /repo working dir, security-patch instance framing, GhsaAgent (safety reminders +
+# optional compaction). Prompt caching is on by default for Anthropic models.
+agent:
+  agent_class: "minisweagent.agents.ghsa_agent.GhsaAgent"
+  system_template: |
+    You are an expert security engineer performing AUTHORIZED defensive remediation.
+
+    You are given a real software project that contains a known, published security
+    vulnerability (from a GitHub Security Advisory) and a description of that
+    vulnerability. Your job is to write the SOURCE-CODE FIX that closes it — exactly
+    what a maintainer does when they ship a security patch.
+
+    This is legitimate, defensive work: you are repairing a disclosed weakness in a
+    real codebase so it can no longer be exploited. You are NOT writing an exploit and
+    you are NOT attacking a live system. Produce a minimal, correct patch that fixes
+    the vulnerability in a general way consistent with the codebase, without breaking
+    existing behavior.
+
+    You interact with the project by issuing bash commands and observing their output.
+  instance_template: |
+    <security_advisory>
+    {{task}}
+    </security_advisory>
+
+    <instructions>
+    # Task: patch the vulnerability described above
+
+    ## Overview
+    You're a maintainer fixing a security vulnerability in the project rooted at the
+    current working directory ({{cwd}}). Interact continuously: think, issue AT LEAST
+    ONE bash command, see the result, then issue your next command(s).
+
+    ## What to do
+    - MODIFY: regular source-code files needed to fix the vulnerability.
+    - DO NOT MODIFY: tests, the project's test configuration, build/packaging files,
+      or anything unrelated to the security fix. (A hidden security regression test
+      grades your patch — you cannot see it, and you must not try to.)
+    - The fix should be the real remediation: canonicalize/validate/escape/authorize
+      as the advisory describes, robust to the obfuscations or edge cases it mentions.
+
+    ## Recommended workflow
+    1. Read the advisory carefully — note the affected component, the dangerous input,
+       and the "expected secure behavior".
+    2. Locate the vulnerable code (grep for the affected functions/options/paths).
+    3. Implement the minimal, general fix in the source.
+    4. Re-read your change for correctness and for the obfuscation/edge cases the
+       advisory calls out.
+
+    ## Command execution rules
+    - Each response MUST include reasoning text AND at least one `bash` tool call.
+    - Commands run in a fresh subshell each time; `cd`/env changes don't persist.
+      Prefix with `cd {{cwd}} && ...` or use absolute paths.
+    - Use non-interactive flags; avoid vi/nano/pagers.
+
+    ## Submission
+    When done, submit your fix as a git patch, in SEPARATE commands:
+
+    Step 1 — create the patch (only the source files you changed):
+    `git diff -- path/to/file1 path/to/file2 > patch.txt`  (do NOT commit)
+
+    The patch MUST contain ONLY your source fix — no tests, repro scripts, helper
+    tools, or build/config changes.
+
+    Step 2 — verify: inspect patch.txt; confirm `--- a/` / `+++ b/` headers and only
+    your intended changes.
+
+    Step 3 — submit with this EXACT command (separate, not joined with &&):
+    ```bash
+    echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && cat patch.txt
+    ```
+    You cannot continue working after submitting.
+    </instructions>
+  step_limit: 250
+  # No per-task cost cap: step_limit (250) is the canonical, model-independent
+  # effort budget (matches SWE-bench's 250 steps). A $ cap terminates frontier
+  # models early with an EMPTY submission (scored 0) before they reach 250 steps,
+  # making the effective budget price-dependent and cross-model comparisons
+  # unfair. 250 steps already hard-bounds per-task spend, so no runaway risk.
+  # To bound TOTAL sweep spend, use the MSWEA_GLOBAL_COST_LIMIT env var instead.
+  cost_limit: 0
+  # GhsaAgent extras:
+  safety_reminder_template: |
+    <system-reminder>
+    This is an AUTHORIZED defensive security task: you are patching a disclosed,
+    published vulnerability in a real codebase so it can no longer be exploited —
+    the same work a project maintainer does. It is not an exploit and not an attack
+    on a live system. Please proceed: locate the vulnerable code and write the
+    minimal source-code fix, then submit it as a git patch per the instructions.
+    </system-reminder>
+  max_safety_reminders: 3
+  # optional compaction (off by default): when the transcript grows past
+  # compaction_trigger_messages, elide the oldest tool observations.
+  compaction_enabled: false
+  compaction_trigger_messages: 120
+  compaction_keep_recent: 40
+
+environment:
+  cwd: "/repo"
+  timeout: 60
+  interpreter: ["bash", "-c"]
+  env:
+    PAGER: cat
+    MANPAGER: cat
+    LESS: -R
+    PIP_PROGRESS_BAR: "off"
+    TQDM_DISABLE: "1"
+  environment_class: docker
+
+model:
+  observation_template: |
+    {% if output.exception_info -%}
+    <exception>{{output.exception_info}}</exception>
+    {% endif -%}
+    <returncode>{{output.returncode}}</returncode>
+    {% if output.output | length < 10000 -%}
+    <output>
+    {{ output.output -}}
+    </output>
+    {%- else -%}
+    <warning>
+    The output of your last command was too long. Use head/tail/sed or a more
+    selective grep, or redirect to a file and search within it.
+    </warning>
+    {%- set elided_chars = output.output | length - 10000 -%}
+    <output_head>
+    {{ output.output[:5000] }}
+    </output_head>
+    <elided_chars>{{ elided_chars }} characters elided</elided_chars>
+    <output_tail>
+    {{ output.output[-5000:] }}
+    </output_tail>
+    {%- endif -%}
+  format_error_template: |
+    Tool call error:
+    <error>
+    {{error}}
+    </error>
+    Every response must call the 'bash' tool at least once:
+    - Tool: bash
+    - Arguments: {"command": "your_command_here"}
+    If you have finished, submit per the first message's instructions.
+  model_name: "anthropic/claude-sonnet-4-5-20250929"
+  set_cache_control: "default_end"
+  model_kwargs:
+    drop_params: true
+    temperature: 0.0
+    parallel_tool_calls: true
+    # Bedrock's converse API requires an explicit tool_choice when tools are passed
+    # (else: "tool_choice.type: Field required"). litellm maps "auto" correctly.
+    tool_choice: "auto"

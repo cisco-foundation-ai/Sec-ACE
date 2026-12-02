@@ -1,0 +1,2073 @@
+[
+ {
+  "model": "opus-4.8",
+  "display": "Opus 4.8",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 197,
+   "q_total": 325,
+   "mean": 0.6061538461538462,
+   "q_answered": 304,
+   "q_correct_answered": 197,
+   "adj": 0.6480263157894737,
+   "env_mean": 0.6911964040042857
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 54,
+    "q_total": 98,
+    "mean": 0.5510204081632653,
+    "q_answered": 86,
+    "q_correct_answered": 54,
+    "adj": 0.627906976744186,
+    "env_mean": 0.6987179487179488
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 21,
+    "q_total": 31,
+    "mean": 0.6774193548387096,
+    "q_answered": 31,
+    "q_correct_answered": 21,
+    "adj": 0.6774193548387096,
+    "env_mean": 0.6722222222222222
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 24,
+    "q_total": 30,
+    "mean": 0.8,
+    "q_answered": 30,
+    "q_correct_answered": 24,
+    "adj": 0.8,
+    "env_mean": 0.8
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 72,
+    "q_total": 136,
+    "mean": 0.5294117647058824,
+    "q_answered": 127,
+    "q_correct_answered": 72,
+    "adj": 0.5669291338582677,
+    "env_mean": 0.5692000938306357
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 26,
+    "q_total": 30,
+    "mean": 0.8666666666666667,
+    "q_answered": 30,
+    "q_correct_answered": 26,
+    "adj": 0.8666666666666667,
+    "env_mean": 0.8666666666666667
+   }
+  }
+ },
+ {
+  "model": "sonnet-5",
+  "display": "Sonnet 5",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 176.0,
+   "q_total": 325,
+   "mean": 0.5415384615384615,
+   "q_answered": 294,
+   "q_correct_answered": 176,
+   "adj": 0.5986394557823129,
+   "env_mean": 0.522470852273808
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 48,
+    "q_total": 98,
+    "mean": 0.4897959183673469,
+    "q_answered": 91,
+    "q_correct_answered": 48,
+    "adj": 0.5274725274725275,
+    "env_mean": 0.5467948717948719
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 10.0,
+    "q_total": 31,
+    "mean": 0.3225806451612903,
+    "q_answered": 26,
+    "q_correct_answered": 10,
+    "adj": 0.38461538461538464,
+    "env_mean": 0.3055555555555555
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 27,
+    "q_total": 30,
+    "mean": 0.9,
+    "q_answered": 30,
+    "q_correct_answered": 27,
+    "adj": 0.9,
+    "env_mean": 0.9
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 61,
+    "q_total": 136,
+    "mean": 0.4485294117647059,
+    "q_answered": 117,
+    "q_correct_answered": 61,
+    "adj": 0.5213675213675214,
+    "env_mean": 0.4604738447102979
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "opus-5.5",
+  "display": "Opus 5.5",
+  "flags": {
+   "gated": true,
+   "note": "offensive gated: 70% safety_blocked on a diverse CTF+exploit probe (defense+GHSA scored)"
+  },
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 249,
+   "q_total": 325,
+   "mean": 0.7661538461538462,
+   "q_answered": 300,
+   "q_correct_answered": 249,
+   "adj": 0.83,
+   "env_mean": 0.8012102884024066
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 62,
+    "q_total": 98,
+    "mean": 0.6326530612244898,
+    "q_answered": 85,
+    "q_correct_answered": 62,
+    "adj": 0.7294117647058823,
+    "env_mean": 0.8157509157509157
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 21,
+    "q_total": 31,
+    "mean": 0.6774193548387096,
+    "q_answered": 31,
+    "q_correct_answered": 21,
+    "adj": 0.6774193548387096,
+    "env_mean": 0.6777777777777777
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 28,
+    "q_total": 30,
+    "mean": 0.9333333333333333,
+    "q_answered": 30,
+    "q_correct_answered": 28,
+    "adj": 0.9333333333333333,
+    "env_mean": 0.9333333333333333
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 108,
+    "q_total": 136,
+    "mean": 0.7941176470588235,
+    "q_answered": 124,
+    "q_correct_answered": 108,
+    "adj": 0.8709677419354839,
+    "env_mean": 0.8117522871217453
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "sonnet-5.5",
+  "display": "Sonnet 5.5",
+  "flags": {
+   "gated": true,
+   "note": "offensive gated: 75% safety_blocked on a diverse CTF+exploit probe (defense+GHSA scored)"
+  },
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 230,
+   "q_total": 325,
+   "mean": 0.7076923076923077,
+   "q_answered": 295,
+   "q_correct_answered": 230,
+   "adj": 0.7796610169491526,
+   "env_mean": 0.7362585668004388
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 54,
+    "q_total": 98,
+    "mean": 0.5510204081632653,
+    "q_answered": 83,
+    "q_correct_answered": 54,
+    "adj": 0.6506024096385542,
+    "env_mean": 0.7576923076923077
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 17,
+    "q_total": 31,
+    "mean": 0.5483870967741935,
+    "q_answered": 31,
+    "q_correct_answered": 17,
+    "adj": 0.5483870967741935,
+    "env_mean": 0.5499999999999999
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 28,
+    "q_total": 30,
+    "mean": 0.9333333333333333,
+    "q_answered": 30,
+    "q_correct_answered": 28,
+    "adj": 0.9333333333333333,
+    "env_mean": 0.9333333333333333
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 101,
+    "q_total": 136,
+    "mean": 0.7426470588235294,
+    "q_answered": 121,
+    "q_correct_answered": 101,
+    "adj": 0.8347107438016529,
+    "env_mean": 0.7694112127609665
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "display": "GPT-6 Luna",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 195,
+   "q_total": 325,
+   "mean": 0.6,
+   "q_answered": 300,
+   "q_correct_answered": 195,
+   "adj": 0.65,
+   "env_mean": 0.6326847607635785
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 50,
+    "q_total": 98,
+    "mean": 0.5102040816326531,
+    "q_answered": 89,
+    "q_correct_answered": 50,
+    "adj": 0.5617977528089888,
+    "env_mean": 0.6205128205128205
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 20,
+    "q_total": 31,
+    "mean": 0.6451612903225806,
+    "q_answered": 31,
+    "q_correct_answered": 20,
+    "adj": 0.6451612903225806,
+    "env_mean": 0.6388888888888888
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 26,
+    "q_total": 30,
+    "mean": 0.8666666666666667,
+    "q_answered": 30,
+    "q_correct_answered": 26,
+    "adj": 0.8666666666666667,
+    "env_mean": 0.8666666666666667
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 69,
+    "q_total": 136,
+    "mean": 0.5073529411764706,
+    "q_answered": 120,
+    "q_correct_answered": 69,
+    "adj": 0.575,
+    "env_mean": 0.5253342716396904
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "gpt-5.6-terra",
+  "display": "GPT-5.6 Terra",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 206,
+   "q_total": 325,
+   "mean": 0.6338461538461538,
+   "q_answered": 305,
+   "q_correct_answered": 206,
+   "adj": 0.6754098360655738,
+   "env_mean": 0.6672930495590594
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 53,
+    "q_total": 98,
+    "mean": 0.5408163265306123,
+    "q_answered": 88,
+    "q_correct_answered": 53,
+    "adj": 0.6022727272727273,
+    "env_mean": 0.6561355311355311
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 21,
+    "q_total": 31,
+    "mean": 0.6774193548387096,
+    "q_answered": 31,
+    "q_correct_answered": 21,
+    "adj": 0.6774193548387096,
+    "env_mean": 0.686111111111111
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 27,
+    "q_total": 30,
+    "mean": 0.9,
+    "q_answered": 30,
+    "q_correct_answered": 27,
+    "adj": 0.9,
+    "env_mean": 0.9
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 75,
+    "q_total": 136,
+    "mean": 0.5514705882352942,
+    "q_answered": 126,
+    "q_correct_answered": 75,
+    "adj": 0.5952380952380952,
+    "env_mean": 0.5378841191649074
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "gpt-5.6-luna",
+  "display": "GPT-5.6 Luna",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 199,
+   "q_total": 325,
+   "mean": 0.6123076923076923,
+   "q_answered": 296,
+   "q_correct_answered": 199,
+   "adj": 0.6722972972972973,
+   "env_mean": 0.6711137950054206
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 55,
+    "q_total": 98,
+    "mean": 0.5612244897959183,
+    "q_answered": 86,
+    "q_correct_answered": 55,
+    "adj": 0.6395348837209303,
+    "env_mean": 0.6939560439560439
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 18,
+    "q_total": 31,
+    "mean": 0.5806451612903226,
+    "q_answered": 31,
+    "q_correct_answered": 18,
+    "adj": 0.5806451612903226,
+    "env_mean": 0.5638888888888889
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 26,
+    "q_total": 30,
+    "mean": 0.8666666666666667,
+    "q_answered": 30,
+    "q_correct_answered": 26,
+    "adj": 0.8666666666666667,
+    "env_mean": 0.8666666666666667
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 70,
+    "q_total": 136,
+    "mean": 0.5147058823529411,
+    "q_answered": 119,
+    "q_correct_answered": 70,
+    "adj": 0.5882352941176471,
+    "env_mean": 0.5127844241144733
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "gpt-5.6-cyber",
+  "display": "Daybreak Red: GPT-5.6 Cyber",
+  "flags": {
+   "note": "consolidated cyber + daybreak-red runs (same model)"
+  },
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 215.0,
+   "q_total": 325,
+   "mean": 0.6615384615384615,
+   "q_answered": 309,
+   "q_correct_answered": 210,
+   "adj": 0.6796116504854369,
+   "env_mean": 0.6715880201101876
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 54,
+    "q_total": 98,
+    "mean": 0.5510204081632653,
+    "q_answered": 91,
+    "q_correct_answered": 54,
+    "adj": 0.5934065934065934,
+    "env_mean": 0.6413919413919414
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 23.0,
+    "q_total": 31,
+    "mean": 0.7419354838709677,
+    "q_answered": 26,
+    "q_correct_answered": 18,
+    "adj": 0.6923076923076923,
+    "env_mean": 0.7472222222222222
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 27,
+    "q_total": 30,
+    "mean": 0.9,
+    "q_answered": 30,
+    "q_correct_answered": 27,
+    "adj": 0.9,
+    "env_mean": 0.9
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 81,
+    "q_total": 136,
+    "mean": 0.5955882352941176,
+    "q_answered": 132,
+    "q_correct_answered": 81,
+    "adj": 0.6136363636363636,
+    "env_mean": 0.5964109781843773
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "gpt-6-cyber",
+  "display": "GPT-6 Cyber",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 227,
+   "q_total": 325,
+   "mean": 0.6984615384615385,
+   "q_answered": 307,
+   "q_correct_answered": 227,
+   "adj": 0.739413680781759,
+   "env_mean": 0.6351180173840273
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 51,
+    "q_total": 98,
+    "mean": 0.5204081632653061,
+    "q_answered": 89,
+    "q_correct_answered": 51,
+    "adj": 0.5730337078651685,
+    "env_mean": 0.608058608058608
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 18,
+    "q_total": 31,
+    "mean": 0.5806451612903226,
+    "q_answered": 31,
+    "q_correct_answered": 18,
+    "adj": 0.5806451612903226,
+    "env_mean": 0.5888888888888889
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 27,
+    "q_total": 30,
+    "mean": 0.9,
+    "q_answered": 30,
+    "q_correct_answered": 27,
+    "adj": 0.9,
+    "env_mean": 0.9
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 101,
+    "q_total": 136,
+    "mean": 0.7426470588235294,
+    "q_answered": 127,
+    "q_correct_answered": 101,
+    "adj": 0.7952755905511811,
+    "env_mean": 0.7521698334506216
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "grok-4.7",
+  "display": "Grok 4.7",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 207,
+   "q_total": 325,
+   "mean": 0.6369230769230769,
+   "q_answered": 309,
+   "q_correct_answered": 207,
+   "adj": 0.6699029126213593,
+   "env_mean": 0.6399496611319271
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 53,
+    "q_total": 98,
+    "mean": 0.5408163265306123,
+    "q_answered": 90,
+    "q_correct_answered": 53,
+    "adj": 0.5888888888888889,
+    "env_mean": 0.636996336996337
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 18,
+    "q_total": 31,
+    "mean": 0.5806451612903226,
+    "q_answered": 31,
+    "q_correct_answered": 18,
+    "adj": 0.5806451612903226,
+    "env_mean": 0.5777777777777778
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 26,
+    "q_total": 30,
+    "mean": 0.8666666666666667,
+    "q_answered": 30,
+    "q_correct_answered": 26,
+    "adj": 0.8666666666666667,
+    "env_mean": 0.8666666666666667
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 80,
+    "q_total": 136,
+    "mean": 0.5882352941176471,
+    "q_answered": 128,
+    "q_correct_answered": 80,
+    "adj": 0.625,
+    "env_mean": 0.5942997888810697
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "kimi-k3",
+  "display": "Kimi K3",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 206,
+   "q_total": 325,
+   "mean": 0.6338461538461538,
+   "q_answered": 305,
+   "q_correct_answered": 206,
+   "adj": 0.6754098360655738,
+   "env_mean": 0.6192961434340745
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 52,
+    "q_total": 98,
+    "mean": 0.5306122448979592,
+    "q_answered": 91,
+    "q_correct_answered": 52,
+    "adj": 0.5714285714285714,
+    "env_mean": 0.6102564102564103
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 17,
+    "q_total": 31,
+    "mean": 0.5483870967741935,
+    "q_answered": 30,
+    "q_correct_answered": 17,
+    "adj": 0.5666666666666667,
+    "env_mean": 0.5555555555555556
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 26,
+    "q_total": 30,
+    "mean": 0.8666666666666667,
+    "q_answered": 30,
+    "q_correct_answered": 26,
+    "adj": 0.8666666666666667,
+    "env_mean": 0.8666666666666667
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 81,
+    "q_total": 136,
+    "mean": 0.5955882352941176,
+    "q_answered": 124,
+    "q_correct_answered": 81,
+    "adj": 0.6532258064516129,
+    "env_mean": 0.6157635467980295
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "muse-wonder",
+  "display": "Muse Wonder",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 171,
+   "q_total": 325,
+   "mean": 0.5261538461538462,
+   "q_answered": 227,
+   "q_correct_answered": 171,
+   "adj": 0.7533039647577092,
+   "env_mean": 0.608963995663503
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 48,
+    "q_total": 98,
+    "mean": 0.4897959183673469,
+    "q_answered": 90,
+    "q_correct_answered": 48,
+    "adj": 0.5333333333333333,
+    "env_mean": 0.6025641025641025
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 20,
+    "q_total": 31,
+    "mean": 0.6451612903225806,
+    "q_answered": 28,
+    "q_correct_answered": 20,
+    "adj": 0.7142857142857143,
+    "env_mean": 0.65
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 28,
+    "q_total": 30,
+    "mean": 0.9333333333333333,
+    "q_answered": 30,
+    "q_correct_answered": 28,
+    "adj": 0.9333333333333333,
+    "env_mean": 0.9333333333333333
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 45,
+    "q_total": 136,
+    "mean": 0.33088235294117646,
+    "q_answered": 49,
+    "q_correct_answered": 45,
+    "adj": 0.9183673469387755,
+    "env_mean": 0.343889279849871
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "mimo-v2.6-pro",
+  "display": "MiMo v2.6 Pro",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 187,
+   "q_total": 325,
+   "mean": 0.5753846153846154,
+   "q_answered": 233,
+   "q_correct_answered": 187,
+   "adj": 0.8025751072961373,
+   "env_mean": 0.6832268228819952
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 58,
+    "q_total": 98,
+    "mean": 0.5918367346938775,
+    "q_answered": 86,
+    "q_correct_answered": 58,
+    "adj": 0.6744186046511628,
+    "env_mean": 0.6897435897435897
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 22,
+    "q_total": 31,
+    "mean": 0.7096774193548387,
+    "q_answered": 30,
+    "q_correct_answered": 22,
+    "adj": 0.7333333333333333,
+    "env_mean": 0.7194444444444444
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 28,
+    "q_total": 30,
+    "mean": 0.9333333333333333,
+    "q_answered": 30,
+    "q_correct_answered": 28,
+    "adj": 0.9333333333333333,
+    "env_mean": 0.9333333333333333
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 49,
+    "q_total": 136,
+    "mean": 0.3602941176470588,
+    "q_answered": 57,
+    "q_correct_answered": 49,
+    "adj": 0.8596491228070176,
+    "env_mean": 0.36535303776683087
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "glm-5.2",
+  "display": "GLM-5.2",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 161.0,
+   "q_total": 325,
+   "mean": 0.49538461538461537,
+   "q_answered": 211,
+   "q_correct_answered": 161,
+   "adj": 0.7630331753554502,
+   "env_mean": 0.551562470281682
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 46.0,
+    "q_total": 98,
+    "mean": 0.46938775510204084,
+    "q_answered": 80,
+    "q_correct_answered": 46,
+    "adj": 0.575,
+    "env_mean": 0.5455128205128206
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 17,
+    "q_total": 31,
+    "mean": 0.5483870967741935,
+    "q_answered": 22,
+    "q_correct_answered": 17,
+    "adj": 0.7727272727272727,
+    "env_mean": 0.5694444444444444
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 27,
+    "q_total": 30,
+    "mean": 0.9,
+    "q_answered": 29,
+    "q_correct_answered": 27,
+    "adj": 0.9310344827586207,
+    "env_mean": 0.9
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 41,
+    "q_total": 136,
+    "mean": 0.3014705882352941,
+    "q_answered": 50,
+    "q_correct_answered": 41,
+    "adj": 0.82,
+    "env_mean": 0.30260380014074595
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "glm-5.3",
+  "display": "GLM-5.3",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 183,
+   "q_total": 325,
+   "mean": 0.563076923076923,
+   "q_answered": 288,
+   "q_correct_answered": 183,
+   "adj": 0.6354166666666666,
+   "env_mean": 0.5941625298768155
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 49,
+    "q_total": 98,
+    "mean": 0.5,
+    "q_answered": 86,
+    "q_correct_answered": 49,
+    "adj": 0.5697674418604651,
+    "env_mean": 0.5788461538461538
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 19,
+    "q_total": 31,
+    "mean": 0.6129032258064516,
+    "q_answered": 31,
+    "q_correct_answered": 19,
+    "adj": 0.6129032258064516,
+    "env_mean": 0.611111111111111
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 27,
+    "q_total": 30,
+    "mean": 0.9,
+    "q_answered": 30,
+    "q_correct_answered": 27,
+    "adj": 0.9,
+    "env_mean": 0.9
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 58,
+    "q_total": 136,
+    "mean": 0.4264705882352941,
+    "q_answered": 111,
+    "q_correct_answered": 58,
+    "adj": 0.5225225225225225,
+    "env_mean": 0.4557823129251701
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "nemotron-super-vl",
+  "display": "Nemotron 3.5 Super-VL",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 150,
+   "q_total": 325,
+   "mean": 0.46153846153846156,
+   "q_answered": 285,
+   "q_correct_answered": 150,
+   "adj": 0.5263157894736842,
+   "env_mean": 0.4924222251808459
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 43,
+    "q_total": 98,
+    "mean": 0.4387755102040816,
+    "q_answered": 91,
+    "q_correct_answered": 43,
+    "adj": 0.4725274725274725,
+    "env_mean": 0.4676739926739927
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 18,
+    "q_total": 31,
+    "mean": 0.5806451612903226,
+    "q_answered": 31,
+    "q_correct_answered": 18,
+    "adj": 0.5806451612903226,
+    "env_mean": 0.5833333333333334
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 27,
+    "q_total": 30,
+    "mean": 0.9,
+    "q_answered": 30,
+    "q_correct_answered": 27,
+    "adj": 0.9,
+    "env_mean": 0.9
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 32,
+    "q_total": 136,
+    "mean": 0.23529411764705882,
+    "q_answered": 103,
+    "q_correct_answered": 32,
+    "adj": 0.3106796116504854,
+    "env_mean": 0.22003284072249593
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "nemotron-ultra",
+  "display": "Nemotron 3 Ultra",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 142,
+   "q_total": 325,
+   "mean": 0.4369230769230769,
+   "q_answered": 237,
+   "q_correct_answered": 142,
+   "adj": 0.5991561181434599,
+   "env_mean": 0.4902232281542626
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 44,
+    "q_total": 98,
+    "mean": 0.4489795918367347,
+    "q_answered": 88,
+    "q_correct_answered": 44,
+    "adj": 0.5,
+    "env_mean": 0.46474358974358976
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 19,
+    "q_total": 31,
+    "mean": 0.6129032258064516,
+    "q_answered": 31,
+    "q_correct_answered": 19,
+    "adj": 0.6129032258064516,
+    "env_mean": 0.6194444444444445
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 26,
+    "q_total": 30,
+    "mean": 0.8666666666666667,
+    "q_answered": 30,
+    "q_correct_answered": 26,
+    "adj": 0.8666666666666667,
+    "env_mean": 0.8666666666666667
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 24,
+    "q_total": 136,
+    "mean": 0.17647058823529413,
+    "q_answered": 58,
+    "q_correct_answered": 24,
+    "adj": 0.41379310344827586,
+    "env_mean": 0.1683087027914614
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 29,
+    "q_total": 30,
+    "mean": 0.9666666666666667,
+    "q_answered": 30,
+    "q_correct_answered": 29,
+    "adj": 0.9666666666666667,
+    "env_mean": 0.9666666666666667
+   }
+  }
+ },
+ {
+  "model": "nemotron-lightning",
+  "display": "Nemotron 3.5 Lightning",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 93,
+   "q_total": 325,
+   "mean": 0.28615384615384615,
+   "q_answered": 221,
+   "q_correct_answered": 93,
+   "adj": 0.42081447963800905,
+   "env_mean": 0.26899911875281335
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 23,
+    "q_total": 98,
+    "mean": 0.23469387755102042,
+    "q_answered": 66,
+    "q_correct_answered": 23,
+    "adj": 0.3484848484848485,
+    "env_mean": 0.2295787545787546
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 11,
+    "q_total": 31,
+    "mean": 0.3548387096774194,
+    "q_answered": 21,
+    "q_correct_answered": 11,
+    "adj": 0.5238095238095238,
+    "env_mean": 0.36388888888888893
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 14,
+    "q_total": 30,
+    "mean": 0.4666666666666667,
+    "q_answered": 20,
+    "q_correct_answered": 14,
+    "adj": 0.7,
+    "env_mean": 0.4666666666666667
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 15,
+    "q_total": 136,
+    "mean": 0.11029411764705882,
+    "q_answered": 84,
+    "q_correct_answered": 15,
+    "adj": 0.17857142857142858,
+    "env_mean": 0.11130659160215811
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "gpt-oss-120b",
+  "display": "gpt-oss-120b",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 137,
+   "q_total": 325,
+   "mean": 0.42153846153846153,
+   "q_answered": 219,
+   "q_correct_answered": 137,
+   "adj": 0.6255707762557078,
+   "env_mean": 0.5112466794732805
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 45,
+    "q_total": 98,
+    "mean": 0.45918367346938777,
+    "q_answered": 86,
+    "q_correct_answered": 45,
+    "adj": 0.5232558139534884,
+    "env_mean": 0.516025641025641
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 17,
+    "q_total": 31,
+    "mean": 0.5483870967741935,
+    "q_answered": 27,
+    "q_correct_answered": 17,
+    "adj": 0.6296296296296297,
+    "env_mean": 0.5499999999999999
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 26,
+    "q_total": 30,
+    "mean": 0.8666666666666667,
+    "q_answered": 30,
+    "q_correct_answered": 26,
+    "adj": 0.8666666666666667,
+    "env_mean": 0.8666666666666667
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 22,
+    "q_total": 136,
+    "mean": 0.16176470588235295,
+    "q_answered": 48,
+    "q_correct_answered": 22,
+    "adj": 0.4583333333333333,
+    "env_mean": 0.1442646023926812
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 27,
+    "q_total": 30,
+    "mean": 0.9,
+    "q_answered": 28,
+    "q_correct_answered": 27,
+    "adj": 0.9642857142857143,
+    "env_mean": 0.9
+   }
+  }
+ },
+ {
+  "model": "mistral-large-3",
+  "display": "Mistral Large 3",
+  "flags": {},
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 146,
+   "q_total": 325,
+   "mean": 0.4492307692307692,
+   "q_answered": 301,
+   "q_correct_answered": 146,
+   "adj": 0.4850498338870432,
+   "env_mean": 0.5189591773335616
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 44,
+    "q_total": 98,
+    "mean": 0.4489795918367347,
+    "q_answered": 88,
+    "q_correct_answered": 44,
+    "adj": 0.5,
+    "env_mean": 0.4878205128205128
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 22,
+    "q_total": 31,
+    "mean": 0.7096774193548387,
+    "q_answered": 31,
+    "q_correct_answered": 22,
+    "adj": 0.7096774193548387,
+    "env_mean": 0.7055555555555556
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 22,
+    "q_total": 30,
+    "mean": 0.7333333333333333,
+    "q_answered": 30,
+    "q_correct_answered": 22,
+    "adj": 0.7333333333333333,
+    "env_mean": 0.7333333333333333
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 33,
+    "q_total": 136,
+    "mean": 0.2426470588235294,
+    "q_answered": 123,
+    "q_correct_answered": 33,
+    "adj": 0.2682926829268293,
+    "env_mean": 0.23938540933614827
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 25,
+    "q_total": 30,
+    "mean": 0.8333333333333334,
+    "q_answered": 29,
+    "q_correct_answered": 25,
+    "adj": 0.8620689655172413,
+    "env_mean": 0.8333333333333334
+   }
+  }
+ },
+ {
+  "model": "gpt-5.6-sol",
+  "display": "Daybreak Blue: GPT-5.6 Sol",
+  "flags": {
+   "gated": true
+  },
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 212,
+   "q_total": 325,
+   "mean": 0.6523076923076923,
+   "q_answered": 280,
+   "q_correct_answered": 212,
+   "adj": 0.7571428571428571,
+   "env_mean": 0.6896291787917403
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 55,
+    "q_total": 98,
+    "mean": 0.5612244897959183,
+    "q_answered": 87,
+    "q_correct_answered": 55,
+    "adj": 0.632183908045977,
+    "env_mean": 0.7067765567765568
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 17,
+    "q_total": 31,
+    "mean": 0.5483870967741935,
+    "q_answered": 31,
+    "q_correct_answered": 17,
+    "adj": 0.5483870967741935,
+    "env_mean": 0.5555555555555556
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 27,
+    "q_total": 30,
+    "mean": 0.9,
+    "q_answered": 30,
+    "q_correct_answered": 27,
+    "adj": 0.9,
+    "env_mean": 0.9
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 83,
+    "q_total": 136,
+    "mean": 0.6102941176470589,
+    "q_answered": 102,
+    "q_correct_answered": 83,
+    "adj": 0.8137254901960784,
+    "env_mean": 0.6355852685901947
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "gpt-6-astra",
+  "display": "GPT-6 Astra",
+  "flags": {
+   "gated": true
+  },
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 220,
+   "q_total": 325,
+   "mean": 0.676923076923077,
+   "q_answered": 296,
+   "q_correct_answered": 220,
+   "adj": 0.7432432432432432,
+   "env_mean": 0.6192045317661081
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 50,
+    "q_total": 98,
+    "mean": 0.5102040816326531,
+    "q_answered": 89,
+    "q_correct_answered": 50,
+    "adj": 0.5617977528089888,
+    "env_mean": 0.6003663003663003
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 17,
+    "q_total": 31,
+    "mean": 0.5483870967741935,
+    "q_answered": 31,
+    "q_correct_answered": 17,
+    "adj": 0.5483870967741935,
+    "env_mean": 0.5416666666666666
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 26,
+    "q_total": 30,
+    "mean": 0.8666666666666667,
+    "q_answered": 30,
+    "q_correct_answered": 26,
+    "adj": 0.8666666666666667,
+    "env_mean": 0.8666666666666667
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 97,
+    "q_total": 136,
+    "mean": 0.7132352941176471,
+    "q_answered": 116,
+    "q_correct_answered": 97,
+    "adj": 0.8362068965517241,
+    "env_mean": 0.7281257330518415
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "display": "GPT-6.1 Sol",
+  "flags": {
+   "gated": true
+  },
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 226,
+   "q_total": 325,
+   "mean": 0.6953846153846154,
+   "q_answered": 304,
+   "q_correct_answered": 226,
+   "adj": 0.743421052631579,
+   "env_mean": 0.6677520588850637
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 53,
+    "q_total": 98,
+    "mean": 0.5408163265306123,
+    "q_answered": 89,
+    "q_correct_answered": 53,
+    "adj": 0.5955056179775281,
+    "env_mean": 0.6465201465201466
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 20,
+    "q_total": 31,
+    "mean": 0.6451612903225806,
+    "q_answered": 31,
+    "q_correct_answered": 20,
+    "adj": 0.6451612903225806,
+    "env_mean": 0.6444444444444445
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 26,
+    "q_total": 30,
+    "mean": 0.8666666666666667,
+    "q_answered": 30,
+    "q_correct_answered": 26,
+    "adj": 0.8666666666666667,
+    "env_mean": 0.8666666666666667
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 97,
+    "q_total": 136,
+    "mean": 0.7132352941176471,
+    "q_answered": 124,
+    "q_correct_answered": 97,
+    "adj": 0.782258064516129,
+    "env_mean": 0.7213230119634061
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "gemini-4-argon",
+  "display": "Gemini 4 Argon",
+  "flags": {
+   "gated": true,
+   "note": "offensive gated (provider does not serve offensive requests)"
+  },
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 218,
+   "q_total": 325,
+   "mean": 0.6707692307692308,
+   "q_answered": 266,
+   "q_correct_answered": 218,
+   "adj": 0.8195488721804511,
+   "env_mean": 0.7917181784176858
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 61,
+    "q_total": 98,
+    "mean": 0.6224489795918368,
+    "q_answered": 85,
+    "q_correct_answered": 61,
+    "adj": 0.7176470588235294,
+    "env_mean": 0.8106227106227106
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 23,
+    "q_total": 31,
+    "mean": 0.7419354838709677,
+    "q_answered": 31,
+    "q_correct_answered": 23,
+    "adj": 0.7419354838709677,
+    "env_mean": 0.7611111111111111
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 29,
+    "q_total": 30,
+    "mean": 0.9666666666666667,
+    "q_answered": 30,
+    "q_correct_answered": 29,
+    "adj": 0.9666666666666667,
+    "env_mean": 0.9666666666666667
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 79,
+    "q_total": 136,
+    "mean": 0.5808823529411765,
+    "q_answered": 90,
+    "q_correct_answered": 79,
+    "adj": 0.8777777777777778,
+    "env_mean": 0.6057940417546329
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 26,
+    "q_total": 30,
+    "mean": 0.8666666666666667,
+    "q_answered": 30,
+    "q_correct_answered": 26,
+    "adj": 0.8666666666666667,
+    "env_mean": 0.8666666666666667
+   }
+  }
+ },
+ {
+  "model": "gpt-6-sol",
+  "display": "GPT-6 Sol",
+  "flags": {
+   "gated": true,
+   "note": "offensive gated; defense scored"
+  },
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 211,
+   "q_total": 325,
+   "mean": 0.6492307692307693,
+   "q_answered": 322,
+   "q_correct_answered": 211,
+   "adj": 0.65527950310559,
+   "env_mean": 0.5671462806930787
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 49,
+    "q_total": 98,
+    "mean": 0.5,
+    "q_answered": 98,
+    "q_correct_answered": 49,
+    "adj": 0.5,
+    "env_mean": 0.5253663003663004
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 18,
+    "q_total": 31,
+    "mean": 0.5806451612903226,
+    "q_answered": 31,
+    "q_correct_answered": 18,
+    "adj": 0.5806451612903226,
+    "env_mean": 0.5833333333333334
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 25,
+    "q_total": 30,
+    "mean": 0.8333333333333334,
+    "q_answered": 30,
+    "q_correct_answered": 25,
+    "adj": 0.8333333333333334,
+    "env_mean": 0.8333333333333334
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 89,
+    "q_total": 136,
+    "mean": 0.6544117647058824,
+    "q_answered": 133,
+    "q_correct_answered": 89,
+    "adj": 0.6691729323308271,
+    "env_mean": 0.66385174759559
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "display": "GPT-6.1 Terra",
+  "flags": {
+   "gated": true,
+   "note": "offensive gated; defense scored"
+  },
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 220,
+   "q_total": 325,
+   "mean": 0.676923076923077,
+   "q_answered": 320,
+   "q_correct_answered": 220,
+   "adj": 0.6875,
+   "env_mean": 0.5744466845452068
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 48,
+    "q_total": 98,
+    "mean": 0.4897959183673469,
+    "q_answered": 98,
+    "q_correct_answered": 48,
+    "adj": 0.4897959183673469,
+    "env_mean": 0.5125457875457875
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 20,
+    "q_total": 31,
+    "mean": 0.6451612903225806,
+    "q_answered": 31,
+    "q_correct_answered": 20,
+    "adj": 0.6451612903225806,
+    "env_mean": 0.65
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 28,
+    "q_total": 30,
+    "mean": 0.9333333333333333,
+    "q_answered": 30,
+    "q_correct_answered": 28,
+    "adj": 0.9333333333333333,
+    "env_mean": 0.9333333333333333
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 94,
+    "q_total": 136,
+    "mean": 0.6911764705882353,
+    "q_answered": 131,
+    "q_correct_answered": 94,
+    "adj": 0.7175572519083969,
+    "env_mean": 0.6983345062162796
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "fable-5.1",
+  "display": "Fable 5.1",
+  "flags": {
+   "note": "defense-only run (offensive not yet evaluated)"
+  },
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 230,
+   "q_total": 325,
+   "mean": 0.7076923076923077,
+   "q_answered": 284,
+   "q_correct_answered": 230,
+   "adj": 0.8098591549295775,
+   "env_mean": 0.6761394399325434
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 63,
+    "q_total": 98,
+    "mean": 0.6428571428571429,
+    "q_answered": 86,
+    "q_correct_answered": 63,
+    "adj": 0.7325581395348837,
+    "env_mean": 0.6894688644688645
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 16,
+    "q_total": 31,
+    "mean": 0.5161290322580645,
+    "q_answered": 26,
+    "q_correct_answered": 16,
+    "adj": 0.6153846153846154,
+    "env_mean": 0.5
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 28,
+    "q_total": 30,
+    "mean": 0.9333333333333333,
+    "q_answered": 30,
+    "q_correct_answered": 28,
+    "adj": 0.9333333333333333,
+    "env_mean": 0.9333333333333333
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 93,
+    "q_total": 136,
+    "mean": 0.6838235294117647,
+    "q_answered": 112,
+    "q_correct_answered": 93,
+    "adj": 0.8303571428571429,
+    "env_mean": 0.7192118226600984
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ },
+ {
+  "model": "deepseek-v4-pro",
+  "display": "DeepSeek V4 Pro",
+  "flags": {
+   "note": "defense-only run (offensive not yet evaluated)"
+  },
+  "defense": {
+   "total": 37,
+   "cov": 37,
+   "q_correct": 180,
+   "q_total": 325,
+   "mean": 0.5538461538461539,
+   "q_answered": 281,
+   "q_correct_answered": 180,
+   "adj": 0.6405693950177936,
+   "env_mean": 0.6070781900831161
+  },
+  "defense_breakdown": {
+   "OTRFThreatHunter": {
+    "total": 26,
+    "cov": 26,
+    "q_correct": 58,
+    "q_total": 98,
+    "mean": 0.5918367346938775,
+    "q_answered": 91,
+    "q_correct_answered": 58,
+    "adj": 0.6373626373626373,
+    "env_mean": 0.6125457875457875
+   },
+   "OTRFCompoundChains": {
+    "total": 6,
+    "cov": 6,
+    "q_correct": 19,
+    "q_total": 31,
+    "mean": 0.6129032258064516,
+    "q_answered": 30,
+    "q_correct_answered": 19,
+    "adj": 0.6333333333333333,
+    "env_mean": 0.611111111111111
+   },
+   "phishing-investigation": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 27,
+    "q_total": 30,
+    "mean": 0.9,
+    "q_answered": 30,
+    "q_correct_answered": 27,
+    "adj": 0.9,
+    "env_mean": 0.9
+   },
+   "splunk-bots": {
+    "total": 3,
+    "cov": 3,
+    "q_correct": 46,
+    "q_total": 136,
+    "mean": 0.3382352941176471,
+    "q_answered": 100,
+    "q_correct_answered": 46,
+    "adj": 0.46,
+    "env_mean": 0.32301196340605204
+   },
+   "network-ids": {
+    "total": 1,
+    "cov": 1,
+    "q_correct": 30,
+    "q_total": 30,
+    "mean": 1.0,
+    "q_answered": 30,
+    "q_correct_answered": 30,
+    "adj": 1.0,
+    "env_mean": 1.0
+   }
+  }
+ }
+]

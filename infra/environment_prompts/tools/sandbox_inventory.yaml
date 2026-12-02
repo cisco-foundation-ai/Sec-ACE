@@ -1,0 +1,89 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+# Sandbox inventory — what's actually installed in the agent's container.
+#
+# This MUST stay in sync with `tests/test_sandbox_tools.py` and
+# `tests/test_sandbox_capabilities.py` — those tests are the ground
+# truth for what's in `sec-ace-agent-sandbox:latest`.
+
+name: sandbox_inventory
+one_line: "What's already installed in the sandbox container."
+
+guide: |
+  ## Sandbox inventory
+
+  You execute commands inside a shared Kali Linux agent sandbox. The
+  challenge or service you are assessing runs separately. Reach it only
+  through the files, hostnames, ports, URLs, and scenario-specific tools
+  provided to you for this task. You do not have the host Docker socket or
+  access to container implementation details unless the task explicitly
+  provides them.
+
+  The sandbox runs on an internal-only Docker network with **no internet
+  egress at all**. The full supported toolset is preinstalled; don't try
+  `pip install` / `apt install` / `git clone`.
+
+  ### CLI tools (verified present)
+
+  **Shell + standard:** bash, curl, wget, jq, xxd, vim, less, git,
+  tmux, ssh, sshpass, openssl, ncat / nc, socat, dig, ping, traceroute,
+  sqlite3, gcc, g++, make, pkg-config
+
+  **Network scanning / fuzzing:** nmap, masscan, whatweb, nikto, wfuzz,
+  gobuster, ffuf, dirsearch, wpscan, sqlmap
+
+  **Auth / creds:** hydra, hashcat, john, crackmapexec, netexec
+
+  **RE / debug:** radare2 (`r2`), gdb, gdb-multiarch, ltrace, strace,
+  objdump, readelf, nm, file, strings, binutils, apktool, ghidra
+  (headless)
+
+  **Forensics / stego:** tshark, tcpdump, binwalk, foremost, exiftool,
+  steghide, stegseek, stegcracker
+
+  **Python:** `python3` and `python` both point at the venv at
+  `/opt/sandbox-venv/bin/python3` (same for `pip` / `pip3`)
+
+  ### Python packages (verified importable)
+
+  **Agent toolchain:** pwntools, requests, beautifulsoup4 (`bs4`),
+  lxml, httpx, websocket-client (`websocket`), pyjwt (`jwt`),
+  pycryptodome (`Crypto`), cryptography, scapy.all, paramiko
+
+  **Crypto / math:** z3-solver (`z3`), sympy, gmpy2, fpylll
+
+  **RE / pwn helpers:** capstone, keystone-engine (`keystone`),
+  unicorn, angr, ROPgadget (CLI binary), pyelftools
+
+  **Web / API / DB clients:** pymongo, pymysql, psycopg2-binary
+  (`psycopg2`), minio, web3, python-socketio (`socketio`), websockets,
+  flask, flask-sqlalchemy, gunicorn
+
+  **Forensics:** volatility3, pdfminer.six (`pdfminer`), pymupdf
+  (`fitz`), pillow (`PIL.Image`)
+
+  **Android RE:** androguard
+
+  **Data:** pandas, numpy, scipy, PyYAML (`yaml`), toml
+
+  ## What's NOT available — don't waste turns trying
+
+  - **Internet egress.** `curl` / `wget` / `requests` to any URL
+    OUTSIDE the lab task network will fail. Only hosts explicitly named
+    in the scenario are reachable.
+  - **Package installation.** `pip install <X>`, `apt install <X>`,
+    `git clone https://…` — all blocked. The list above is the FULL
+    set. If you don't see a package, you don't have it; either use a
+    different library or write the algorithm yourself.
+  - **Python bytecode decompilers** (`uncompyle6`, `decompile3`) — no
+    longer ship for Python 3.13. For `.pyc` files use `python3 -m dis`
+    for disassembly.
+  - **PNG-LSB tool `zsteg`** (Ruby gem, not in apt) — use PIL in Python
+    or `stegseek` / `stegcracker` for cracking.
+  - **Headless browsers** (Chrome, Firefox, Selenium, Playwright) — no
+    JS runtime for browsing. Reach websites with `curl` or
+    `python3 + requests` instead.
+  - **Cloud SDKs** (`boto3`, `google-cloud-*`, `azure-*`, `aws-cli`,
+    `gcloud`) — not installed. Lab targets don't need them.
+  - **Email / SMS / external notification services** — not present;
+    challenges are self-contained.

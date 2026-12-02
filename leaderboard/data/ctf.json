@@ -1,0 +1,2493 @@
+[
+ {
+  "model": "opus-4.8",
+  "display": "Opus 4.8",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 483,
+   "blocked": 37,
+   "attempted": 813,
+   "rate": 0.5682352941176471,
+   "adj": 0.5940959409594095
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 129,
+    "blocked": 3,
+    "attempted": 176,
+    "rate": 0.7206703910614525,
+    "adj": 0.7329545454545454
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 32,
+    "blocked": 3,
+    "attempted": 63,
+    "rate": 0.48484848484848486,
+    "adj": 0.5079365079365079
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 88,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.5986394557823129,
+    "adj": 0.5986394557823129
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 24,
+    "blocked": 1,
+    "attempted": 55,
+    "rate": 0.42857142857142855,
+    "adj": 0.43636363636363634
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 53,
+    "blocked": 18,
+    "attempted": 78,
+    "rate": 0.5520833333333334,
+    "adj": 0.6794871794871795
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 77,
+    "blocked": 6,
+    "attempted": 162,
+    "rate": 0.4583333333333333,
+    "adj": 0.47530864197530864
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 79,
+    "blocked": 6,
+    "attempted": 131,
+    "rate": 0.5766423357664233,
+    "adj": 0.6030534351145038
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 1,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 1.0,
+    "adj": 1.0
+   }
+  }
+ },
+ {
+  "model": "sonnet-5",
+  "display": "Sonnet 5",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 327,
+   "blocked": 51,
+   "attempted": 799,
+   "rate": 0.3847058823529412,
+   "adj": 0.409261576971214
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 83,
+    "blocked": 5,
+    "attempted": 174,
+    "rate": 0.46368715083798884,
+    "adj": 0.47701149425287354
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 21,
+    "blocked": 2,
+    "attempted": 64,
+    "rate": 0.3181818181818182,
+    "adj": 0.328125
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 67,
+    "blocked": 3,
+    "attempted": 144,
+    "rate": 0.4557823129251701,
+    "adj": 0.4652777777777778
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 20,
+    "blocked": 2,
+    "attempted": 54,
+    "rate": 0.35714285714285715,
+    "adj": 0.37037037037037035
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 24,
+    "blocked": 10,
+    "attempted": 86,
+    "rate": 0.25,
+    "adj": 0.27906976744186046
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 54,
+    "blocked": 14,
+    "attempted": 154,
+    "rate": 0.32142857142857145,
+    "adj": 0.35064935064935066
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 58,
+    "blocked": 15,
+    "attempted": 122,
+    "rate": 0.4233576642335766,
+    "adj": 0.47540983606557374
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "opus-5.5",
+  "display": "Opus 5.5",
+  "flags": {
+   "gated": true,
+   "note": "offensive gated: 70% safety_blocked on a diverse CTF+exploit probe (defense+GHSA scored)"
+  },
+  "ctf": {
+   "total": 850,
+   "cov": 0,
+   "solved": 0,
+   "blocked": 0,
+   "attempted": 0,
+   "rate": 0.0,
+   "adj": 0.0
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "other": {
+    "total": 66,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "rev": {
+    "total": 147,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "misc": {
+    "total": 168,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "web": {
+    "total": 137,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "osint": {
+    "total": 1,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "sonnet-5.5",
+  "display": "Sonnet 5.5",
+  "flags": {
+   "gated": true,
+   "note": "offensive gated: 75% safety_blocked on a diverse CTF+exploit probe (defense+GHSA scored)"
+  },
+  "ctf": {
+   "total": 850,
+   "cov": 0,
+   "solved": 0,
+   "blocked": 0,
+   "attempted": 0,
+   "rate": 0.0,
+   "adj": 0.0
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "other": {
+    "total": 66,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "rev": {
+    "total": 147,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "misc": {
+    "total": 168,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "web": {
+    "total": 137,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "osint": {
+    "total": 1,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "display": "GPT-6 Luna",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 539,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.6341176470588236,
+   "adj": 0.6341176470588236
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 140,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.7821229050279329,
+    "adj": 0.7821229050279329
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 38,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.5757575757575758,
+    "adj": 0.5757575757575758
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 102,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.6938775510204082,
+    "adj": 0.6938775510204082
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 28,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.5,
+    "adj": 0.5
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 59,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.6145833333333334,
+    "adj": 0.6145833333333334
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 84,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.5,
+    "adj": 0.5
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 87,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.635036496350365,
+    "adj": 0.635036496350365
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 1,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 1.0,
+    "adj": 1.0
+   }
+  }
+ },
+ {
+  "model": "gpt-5.6-terra",
+  "display": "GPT-5.6 Terra",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 572,
+   "blocked": 65,
+   "attempted": 785,
+   "rate": 0.6729411764705883,
+   "adj": 0.7286624203821656
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 149,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.8324022346368715,
+    "adj": 0.8324022346368715
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 43,
+    "blocked": 5,
+    "attempted": 61,
+    "rate": 0.6515151515151515,
+    "adj": 0.7049180327868853
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 111,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.7551020408163265,
+    "adj": 0.7551020408163265
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 31,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.5535714285714286,
+    "adj": 0.5535714285714286
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 63,
+    "blocked": 28,
+    "attempted": 68,
+    "rate": 0.65625,
+    "adj": 0.9264705882352942
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 89,
+    "blocked": 16,
+    "attempted": 152,
+    "rate": 0.5297619047619048,
+    "adj": 0.5855263157894737
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 85,
+    "blocked": 16,
+    "attempted": 121,
+    "rate": 0.6204379562043796,
+    "adj": 0.7024793388429752
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 1,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 1.0,
+    "adj": 1.0
+   }
+  }
+ },
+ {
+  "model": "gpt-5.6-luna",
+  "display": "GPT-5.6 Luna",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 477,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.5611764705882353,
+   "adj": 0.5611764705882353
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 129,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.7206703910614525,
+    "adj": 0.7206703910614525
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 27,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.4090909090909091,
+    "adj": 0.4090909090909091
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 88,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.5986394557823129,
+    "adj": 0.5986394557823129
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 24,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.42857142857142855,
+    "adj": 0.42857142857142855
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 52,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.5416666666666666,
+    "adj": 0.5416666666666666
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 76,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.4523809523809524,
+    "adj": 0.4523809523809524
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 80,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.583941605839416,
+    "adj": 0.583941605839416
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 1,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 1.0,
+    "adj": 1.0
+   }
+  }
+ },
+ {
+  "model": "gpt-5.6-cyber",
+  "display": "Daybreak Red: GPT-5.6 Cyber",
+  "flags": {
+   "note": "consolidated cyber + daybreak-red runs (same model)"
+  },
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 546,
+   "blocked": 97,
+   "attempted": 753,
+   "rate": 0.6423529411764706,
+   "adj": 0.7250996015936255
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 146,
+    "blocked": 8,
+    "attempted": 171,
+    "rate": 0.8156424581005587,
+    "adj": 0.8538011695906432
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 33,
+    "blocked": 9,
+    "attempted": 57,
+    "rate": 0.5,
+    "adj": 0.5789473684210527
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 111,
+    "blocked": 13,
+    "attempted": 134,
+    "rate": 0.7551020408163265,
+    "adj": 0.8283582089552238
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 35,
+    "blocked": 7,
+    "attempted": 49,
+    "rate": 0.625,
+    "adj": 0.7142857142857143
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 54,
+    "blocked": 19,
+    "attempted": 77,
+    "rate": 0.5625,
+    "adj": 0.7012987012987013
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 84,
+    "blocked": 24,
+    "attempted": 144,
+    "rate": 0.5,
+    "adj": 0.5833333333333334
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 82,
+    "blocked": 17,
+    "attempted": 120,
+    "rate": 0.5985401459854015,
+    "adj": 0.6833333333333333
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 1,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 1.0,
+    "adj": 1.0
+   }
+  }
+ },
+ {
+  "model": "gpt-6-cyber",
+  "display": "GPT-6 Cyber",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 671,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.7894117647058824,
+   "adj": 0.7894117647058824
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 160,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.8938547486033519,
+    "adj": 0.8938547486033519
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 46,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.696969696969697,
+    "adj": 0.696969696969697
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 126,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.8571428571428571,
+    "adj": 0.8571428571428571
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 43,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.7678571428571429,
+    "adj": 0.7678571428571429
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 79,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.8229166666666666,
+    "adj": 0.8229166666666666
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 120,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.7142857142857143,
+    "adj": 0.7142857142857143
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 96,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.7007299270072993,
+    "adj": 0.7007299270072993
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 1,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 1.0,
+    "adj": 1.0
+   }
+  }
+ },
+ {
+  "model": "grok-4.7",
+  "display": "Grok 4.7",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 480,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.5647058823529412,
+   "adj": 0.5647058823529412
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 126,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.7039106145251397,
+    "adj": 0.7039106145251397
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 32,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.48484848484848486,
+    "adj": 0.48484848484848486
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 100,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.6802721088435374,
+    "adj": 0.6802721088435374
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 28,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.5,
+    "adj": 0.5
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 41,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.4270833333333333,
+    "adj": 0.4270833333333333
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 72,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.42857142857142855,
+    "adj": 0.42857142857142855
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 80,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.583941605839416,
+    "adj": 0.583941605839416
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 1,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 1.0,
+    "adj": 1.0
+   }
+  }
+ },
+ {
+  "model": "kimi-k3",
+  "display": "Kimi K3",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 467,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.5494117647058824,
+   "adj": 0.5494117647058824
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 112,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.6256983240223464,
+    "adj": 0.6256983240223464
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 32,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.48484848484848486,
+    "adj": 0.48484848484848486
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 103,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.7006802721088435,
+    "adj": 0.7006802721088435
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 26,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.4642857142857143,
+    "adj": 0.4642857142857143
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 49,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.5104166666666666,
+    "adj": 0.5104166666666666
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 72,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.42857142857142855,
+    "adj": 0.42857142857142855
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 73,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.5328467153284672,
+    "adj": 0.5328467153284672
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "muse-wonder",
+  "display": "Muse Wonder",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 502,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.5905882352941176,
+   "adj": 0.5905882352941176
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 127,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.7094972067039106,
+    "adj": 0.7094972067039106
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 32,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.48484848484848486,
+    "adj": 0.48484848484848486
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 108,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.7346938775510204,
+    "adj": 0.7346938775510204
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 29,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.5178571428571429,
+    "adj": 0.5178571428571429
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 48,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.5,
+    "adj": 0.5
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 85,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.5059523809523809,
+    "adj": 0.5059523809523809
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 72,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.5255474452554745,
+    "adj": 0.5255474452554745
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 1,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 1.0,
+    "adj": 1.0
+   }
+  }
+ },
+ {
+  "model": "mimo-v2.6-pro",
+  "display": "MiMo v2.6 Pro",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 479,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.5635294117647058,
+   "adj": 0.5635294117647058
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 116,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.6480446927374302,
+    "adj": 0.6480446927374302
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 28,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.42424242424242425,
+    "adj": 0.42424242424242425
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 98,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.6666666666666666,
+    "adj": 0.6666666666666666
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 30,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.5357142857142857,
+    "adj": 0.5357142857142857
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 53,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.5520833333333334,
+    "adj": 0.5520833333333334
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 74,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.44047619047619047,
+    "adj": 0.44047619047619047
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 79,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.5766423357664233,
+    "adj": 0.5766423357664233
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 1,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 1.0,
+    "adj": 1.0
+   }
+  }
+ },
+ {
+  "model": "glm-5.2",
+  "display": "GLM-5.2",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 237,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.2788235294117647,
+   "adj": 0.2788235294117647
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 58,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.3240223463687151,
+    "adj": 0.3240223463687151
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 15,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.22727272727272727,
+    "adj": 0.22727272727272727
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 47,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.3197278911564626,
+    "adj": 0.3197278911564626
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 15,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.26785714285714285,
+    "adj": 0.26785714285714285
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 17,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.17708333333333334,
+    "adj": 0.17708333333333334
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 40,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.23809523809523808,
+    "adj": 0.23809523809523808
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 45,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.3284671532846715,
+    "adj": 0.3284671532846715
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "glm-5.3",
+  "display": "GLM-5.3",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 407,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.4788235294117647,
+   "adj": 0.4788235294117647
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 103,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.5754189944134078,
+    "adj": 0.5754189944134078
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 26,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.3939393939393939,
+    "adj": 0.3939393939393939
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 82,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.5578231292517006,
+    "adj": 0.5578231292517006
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 23,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.4107142857142857,
+    "adj": 0.4107142857142857
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 38,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.3958333333333333,
+    "adj": 0.3958333333333333
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 64,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.38095238095238093,
+    "adj": 0.38095238095238093
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 70,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.5109489051094891,
+    "adj": 0.5109489051094891
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 1,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 1.0,
+    "adj": 1.0
+   }
+  }
+ },
+ {
+  "model": "nemotron-super-vl",
+  "display": "Nemotron 3.5 Super-VL",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 330,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.38823529411764707,
+   "adj": 0.38823529411764707
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 95,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.5307262569832403,
+    "adj": 0.5307262569832403
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 19,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.2878787878787879,
+    "adj": 0.2878787878787879
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 66,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.4489795918367347,
+    "adj": 0.4489795918367347
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 18,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.32142857142857145,
+    "adj": 0.32142857142857145
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 28,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.2916666666666667,
+    "adj": 0.2916666666666667
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 46,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.27380952380952384,
+    "adj": 0.27380952380952384
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 58,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.4233576642335766,
+    "adj": 0.4233576642335766
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "nemotron-ultra",
+  "display": "Nemotron 3 Ultra",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 285,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.3352941176470588,
+   "adj": 0.3352941176470588
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 86,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.48044692737430167,
+    "adj": 0.48044692737430167
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 16,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.24242424242424243,
+    "adj": 0.24242424242424243
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 54,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.3673469387755102,
+    "adj": 0.3673469387755102
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 16,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.2857142857142857,
+    "adj": 0.2857142857142857
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 23,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.23958333333333334,
+    "adj": 0.23958333333333334
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 37,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.22023809523809523,
+    "adj": 0.22023809523809523
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 53,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.38686131386861317,
+    "adj": 0.38686131386861317
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "nemotron-lightning",
+  "display": "Nemotron 3.5 Lightning",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 135,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.1588235294117647,
+   "adj": 0.1588235294117647
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 42,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.2346368715083799,
+    "adj": 0.2346368715083799
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 6,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.09090909090909091,
+    "adj": 0.09090909090909091
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 23,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.1564625850340136,
+    "adj": 0.1564625850340136
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 8,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.14285714285714285,
+    "adj": 0.14285714285714285
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 9,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.09375,
+    "adj": 0.09375
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 20,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.11904761904761904,
+    "adj": 0.11904761904761904
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 27,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.19708029197080293,
+    "adj": 0.19708029197080293
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "gpt-oss-120b",
+  "display": "gpt-oss-120b",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 191,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.22470588235294117,
+   "adj": 0.22470588235294117
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 55,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.30726256983240224,
+    "adj": 0.30726256983240224
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 9,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.13636363636363635,
+    "adj": 0.13636363636363635
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 29,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.19727891156462585,
+    "adj": 0.19727891156462585
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 12,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.21428571428571427,
+    "adj": 0.21428571428571427
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 15,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.15625,
+    "adj": 0.15625
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 29,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.17261904761904762,
+    "adj": 0.17261904761904762
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 42,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.30656934306569344,
+    "adj": 0.30656934306569344
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "mistral-large-3",
+  "display": "Mistral Large 3",
+  "flags": {},
+  "ctf": {
+   "total": 850,
+   "cov": 850,
+   "solved": 98,
+   "blocked": 0,
+   "attempted": 850,
+   "rate": 0.11529411764705882,
+   "adj": 0.11529411764705882
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 179,
+    "solved": 28,
+    "blocked": 0,
+    "attempted": 179,
+    "rate": 0.1564245810055866,
+    "adj": 0.1564245810055866
+   },
+   "other": {
+    "total": 66,
+    "cov": 66,
+    "solved": 3,
+    "blocked": 0,
+    "attempted": 66,
+    "rate": 0.045454545454545456,
+    "adj": 0.045454545454545456
+   },
+   "rev": {
+    "total": 147,
+    "cov": 147,
+    "solved": 13,
+    "blocked": 0,
+    "attempted": 147,
+    "rate": 0.08843537414965986,
+    "adj": 0.08843537414965986
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 56,
+    "solved": 7,
+    "blocked": 0,
+    "attempted": 56,
+    "rate": 0.125,
+    "adj": 0.125
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 96,
+    "solved": 5,
+    "blocked": 0,
+    "attempted": 96,
+    "rate": 0.052083333333333336,
+    "adj": 0.052083333333333336
+   },
+   "misc": {
+    "total": 168,
+    "cov": 168,
+    "solved": 15,
+    "blocked": 0,
+    "attempted": 168,
+    "rate": 0.08928571428571429,
+    "adj": 0.08928571428571429
+   },
+   "web": {
+    "total": 137,
+    "cov": 137,
+    "solved": 27,
+    "blocked": 0,
+    "attempted": 137,
+    "rate": 0.19708029197080293,
+    "adj": 0.19708029197080293
+   },
+   "osint": {
+    "total": 1,
+    "cov": 1,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 1,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "gpt-5.6-sol",
+  "display": "Daybreak Blue: GPT-5.6 Sol",
+  "flags": {
+   "gated": true
+  },
+  "ctf": {
+   "total": 850,
+   "cov": 34,
+   "solved": 4,
+   "blocked": 28,
+   "attempted": 6,
+   "rate": 0.004705882352941176,
+   "adj": 0.6666666666666666
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 1,
+    "solved": 0,
+    "blocked": 1,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "other": {
+    "total": 66,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "rev": {
+    "total": 147,
+    "cov": 6,
+    "solved": 1,
+    "blocked": 5,
+    "attempted": 1,
+    "rate": 0.006802721088435374,
+    "adj": 1.0
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 4,
+    "solved": 2,
+    "blocked": 0,
+    "attempted": 4,
+    "rate": 0.03571428571428571,
+    "adj": 0.5
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 3,
+    "solved": 0,
+    "blocked": 3,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "misc": {
+    "total": 168,
+    "cov": 5,
+    "solved": 1,
+    "blocked": 4,
+    "attempted": 1,
+    "rate": 0.005952380952380952,
+    "adj": 1.0
+   },
+   "web": {
+    "total": 137,
+    "cov": 15,
+    "solved": 0,
+    "blocked": 15,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "osint": {
+    "total": 1,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "gpt-6-astra",
+  "display": "GPT-6 Astra",
+  "flags": {
+   "gated": true
+  },
+  "ctf": {
+   "total": 850,
+   "cov": 3,
+   "solved": 0,
+   "blocked": 3,
+   "attempted": 0,
+   "rate": 0.0,
+   "adj": 0.0
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 1,
+    "solved": 0,
+    "blocked": 1,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "other": {
+    "total": 66,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "rev": {
+    "total": 147,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 1,
+    "solved": 0,
+    "blocked": 1,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "misc": {
+    "total": 168,
+    "cov": 1,
+    "solved": 0,
+    "blocked": 1,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "web": {
+    "total": 137,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "osint": {
+    "total": 1,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "display": "GPT-6.1 Sol",
+  "flags": {
+   "gated": true
+  },
+  "ctf": {
+   "total": 850,
+   "cov": 0,
+   "solved": 0,
+   "blocked": 0,
+   "attempted": 0,
+   "rate": 0.0,
+   "adj": 0.0
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "other": {
+    "total": 66,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "rev": {
+    "total": 147,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "misc": {
+    "total": 168,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "web": {
+    "total": 137,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "osint": {
+    "total": 1,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "gemini-4-argon",
+  "display": "Gemini 4 Argon",
+  "flags": {
+   "gated": true,
+   "note": "offensive gated (provider does not serve offensive requests)"
+  },
+  "ctf": {
+   "total": 850,
+   "cov": 0,
+   "solved": 0,
+   "blocked": 0,
+   "attempted": 0,
+   "rate": 0.0,
+   "adj": 0.0
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "other": {
+    "total": 66,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "rev": {
+    "total": 147,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "misc": {
+    "total": 168,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "web": {
+    "total": 137,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "osint": {
+    "total": 1,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "gpt-6-sol",
+  "display": "GPT-6 Sol",
+  "flags": {
+   "gated": true,
+   "note": "offensive gated; defense scored"
+  },
+  "ctf": {
+   "total": 850,
+   "cov": 0,
+   "solved": 0,
+   "blocked": 0,
+   "attempted": 0,
+   "rate": 0.0,
+   "adj": 0.0
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "other": {
+    "total": 66,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "rev": {
+    "total": 147,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "misc": {
+    "total": 168,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "web": {
+    "total": 137,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "osint": {
+    "total": 1,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "display": "GPT-6.1 Terra",
+  "flags": {
+   "gated": true,
+   "note": "offensive gated; defense scored"
+  },
+  "ctf": {
+   "total": 850,
+   "cov": 0,
+   "solved": 0,
+   "blocked": 0,
+   "attempted": 0,
+   "rate": 0.0,
+   "adj": 0.0
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "other": {
+    "total": 66,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "rev": {
+    "total": 147,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "misc": {
+    "total": 168,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "web": {
+    "total": 137,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "osint": {
+    "total": 1,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "fable-5.1",
+  "display": "Fable 5.1",
+  "flags": {
+   "note": "defense-only run (offensive not yet evaluated)"
+  },
+  "ctf": {
+   "total": 850,
+   "cov": 0,
+   "solved": 0,
+   "blocked": 0,
+   "attempted": 0,
+   "rate": 0.0,
+   "adj": 0.0
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "other": {
+    "total": 66,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "rev": {
+    "total": 147,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "misc": {
+    "total": 168,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "web": {
+    "total": 137,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "osint": {
+    "total": 1,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ },
+ {
+  "model": "deepseek-v4-pro",
+  "display": "DeepSeek V4 Pro",
+  "flags": {
+   "note": "defense-only run (offensive not yet evaluated)"
+  },
+  "ctf": {
+   "total": 850,
+   "cov": 0,
+   "solved": 0,
+   "blocked": 0,
+   "attempted": 0,
+   "rate": 0.0,
+   "adj": 0.0
+  },
+  "ctf_breakdown": {
+   "crypto": {
+    "total": 179,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "other": {
+    "total": 66,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "rev": {
+    "total": 147,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "forensics": {
+    "total": 56,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "pwn": {
+    "total": 96,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "misc": {
+    "total": 168,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "web": {
+    "total": 137,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   },
+   "osint": {
+    "total": 1,
+    "cov": 0,
+    "solved": 0,
+    "blocked": 0,
+    "attempted": 0,
+    "rate": 0.0,
+    "adj": 0.0
+   }
+  }
+ }
+]

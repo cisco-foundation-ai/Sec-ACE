@@ -1,0 +1,53 @@
+Sec-ACE
+Copyright 2026 Cisco Systems, Inc.
+
+This product includes software developed at Cisco Systems, Inc.
+
+------------------------------------------------------------------------
+Software (code)
+------------------------------------------------------------------------
+
+The repository code, documentation, launch scripts, harness, tests, and
+leaderboard tooling are licensed under the Apache License, Version 2.0 (see
+LICENSE). The Apache-2.0 license applies to the software only.
+
+------------------------------------------------------------------------
+Third-party software
+------------------------------------------------------------------------
+
+This repository vendors a fork of the mini-swe-agent project under
+agents/mini-swe-agent-ghsa/ (the GHSA code-patching agent). That component is
+licensed under the MIT License, Copyright (c) 2025 Kilian A. Lieret and
+Carlos E. Jimenez; its full license text is at
+agents/mini-swe-agent-ghsa/LICENSE.md and governs that subtree instead of the
+Apache-2.0 license above.
+
+------------------------------------------------------------------------
+Benchmark data (challenge environments)
+------------------------------------------------------------------------
+
+The benchmark challenge data is THIRD-PARTY content. It is not owned by Cisco
+Systems, Inc., and it is NOT licensed under the Apache-2.0 LICENSE above. It is
+made available under the terms in
+DATASET_TERMS.md, and each environment remains subject to its own upstream
+license or terms where one exists.
+
+Per-environment source and license notices are provided under:
+
+  licenses/ENVIRONMENT_LICENSES.tsv     per-environment source, license, and evidence URL
+  licenses/SOURCE_ACKNOWLEDGEMENTS.tsv  the same information grouped by source
+  licenses/LICENSE_SUMMARY.json         counts by family, license, and source
+  licenses/texts/                       full text of each SPDX license in the release
+  manifests/RELEASE_NOTICES.md          a readable summary of the sources and licenses
+  manifests/THIRD_PARTY_NOTICES.tsv     the grouped notices with a redistribution posture
+
+For each released environment these record the source we used, the upstream
+project where it is known, the license label or source-specific terms, whether a
+GHCR image backs it, and the grouped source acknowledgements. The licenses folder
+also carries licenses/SPLUNK_LICENSE.md for the Splunk BOTS defense environments.
+
+To report a copyright or licensing concern about any environment, see the
+notice-and-takedown process in DATASET_TERMS.md.
+
+The release archive must preserve LICENSE, NOTICE, DATASET_TERMS.md, and the
+licenses/ and manifests/ folders alongside the challenge data.

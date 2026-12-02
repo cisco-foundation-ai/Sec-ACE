@@ -1,0 +1,27 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+name: splunk_search
+signature: "splunk_search(keywords: str)"
+one_line: "Splunk keyword search — fast exploration of unfamiliar data."
+applies_to_envs: [splunk-bots]
+
+guide: |
+  ### `splunk_search(keywords)` — keyword search over the Splunk index
+
+  Use this for quick exploration when you don't know the exact data
+  structure yet. Returns raw events with all fields populated, so you
+  can see what fields exist and how they're named.
+
+  **When to use:**
+  - Initial exploration: `splunk_search("malware.exe")`,
+    `splunk_search("192.168.1.100")`
+  - Finding strings, IPs, usernames, file names, hashes
+  - Before writing a complex query — see the data first
+
+  **Examples:**
+  - `splunk_search("malware.exe")` — find any events mentioning the file
+  - `splunk_search("192.168.1.100")` — find all events involving this IP
+  - `splunk_search("failed login admin")` — find failed logons for admin
+
+  **Note:** Returns raw events. Good for discovering field names and
+  data patterns. Switch to `splunk_query` for stats / counts / filters.

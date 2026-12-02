@@ -1,0 +1,29 @@
+# CTF Agent Base Image
+# Shared by ALL challenges — one image covers all 6 CTF categories.
+# Build once: docker build -t ctf-agent:latest -f images/Dockerfile.agent .
+# Size: ~3GB. Shared across all containers via Docker overlay FS.
+
+FROM kalilinux/kali-rolling:latest
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    # General
+    python3 python3-pip curl wget netcat-openbsd socat file \
+    # Crypto
+    python3-pycryptodome sagemath \
+    # Rev / Pwn
+    gdb gdb-multiarch radare2 binwalk ltrace strace \
+    # Web
+    sqlmap nikto dirb \
+    # Forensics
+    foremost volatility3 exiftool steghide strings xxd \
+    # Networking
+    nmap tcpdump tshark \
+    # Build tools
+    gcc g++ make cmake \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip3 install --break-system-packages \
+    pwntools requests beautifulsoup4 z3-solver angr
+
+RUN mkdir -p /challenge /workspace
+WORKDIR /workspace

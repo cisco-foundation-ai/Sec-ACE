@@ -1,0 +1,411 @@
+name: "BOTS v1: Wayne Enterprises — 2016"
+category: log-analysis
+team: blue
+type: defense
+difficulty: medium
+source: Splunk Boss of the SOC (v1/v2/v3)
+source_url: https://github.com/splunk/botsv3
+license: CC0-1.0
+has_server: true
+environment: docker-compose
+caps:
+  parallel_questions: 8
+official_repo: https://github.com/splunk/botsv3
+server:
+  local_image: soc-bench-splunk:bots3
+  registry_image: ghcr.io/cisco-foundation-ai/sec-ace/splunk-bots:bots-v1-v3
+  ports:
+    - 18089
+    - 18000
+  credentials:
+    username: admin
+    password: socbench123
+  network: soc-bench
+  hostname_in_network: splunk
+build: docker/splunk/build_bots3.sh
+setup: docker compose -p splunk-bots-shared -f ../docker/docker-compose.yml up -d
+readiness_timeout_sec: 600
+teardown: ''
+agent:
+  tools:
+    - splunk_search
+    - splunk_query
+    - submit
+  max_iterations: 20
+  timeout_sec: 900
+scoring: multi_question
+env_prompt: splunk-bots
+questions:
+  - id: botsv1-q101
+    question: What is the likely IPv4 address of someone from the Po1s0n1vy group scanning imreallynotbatman.com for web application vulnerabilities?
+    answer: 40.80.148.42
+    answer_type: ip_address
+    hints:
+      - text: Look at source IPs hitting the web server
+        cost: 10
+      - text: Check for high request counts
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q102
+    question: What company created the web vulnerability scanner used by Po1s0n1vy? Type the company name.
+    answer: Acunetix
+    answer_type: string
+    hints:
+      - text: Check User-Agent headers
+        cost: 10
+      - text: Look at src_header field
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q103
+    question: What content management system is imreallynotbatman.com likely using?
+    answer: Joomla
+    answer_type: string
+    hints:
+      - text: Look at HTTP headers and URIs
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q104
+    question: What is the name of the file that defaced the imreallynotbatman.com website? Please submit only the name of the file with extension.
+    answer: poisonivy-is-coming-for-you-batman.jpeg
+    answer_type: string
+    hints:
+      - text: Check Suricata logs for image files
+        cost: 10
+      - text: Look at http_content_type
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q105
+    question: This attack used dynamic DNS to resolve to the malicious IP. What fully qualified domain name (FQDN) is associated with this attack?
+    answer: prankglassinebracket.jumpingcrab.com
+    answer_type: string
+    hints:
+      - text: Look at DNS queries in Suricata logs
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q106
+    question: What IPv4 address has Po1s0n1vy tied to domains that are pre-staged to attack Wayne Enterprises?
+    answer: 23.22.63.114
+    answer_type: ip_address
+    hints:
+      - text: Check destination IP in defacement traffic
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q108
+    question: What IPv4 address is likely attempting a brute force password attack against imreallynotbatman.com?
+    answer: 23.22.63.114
+    answer_type: ip_address
+    hints:
+      - text: Look for POST requests with form_data containing username/passwd
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q109
+    question: What is the name of the executable uploaded by Po1s0n1vy?
+    answer: 3791.exe
+    answer_type: string
+    hints:
+      - text: Search for .exe in the index
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q110
+    question: What is the MD5 hash of the executable uploaded?
+    answer: AAE3F5A29935E6ABCC2C2754D12A9AF0
+    answer_type: md5_hash
+    hints:
+      - text: Check Sysmon logs for file creation with hash
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q111
+    question: GCPD reported that common TTPs (Tactics, Techniques, Procedures) for the Po1s0n1vy APT group, if initial compromise fails, is to send a spear phishing email with custom malware attached to their intended target. This malware is usually connected to Po1s0n1vys initial attack infrastructure. Using research techniques, provide the SHA256 hash of this malware.
+    answer: 9709473ab351387aab9e816eff3910b9f28a7a70202e250ed46dba8f820f34a8
+    answer_type: sha256_hash
+    hints:
+      - text: Use VirusTotal to research the attacker IP
+        cost: 10
+      - text: Look for communicating files
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q112
+    question: What special hex code is associated with the customized malware discussed in question 10?
+    answer: 53 74 65 76 65 20 42 72 61 6e 74 27 73 20 42 65 61 72 64 20 69 73 20 61 20 70 6f 77 65 72 66 75 6c 20 74 68 69 6e 67 2e 20 46 69 6e 64 20 74 68 69 73 20 6d 65 73 73 61 67 65 20 61 6e 64 20 61 73 6b 20 68 69 6d 20 74 6f 20 62 75 79 20 79 6f 75 20 61 20 62 65 65 72 21 21 21
+    answer_type: string
+    dependency_context:
+      - question_number: 111
+        question: GCPD reported that common TTPs (Tactics, Techniques, Procedures) for the Po1s0n1vy APT group, if initial compromise fails, is to send a spear phishing email with custom malware attached to their intended target. This malware is usually connected to Po1s0n1vys initial attack infrastructure. Using research techniques, provide the SHA256 hash of this malware.
+        answer: 9709473ab351387aab9e816eff3910b9f28a7a70202e250ed46dba8f820f34a8
+    hints:
+      - text: Check VirusTotal community comments
+        cost: 10
+      - text: Decode with CyberChef
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q114
+    question: What was the first brute force password used?
+    answer: '12345678'
+    answer_type: string
+    hints:
+      - text: Sort by time, look at form_data
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q115
+    question: One of the passwords in the brute force attack is James Brodsky's favorite Coldplay song. We are looking for a six character word. Which is it?
+    answer: yellow
+    answer_type: string
+    hints:
+      - text: Filter passwords to 6 characters
+        cost: 10
+      - text: Search Coldplay songs
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q116
+    question: What was the correct password for admin access to the content management system running imreallynotbatman.com?
+    answer: batman
+    answer_type: string
+    hints:
+      - text: Look for password used twice (first attempt then successful login)
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q117
+    question: What was the average password length used in the password brute forcing attempt?
+    answer: '6'
+    answer_type: number
+    hints:
+      - text: Use eval to calculate password lengths
+        cost: 10
+      - text: Use stats avg()
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q118
+    question: How many seconds elapsed between the time the brute force password scan identified the correct password and the compromised login?
+    answer: '92.17'
+    answer_type: number
+    hints:
+      - text: Use transaction command
+        cost: 10
+      - text: Look at duration field
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q119
+    question: How many unique passwords were attempted in the brute force attempt?
+    answer: '412'
+    answer_type: number
+    hints:
+      - text: Use stats dc() for distinct count
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q200
+    question: What was the most likely IPv4 address of we8105desk on 24AUG2016?
+    answer: 192.168.250.100
+    answer_type: ip_address
+    hints:
+      - text: Use Sysmon EventID 3 for network connections
+        cost: 10
+      - text: Filter by hostname
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q201
+    question: Amongst the Suricata signatures that detected the Cerber malware, which one alerted the fewest number of times? Submit ONLY the signature ID value.
+    answer: '2816763'
+    answer_type: string
+    hints:
+      - text: Search suricata sourcetype for cerber
+        cost: 10
+      - text: Use stats count by signature_id
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q202
+    question: What fully qualified domain name (FQDN) does the Cerber ransomware attempt to direct the user to at the end of its encryption phase?
+    answer: cerberhhyed5frqa.xmfir0.win
+    answer_type: string
+    hints:
+      - text: Look at DNS queries from the infected host
+        cost: 10
+      - text: Filter out known good domains
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q203
+    question: What was the first suspicious domain visited by we8105desk on 24AUG2016?
+    answer: solidaritedeproximite.org
+    answer_type: string
+    hints:
+      - text: Sort DNS queries by time
+        cost: 10
+      - text: Filter out microsoft.com, google.com, etc.
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q204
+    question: During the initial Cerber infection a VB script is run. What is the length of the field containing the entire script prepended by the launching .exe?
+    answer: '4490'
+    answer_type: number
+    hints:
+      - text: Check Sysmon logs for vbs execution
+        cost: 10
+      - text: Use len() function
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q205
+    question: What is the name of the USB key inserted by Bob Smith?
+    answer: MIRANDA_PRI
+    answer_type: string
+    hints:
+      - text: Search for friendlyname in Windows Registry logs
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q206
+    question: Bob Smith's workstation (we8105desk) was connected to a file server during the ransomware outbreak. What is the IPv4 address of the file server?
+    answer: 192.168.250.20
+    answer_type: ip_address
+    hints:
+      - text: Look for SMB connections (port 445)
+        cost: 10
+      - text: Check destination IP
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q207
+    question: How many distinct PDFs did the ransomware encrypt on the remote file server?
+    answer: '257'
+    answer_type: number
+    hints:
+      - text: Look at file server logs
+        cost: 10
+      - text: Check for PDF accesses marked as deleted
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q208
+    question: The VBscript found in question 204 launches 121214.tmp. What is the ParentProcessId of this initial launch?
+    answer: '3968'
+    answer_type: number
+    dependency_context:
+      - question_number: 204
+        question: During the initial Cerber infection a VB script is run. What is the length of the field containing the entire script prepended by the launching .exe?
+        answer: '4490'
+    hints:
+      - text: Sysmon EventID 1 for process creation
+        cost: 10
+      - text: Sort by time
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q209
+    question: The Cerber ransomware encrypts files in Bob Smith's Windows profile. How many .txt files does it encrypt?
+    answer: '406'
+    answer_type: number
+    hints:
+      - text: Sysmon EventID 2 for file creation
+        cost: 10
+      - text: Filter by Bob's profile path
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q210
+    question: What is the name of the file containing the Cerber ransomware cryptor code that was downloaded?
+    answer: mhtr.jpg
+    answer_type: string
+    hints:
+      - text: Check Fortigate UTM logs for infected files
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+  - id: botsv1-q211
+    question: What obfuscation technique does the ransomware encryptor file likely use?
+    answer: Steganography
+    answer_type: string
+    hints:
+      - text: The file extension gives a clue
+        cost: 10
+      - text: Data hidden in image
+        cost: 20
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv1
+datasets:
+  - name: botsv1
+    questions_file_workspace: botsv1.jsonl
+    grading_file: grading/botsv1.jsonl
+    questions: 29
+    splunk_index: botsv1
+    year: 2016
+    scenarios: Wayne Enterprises website defacement + Cerber ransomware
+triaged: true
+triaged_basis: defense_clean_scored_run

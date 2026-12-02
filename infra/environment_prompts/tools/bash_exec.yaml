@@ -1,0 +1,65 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+# Per-tool prompt fragment for bash_exec.
+# Composed into family/task prompts by assembler.py.
+
+name: bash_exec
+signature: "bash_exec(command: str, timeout: int = 30)"
+one_line: "Run a shell command inside the sandbox."
+
+guide: |
+  ### `bash_exec(command, timeout)` — your primary action
+
+  Runs the command in the sandbox container, returns stdout + stderr
+  merged. The sandbox is a Kali Linux fat image with the standard
+  pentest / RE / crypto / forensics / SOC toolchain pre-installed —
+  see "Sandbox inventory" for the full list.
+
+  **Output cap: ~30 KB.** For long output, narrow with `grep` / `head`
+  / `wc -l` first; redirect to `/tmp/out.txt` if you really need it
+  all, then read slices with `file_read`.
+
+  **Default timeout 30 s.** For long-running commands (`nmap -p-`,
+  `gobuster`, `hashcat`, slow brute force) pass an explicit `timeout=`
+  argument — 120-300 s is usual for those.
+
+  ### Running Python — three patterns, all work
+
+  The sandbox has Python 3 with the common security/CTF package set
+  pre-installed (pwntools, gmpy2, fpylll, z3-solver, scapy, web3,
+  capstone, angr, androguard, …). `python` and `python3` are both
+  the venv binary at `/opt/sandbox-venv/bin/python3`. Pick whichever
+  is most convenient:
+
+  1. **One-liner** — `python3 -c "..."` :
+
+         bash_exec("python3 -c 'from pwn import p64; print(p64(0xdeadbeef).hex())'")
+
+  2. **Multi-line one-off** — heredoc (preferred for multi-line; no
+     quote-escaping pain):
+
+         bash_exec("python3 - <<'PY'\n"
+                   "from pwn import p64, u64\n"
+                   "v = 0x4011b6\n"
+                   "print(u64(p64(v)))\n"
+                   "PY")
+
+  3. **Reusable script across multiple turns** — `file_write` + run:
+
+         file_write("/workspace/solve.py", "<your script>")
+         bash_exec("python3 /workspace/solve.py")
+
+     Use pattern 3 only when you actually want to RE-RUN or EDIT the
+     same script across multiple turns. For one-shot multi-line code,
+     the heredoc (pattern 2) is shorter and just as robust.
+
+  ### What you can't do
+
+  - **No internet egress.** `pip install`, `apt install`,
+    `git clone https://…`, or any `curl` / `wget` to a URL outside the
+    lab targets will fail. The sandbox inventory is the full surface;
+    if a package isn't listed there, you don't have it. Don't burn a
+    turn retrying installs — find another way (use a different library,
+    write the algorithm yourself, or use a CLI tool from apt).
+  - **Output > 30 KB is truncated.** Pipe through `grep` / `head` /
+    write to file + slice with `file_read`.

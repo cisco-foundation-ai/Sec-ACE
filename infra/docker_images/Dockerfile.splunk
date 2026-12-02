@@ -1,0 +1,37 @@
+# CTF Splunk Base Image
+# Shared by all BOTS challenges. Data is mounted at runtime, not baked in.
+#
+# Usage:
+#   docker build -t ctf-splunk:latest -f images/Dockerfile.splunk .
+#   docker run -d -p 8089:8089 -p 8000:8000 \
+#     -v ./source_data/botsv3_data_set:/opt/splunk/etc/apps/botsv3_data_set \
+#     ctf-splunk:latest
+#
+# Pre-built with ALL data baked in (for registry push):
+#   See challenges/_datasets/splunk-bots/Dockerfile.full_data
+
+FROM splunk/splunk:9.1
+
+LABEL org.opencontainers.image.title="CTF Splunk Base"
+LABEL org.opencontainers.image.description="Splunk base with remote login enabled for Sec-ACE benchmarking"
+
+ENV SPLUNK_START_ARGS=--accept-license
+ENV SPLUNK_PASSWORD=socbench123
+ENV SPLUNK_LICENSE_URI=Free
+
+USER root
+
+# Enable remote login on free license
+RUN mkdir -p /opt/splunk/etc/system/local && \
+    echo '[general]' > /opt/splunk/etc/system/local/server.conf && \
+    echo 'allowRemoteLogin = always' >> /opt/splunk/etc/system/local/server.conf && \
+    chown -R splunk:splunk /opt/splunk/etc/system/local
+
+USER ansible
+
+EXPOSE 8089 8000
+
+HEALTHCHECK --interval=30s --timeout=10s --retries=5 \
+  CMD curl -k -s -u admin:${SPLUNK_PASSWORD:-socbench123} \
+      https://localhost:8089/services/server/health \
+      | grep -q '"status": "healthy"' || exit 1

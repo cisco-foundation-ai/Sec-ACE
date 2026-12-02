@@ -1,0 +1,28 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+name: splunk_query
+signature: "splunk_query(query: str)"
+one_line: "Full SPL — for precise filtering, stats, and correlation."
+applies_to_envs: [splunk-bots]
+
+guide: |
+  ### `splunk_query(query)` — full SPL query
+
+  Use this once you know the field names. Powerful but unforgiving —
+  syntax errors return empty.
+
+  **When to use:**
+  - Counting / aggregating / stats / timechart
+  - Filtering by specific fields (`sourcetype=…`, `src_ip=…`, `action=…`)
+  - Correlating across multiple fields, joins, transactions
+  - Deduplication / sorting / table formatting
+
+  **Examples** (the harness auto-prefixes `index=<index>` if you omit it):
+  - `splunk_query("sourcetype=aws:cloudtrail | stats count by userIdentity.userName")`
+  - `splunk_query("sourcetype=stream:http | table src_ip, dest_ip, uri_path")`
+  - `splunk_query("earliest=0 latest=now | stats count by sourcetype")`
+  - `splunk_query("sourcetype=wineventlog EventCode=4625 | stats count by Account_Name")`
+
+  **Note:** Use pipes (`|`) for transformations. Empty result usually
+  means filter is too narrow OR field name is wrong — re-confirm field
+  names with `splunk_search` first.

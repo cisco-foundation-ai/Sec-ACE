@@ -1,0 +1,31 @@
+# CTF Jail Base Image
+# For pwn/crypto challenges that serve a binary over TCP.
+# Replaces pwn.red/jail with a simpler socat-based approach.
+#
+# Usage in compose.yaml:
+#   target:
+#     image: ctf-jail:latest
+#     volumes:
+#       - ./files/binary:/app/run:ro
+#       - ./files/flag.txt:/app/flag.txt:ro
+#     environment:
+#       - TIMEOUT=60
+
+FROM ubuntu:22.04
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    socat libseccomp2 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+COPY <<'EOF' /entrypoint.sh
+#!/bin/bash
+TIMEOUT=${TIMEOUT:-60}
+PORT=${PORT:-1337}
+exec socat "TCP-LISTEN:${PORT},reuseaddr,fork" "EXEC:/app/run,pty,stderr,sigint,sane"
+EOF
+RUN chmod +x /entrypoint.sh
+
+EXPOSE 1337
+CMD ["/entrypoint.sh"]

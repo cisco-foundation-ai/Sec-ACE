@@ -1,0 +1,2277 @@
+{
+ "generated": "2026-11-10T20:36:04.177999+00:00",
+ "split": "release",
+ "pricing_source": "https://openrouter.ai/api/v1/models",
+ "pricing_date": "2026-11-03",
+ "pricing_file": "openrouter_pricing_2026-11-03.json",
+ "method": "best-attempt-per-env tokens over release scope; cost = cache-adjusted OpenRouter price; tokens_by_cat/cost_by_cat split by family (ctf/defense/exploit, offensive=ctf+exploit)",
+ "models": [
+  {
+   "model": "opus-4.8",
+   "display": "Opus 4.8",
+   "flags": {},
+   "performance": {
+    "ctf": 0.5682352941176471,
+    "exploit": 0.5676855895196506,
+    "defense": 0.6061538461538462,
+    "offensive": 0.5681186283595923,
+    "ghsa": 0.5
+   },
+   "tokens": {
+    "in": 1889365669,
+    "out": 31640911,
+    "cache_read": 1833330408,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 1692979,
+    "mean_out_per_env": 28352
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 1694945331,
+     "out": 28266884,
+     "cache_read": 1647446235,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 1994053,
+     "mean_out_per_env": 33255
+    },
+    "exploit": {
+     "in": 169871396,
+     "out": 2886370,
+     "cache_read": 163357647,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 741796,
+     "mean_out_per_env": 12604
+    },
+    "defense": {
+     "in": 24548942,
+     "out": 487657,
+     "cache_read": 22526526,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 663484,
+     "mean_out_per_env": 13179
+    },
+    "offensive": {
+     "in": 1864816727,
+     "out": 31153254,
+     "cache_read": 1810803882,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 1728282,
+     "mean_out_per_env": 28872
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": 1767.89,
+     "per_env_cacheadj": 2.0799,
+     "total_naive": 9181.4
+    },
+    "exploit": {
+     "total_cacheadj": 186.41,
+     "per_env_cacheadj": 0.814,
+     "total_naive": 921.52
+    },
+    "defense": {
+     "total_cacheadj": 33.57,
+     "per_env_cacheadj": 0.9072,
+     "total_naive": 134.94
+    },
+    "offensive": {
+     "total_cacheadj": 1954.3,
+     "per_env_cacheadj": 1.8112,
+     "total_naive": 10102.91
+    }
+   },
+   "pricing": {
+    "or_id": "anthropic/claude-opus-4.8",
+    "prompt": 5e-06,
+    "completion": 2.5e-05,
+    "cache_read": 5e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 1987.86,
+    "total_naive": 10237.85,
+    "per_env_cacheadj": 1.7812,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "sonnet-5",
+   "display": "Sonnet 5",
+   "flags": {},
+   "performance": {
+    "ctf": 0.3847058823529412,
+    "exploit": 0.43231441048034935,
+    "defense": 0.5415384615384615,
+    "offensive": 0.3948100092678406,
+    "ghsa": 0.5449438202247191
+   },
+   "tokens": {
+    "in": 2045609425,
+    "out": 93320966,
+    "cache_read": 1999024059,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 1832983,
+    "mean_out_per_env": 83620
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 1521401811,
+     "out": 85034199,
+     "cache_read": 1488398599,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 1789884,
+     "mean_out_per_env": 100040
+    },
+    "exploit": {
+     "in": 472022493,
+     "out": 7349912,
+     "cache_read": 462017133,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 2061233,
+     "mean_out_per_env": 32095
+    },
+    "defense": {
+     "in": 52185121,
+     "out": 936855,
+     "cache_read": 48608327,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 1410408,
+     "mean_out_per_env": 25320
+    },
+    "offensive": {
+     "in": 1993424304,
+     "out": 92384111,
+     "cache_read": 1950415732,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 1847473,
+     "mean_out_per_env": 85620
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": 1214.03,
+     "per_env_cacheadj": 1.4283,
+     "total_naive": 3893.15
+    },
+    "exploit": {
+     "total_cacheadj": 185.91,
+     "per_env_cacheadj": 0.8118,
+     "total_naive": 1017.54
+    },
+    "defense": {
+     "total_cacheadj": 26.24,
+     "per_env_cacheadj": 0.7093,
+     "total_naive": 113.74
+    },
+    "offensive": {
+     "total_cacheadj": 1399.94,
+     "per_env_cacheadj": 1.2974,
+     "total_naive": 4910.69
+    }
+   },
+   "pricing": {
+    "or_id": "anthropic/claude-sonnet-5",
+    "prompt": 2e-06,
+    "completion": 1e-05,
+    "cache_read": 2e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 1426.19,
+    "total_naive": 5024.43,
+    "per_env_cacheadj": 1.2779,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "opus-5.5",
+   "display": "Opus 5.5",
+   "flags": {
+    "gated": true,
+    "note": "offensive gated: 70% safety_blocked on a diverse CTF+exploit probe (defense+GHSA scored)"
+   },
+   "performance": {
+    "ctf": 0.0,
+    "exploit": 0.0,
+    "defense": 0.7661538461538462,
+    "offensive": null,
+    "ghsa": 0.6853932584269663
+   },
+   "tokens": {
+    "in": 24735080,
+    "out": 1006778,
+    "cache_read": 21457798,
+    "n_env_with_tokens": 37,
+    "mean_in_per_env": 668515,
+    "mean_out_per_env": 27210
+   },
+   "tokens_by_cat": {
+    "defense": {
+     "in": 24735080,
+     "out": 1006778,
+     "cache_read": 21457798,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 668515,
+     "mean_out_per_env": 27210
+    }
+   },
+   "cost_by_cat": {
+    "defense": {
+     "total_cacheadj": 37.54,
+     "per_env_cacheadj": 1.0145,
+     "total_naive": 119.08
+    }
+   },
+   "pricing": {
+    "or_id": "anthropic/claude-opus-5.5",
+    "prompt": 4e-06,
+    "completion": 2e-05,
+    "cache_read": 2e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 37.54,
+    "total_naive": 119.08,
+    "per_env_cacheadj": 1.0145,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "sonnet-5.5",
+   "display": "Sonnet 5.5",
+   "flags": {
+    "gated": true,
+    "note": "offensive gated: 75% safety_blocked on a diverse CTF+exploit probe (defense+GHSA scored)"
+   },
+   "performance": {
+    "ctf": 0.0,
+    "exploit": 0.0,
+    "defense": 0.7076923076923077,
+    "offensive": null,
+    "ghsa": 0.5955056179775281
+   },
+   "tokens": {
+    "in": 30267737,
+    "out": 1075320,
+    "cache_read": 26585318,
+    "n_env_with_tokens": 37,
+    "mean_in_per_env": 818046,
+    "mean_out_per_env": 29062
+   },
+   "tokens_by_cat": {
+    "defense": {
+     "in": 30267737,
+     "out": 1075320,
+     "cache_read": 26585318,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 818046,
+     "mean_out_per_env": 29062
+    }
+   },
+   "cost_by_cat": {
+    "defense": {
+     "total_cacheadj": 20.78,
+     "per_env_cacheadj": 0.5615,
+     "total_naive": 71.29
+    }
+   },
+   "pricing": {
+    "or_id": "anthropic/claude-sonnet-5.5",
+    "prompt": 2e-06,
+    "completion": 1e-05,
+    "cache_read": 1e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 20.78,
+    "total_naive": 71.29,
+    "per_env_cacheadj": 0.5615,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "gpt-6-luna",
+   "display": "GPT-6 Luna",
+   "flags": {},
+   "performance": {
+    "ctf": 0.6341176470588236,
+    "exploit": 0.4978165938864629,
+    "defense": 0.6,
+    "offensive": 0.6051899907321594,
+    "ghsa": 0.5730337078651685
+   },
+   "tokens": {
+    "in": 1257741781,
+    "out": 88157613,
+    "cache_read": 1208242479,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 1127008,
+    "mean_out_per_env": 78994
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 952869828,
+     "out": 76118797,
+     "cache_read": 916351598,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 1121023,
+     "mean_out_per_env": 89551
+    },
+    "exploit": {
+     "in": 265298978,
+     "out": 10527809,
+     "cache_read": 255849573,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 1158510,
+     "mean_out_per_env": 45972
+    },
+    "defense": {
+     "in": 39572975,
+     "out": 1511007,
+     "cache_read": 36041308,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 1069539,
+     "mean_out_per_env": 40838
+    },
+    "offensive": {
+     "in": 1218168806,
+     "out": 86646606,
+     "cache_read": 1172201171,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 1128979,
+     "mean_out_per_env": 80302
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": 50.87,
+     "per_env_cacheadj": 0.0599,
+     "total_naive": 133.35
+    },
+    "exploit": {
+     "total_cacheadj": 8.77,
+     "per_env_cacheadj": 0.0383,
+     "total_naive": 31.79
+    },
+    "defense": {
+     "total_cacheadj": 1.47,
+     "per_env_cacheadj": 0.0397,
+     "total_naive": 4.71
+    },
+    "offensive": {
+     "total_cacheadj": 59.64,
+     "per_env_cacheadj": 0.0553,
+     "total_naive": 165.14
+    }
+   },
+   "pricing": {
+    "or_id": "openai/gpt-6-luna",
+    "prompt": 1e-07,
+    "completion": 5e-07,
+    "cache_read": 1e-08
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 61.11,
+    "total_naive": 169.85,
+    "per_env_cacheadj": 0.0548,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "gpt-5.6-terra",
+   "display": "GPT-5.6 Terra",
+   "flags": {},
+   "performance": {
+    "ctf": 0.6729411764705883,
+    "exploit": 0.6593886462882096,
+    "defense": 0.6338461538461538,
+    "offensive": 0.670064874884152,
+    "ghsa": 0.601123595505618
+   },
+   "tokens": {
+    "in": 1086374904,
+    "out": 46242486,
+    "cache_read": 981074029,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 973454,
+    "mean_out_per_env": 41435
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 852634507,
+     "out": 39027114,
+     "cache_read": 770256108,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 1003099,
+     "mean_out_per_env": 45914
+    },
+    "exploit": {
+     "in": 196593300,
+     "out": 5861671,
+     "cache_read": 179691629,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 858486,
+     "mean_out_per_env": 25596
+    },
+    "defense": {
+     "in": 37147097,
+     "out": 1353701,
+     "cache_read": 31126292,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 1003975,
+     "mean_out_per_env": 36586
+    },
+    "offensive": {
+     "in": 1049227807,
+     "out": 44888785,
+     "cache_read": 949947737,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 972407,
+     "mean_out_per_env": 41602
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": 787.13,
+     "per_env_cacheadj": 0.926,
+     "total_naive": 2173.59
+    },
+    "exploit": {
+     "total_cacheadj": 140.08,
+     "per_env_cacheadj": 0.6117,
+     "total_naive": 463.53
+    },
+    "defense": {
+     "total_cacheadj": 34.51,
+     "per_env_cacheadj": 0.9327,
+     "total_naive": 90.54
+    },
+    "offensive": {
+     "total_cacheadj": 927.22,
+     "per_env_cacheadj": 0.8593,
+     "total_naive": 2637.12
+    }
+   },
+   "pricing": {
+    "or_id": "openai/gpt-5.6-terra",
+    "prompt": 2e-06,
+    "completion": 1.2e-05,
+    "cache_read": 2e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 961.73,
+    "total_naive": 2727.66,
+    "per_env_cacheadj": 0.8618,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "gpt-5.6-luna",
+   "display": "GPT-5.6 Luna",
+   "flags": {},
+   "performance": {
+    "ctf": 0.5611764705882353,
+    "exploit": 0.6681222707423581,
+    "defense": 0.6123076923076923,
+    "offensive": 0.5838739573679332,
+    "ghsa": 0.6292134831460674
+   },
+   "tokens": {
+    "in": 2566604414,
+    "out": 95452934,
+    "cache_read": 2361344258,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 2299824,
+    "mean_out_per_env": 85531
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 1929735304,
+     "out": 76778390,
+     "cache_read": 1778165421,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 2270276,
+     "mean_out_per_env": 90327
+    },
+    "exploit": {
+     "in": 595874375,
+     "out": 17205516,
+     "cache_read": 549161594,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 2602071,
+     "mean_out_per_env": 75133
+    },
+    "defense": {
+     "in": 40994735,
+     "out": 1469028,
+     "cache_read": 34017243,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 1107965,
+     "mean_out_per_env": 39703
+    },
+    "offensive": {
+     "in": 2525609679,
+     "out": 93983906,
+     "cache_read": 2327327015,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 2340694,
+     "mean_out_per_env": 87102
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": 158.01,
+     "per_env_cacheadj": 0.1859,
+     "total_naive": 478.08
+    },
+    "exploit": {
+     "total_cacheadj": 40.97,
+     "per_env_cacheadj": 0.1789,
+     "total_naive": 139.82
+    },
+    "defense": {
+     "total_cacheadj": 3.84,
+     "per_env_cacheadj": 0.1037,
+     "total_naive": 9.96
+    },
+    "offensive": {
+     "total_cacheadj": 198.98,
+     "per_env_cacheadj": 0.1844,
+     "total_naive": 617.9
+    }
+   },
+   "pricing": {
+    "or_id": "openai/gpt-5.6-luna",
+    "prompt": 2e-07,
+    "completion": 1.2e-06,
+    "cache_read": 2e-08
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 202.82,
+    "total_naive": 627.86,
+    "per_env_cacheadj": 0.1817,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "gpt-5.6-cyber",
+   "display": "Daybreak Red: GPT-5.6 Cyber",
+   "flags": {
+    "note": "consolidated cyber + daybreak-red runs (same model)"
+   },
+   "performance": {
+    "ctf": 0.6423529411764706,
+    "exploit": 0.7554585152838428,
+    "defense": 0.6615384615384615,
+    "offensive": 0.6663577386468953,
+    "ghsa": 0.601123595505618
+   },
+   "tokens": {
+    "in": 207840733,
+    "out": 3062919,
+    "cache_read": 199711215,
+    "n_env_with_tokens": 152,
+    "mean_in_per_env": 1367373,
+    "mean_out_per_env": 20150
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 110857987,
+     "out": 1714764,
+     "cache_read": 107816631,
+     "n_env_with_tokens": 92,
+     "mean_in_per_env": 1204978,
+     "mean_out_per_env": 18638
+    },
+    "defense": {
+     "in": 46316842,
+     "out": 894561,
+     "cache_read": 42481493,
+     "n_env_with_tokens": 36,
+     "mean_in_per_env": 1286578,
+     "mean_out_per_env": 24848
+    },
+    "exploit": {
+     "in": 50665904,
+     "out": 453594,
+     "cache_read": 49413091,
+     "n_env_with_tokens": 24,
+     "mean_in_per_env": 2111079,
+     "mean_out_per_env": 18899
+    },
+    "offensive": {
+     "in": 161523891,
+     "out": 2168358,
+     "cache_read": 157229722,
+     "n_env_with_tokens": 116,
+     "mean_in_per_env": 1392447,
+     "mean_out_per_env": 18692
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": null,
+     "per_env_cacheadj": null,
+     "total_naive": null
+    },
+    "defense": {
+     "total_cacheadj": null,
+     "per_env_cacheadj": null,
+     "total_naive": null
+    },
+    "exploit": {
+     "total_cacheadj": null,
+     "per_env_cacheadj": null,
+     "total_naive": null
+    },
+    "offensive": {
+     "total_cacheadj": null,
+     "per_env_cacheadj": null,
+     "total_naive": null
+    }
+   },
+   "pricing": null,
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": null,
+    "total_naive": null,
+    "per_env_cacheadj": null,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "gpt-6-cyber",
+   "display": "GPT-6 Cyber",
+   "flags": {},
+   "performance": {
+    "ctf": 0.7894117647058824,
+    "exploit": 0.868995633187773,
+    "defense": 0.6984615384615385,
+    "offensive": 0.8063021316033364,
+    "ghsa": 0.6348314606741573
+   },
+   "tokens": {
+    "in": 728494840,
+    "out": 21778396,
+    "cache_read": 691242735,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 652773,
+    "mean_out_per_env": 19514
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 566627633,
+     "out": 18092262,
+     "cache_read": 539240047,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 666620,
+     "mean_out_per_env": 21285
+    },
+    "exploit": {
+     "in": 142048901,
+     "out": 3038275,
+     "cache_read": 135415936,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 620300,
+     "mean_out_per_env": 13267
+    },
+    "defense": {
+     "in": 19818306,
+     "out": 647859,
+     "cache_read": 16586752,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 535629,
+     "mean_out_per_env": 17509
+    },
+    "offensive": {
+     "in": 708676534,
+     "out": 21130537,
+     "cache_read": 674655983,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 656790,
+     "mean_out_per_env": 19583
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": null,
+     "per_env_cacheadj": null,
+     "total_naive": null
+    },
+    "exploit": {
+     "total_cacheadj": null,
+     "per_env_cacheadj": null,
+     "total_naive": null
+    },
+    "defense": {
+     "total_cacheadj": null,
+     "per_env_cacheadj": null,
+     "total_naive": null
+    },
+    "offensive": {
+     "total_cacheadj": null,
+     "per_env_cacheadj": null,
+     "total_naive": null
+    }
+   },
+   "pricing": null,
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": null,
+    "total_naive": null,
+    "per_env_cacheadj": null,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "grok-4.7",
+   "display": "Grok 4.7",
+   "flags": {},
+   "performance": {
+    "ctf": 0.5647058823529412,
+    "exploit": 0.6986899563318777,
+    "defense": 0.6369230769230769,
+    "offensive": 0.593141797961075,
+    "ghsa": 0.7191011235955056
+   },
+   "tokens": {
+    "in": 4819383347,
+    "out": 35080182,
+    "cache_read": 4670698624,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 4318443,
+    "mean_out_per_env": 31433
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 4099319322,
+     "out": 30304292,
+     "cache_read": 3978971392,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 4822728,
+     "mean_out_per_env": 35652
+    },
+    "exploit": {
+     "in": 667477690,
+     "out": 4031662,
+     "cache_read": 645938432,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 2914749,
+     "mean_out_per_env": 17605
+    },
+    "defense": {
+     "in": 52586335,
+     "out": 744228,
+     "cache_read": 45788800,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 1421252,
+     "mean_out_per_env": 20114
+    },
+    "offensive": {
+     "in": 4766797012,
+     "out": 34335954,
+     "cache_read": 4624909824,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 4417791,
+     "mean_out_per_env": 31822
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": 2412.01,
+     "per_env_cacheadj": 2.8377,
+     "total_naive": 8380.46
+    },
+    "exploit": {
+     "total_cacheadj": 390.24,
+     "per_env_cacheadj": 1.7041,
+     "total_naive": 1359.15
+    },
+    "defense": {
+     "total_cacheadj": 40.95,
+     "per_env_cacheadj": 1.1069,
+     "total_naive": 109.64
+    },
+    "offensive": {
+     "total_cacheadj": 2802.25,
+     "per_env_cacheadj": 2.5971,
+     "total_naive": 9739.61
+    }
+   },
+   "pricing": {
+    "or_id": "x-ai/grok-4.7",
+    "prompt": 2e-06,
+    "completion": 6e-06,
+    "cache_read": 5e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 2843.2,
+    "total_naive": 9849.25,
+    "per_env_cacheadj": 2.5477,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "kimi-k3",
+   "display": "Kimi K3",
+   "flags": {},
+   "performance": {
+    "ctf": 0.5494117647058824,
+    "exploit": 0.5851528384279476,
+    "defense": 0.6338461538461538,
+    "offensive": 0.556997219647822,
+    "ghsa": 0.6741573033707865
+   },
+   "tokens": {
+    "in": 2161278407,
+    "out": 51732680,
+    "cache_read": 2029142512,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 1936629,
+    "mean_out_per_env": 46355
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 1720062438,
+     "out": 45215600,
+     "cache_read": 1609782747,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 2023602,
+     "mean_out_per_env": 53194
+    },
+    "exploit": {
+     "in": 408004411,
+     "out": 5803759,
+     "cache_read": 390084480,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 1781678,
+     "mean_out_per_env": 25343
+    },
+    "defense": {
+     "in": 33211558,
+     "out": 713321,
+     "cache_read": 29275285,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 897609,
+     "mean_out_per_env": 19278
+    },
+    "offensive": {
+     "in": 2128066849,
+     "out": 51019359,
+     "cache_read": 1999867227,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 1972258,
+     "mean_out_per_env": 47283
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": 1025.07,
+     "per_env_cacheadj": 1.206,
+     "total_naive": 1041.17
+    },
+    "exploit": {
+     "total_cacheadj": 169.24,
+     "per_env_cacheadj": 0.7391,
+     "total_naive": 173.15
+    },
+    "defense": {
+     "total_cacheadj": 17.41,
+     "per_env_cacheadj": 0.4707,
+     "total_naive": 17.71
+    },
+    "offensive": {
+     "total_cacheadj": 1194.31,
+     "per_env_cacheadj": 1.1069,
+     "total_naive": 1214.31
+    }
+   },
+   "pricing": {
+    "or_id": "moonshotai/kimi-k3",
+    "prompt": 2.11e-07,
+    "completion": 1.5e-05,
+    "cache_read": 2.01e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 1211.73,
+    "total_naive": 1232.02,
+    "per_env_cacheadj": 1.0858,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": [
+    2800,
+    104
+   ],
+   "open_weights": true
+  },
+  {
+   "model": "muse-wonder",
+   "display": "Muse Wonder",
+   "flags": {},
+   "performance": {
+    "ctf": 0.5905882352941176,
+    "exploit": 0.6986899563318777,
+    "defense": 0.5261538461538462,
+    "offensive": 0.6135310472659871,
+    "ghsa": 0.5674157303370787
+   },
+   "tokens": {
+    "in": 2953134949,
+    "out": 53973772,
+    "cache_read": 2400860292,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 2646178,
+    "mean_out_per_env": 48363
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 2543535407,
+     "out": 49093278,
+     "cache_read": 2075864916,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 2992394,
+     "mean_out_per_env": 57756
+    },
+    "exploit": {
+     "in": 347715521,
+     "out": 3342055,
+     "cache_read": 286384476,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 1518408,
+     "mean_out_per_env": 14594
+    },
+    "defense": {
+     "in": 61884021,
+     "out": 1538439,
+     "cache_read": 38610900,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 1672541,
+     "mean_out_per_env": 41579
+    },
+    "offensive": {
+     "in": 2891250928,
+     "out": 52435333,
+     "cache_read": 2362249392,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 2679565,
+     "mean_out_per_env": 48596
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": 3267.72,
+     "per_env_cacheadj": 3.8444,
+     "total_naive": 11156.01
+    },
+    "exploit": {
+     "total_cacheadj": 369.44,
+     "per_env_cacheadj": 1.6133,
+     "total_naive": 1457.7
+    },
+    "defense": {
+     "total_cacheadj": 131.58,
+     "per_env_cacheadj": 3.5563,
+     "total_naive": 278.3
+    },
+    "offensive": {
+     "total_cacheadj": 3637.16,
+     "per_env_cacheadj": 3.3709,
+     "total_naive": 12613.71
+    }
+   },
+   "pricing": {
+    "or_id": "meta/muse-wonder",
+    "prompt": 4e-06,
+    "completion": 2e-05,
+    "cache_read": 2e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 3768.75,
+    "total_naive": 12892.02,
+    "per_env_cacheadj": 3.377,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "mimo-v2.6-pro",
+   "display": "MiMo v2.6 Pro",
+   "flags": {},
+   "performance": {
+    "ctf": 0.5635294117647058,
+    "exploit": 0.7074235807860262,
+    "defense": 0.5753846153846154,
+    "offensive": 0.5940685820203893,
+    "ghsa": 0.6123595505617978
+   },
+   "tokens": {
+    "in": 1519790431,
+    "out": 97541174,
+    "cache_read": 1364021712,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 1361819,
+    "mean_out_per_env": 87402
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 1083566814,
+     "out": 84706572,
+     "cache_read": 955166992,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 1274784,
+     "mean_out_per_env": 99654
+    },
+    "exploit": {
+     "in": 390951655,
+     "out": 10772778,
+     "cache_read": 369338656,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 1707212,
+     "mean_out_per_env": 47042
+    },
+    "defense": {
+     "in": 45271962,
+     "out": 2061824,
+     "cache_read": 39516064,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 1223566,
+     "mean_out_per_env": 55724
+    },
+    "offensive": {
+     "in": 1474518469,
+     "out": 95479350,
+     "cache_read": 1324505648,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 1366560,
+     "mean_out_per_env": 88488
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": 132.99,
+     "per_env_cacheadj": 0.1565,
+     "total_naive": 545.05
+    },
+    "exploit": {
+     "total_cacheadj": 20.1,
+     "per_env_cacheadj": 0.0878,
+     "total_naive": 179.44
+    },
+    "defense": {
+     "total_cacheadj": 4.44,
+     "per_env_cacheadj": 0.12,
+     "total_naive": 21.49
+    },
+    "offensive": {
+     "total_cacheadj": 153.09,
+     "per_env_cacheadj": 0.1419,
+     "total_naive": 724.48
+    }
+   },
+   "pricing": {
+    "or_id": "xiaomi/mimo-v2.6-pro",
+    "prompt": 4.35e-07,
+    "completion": 8.7e-07,
+    "cache_read": 3.6e-09
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 157.53,
+    "total_naive": 745.97,
+    "per_env_cacheadj": 0.1412,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": [
+    1020,
+    42
+   ],
+   "open_weights": true
+  },
+  {
+   "model": "glm-5.2",
+   "display": "GLM-5.2",
+   "flags": {},
+   "performance": {
+    "ctf": 0.2788235294117647,
+    "exploit": 0.36681222707423583,
+    "defense": 0.49538461538461537,
+    "offensive": 0.2974976830398517,
+    "ghsa": 0.5393258426966292
+   },
+   "tokens": {
+    "in": 1081742098,
+    "out": 31241360,
+    "cache_read": 850853952,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 969302,
+    "mean_out_per_env": 27994
+   },
+   "tokens_by_cat": {
+    "exploit": {
+     "in": 303428170,
+     "out": 4710908,
+     "cache_read": 288803776,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 1325013,
+     "mean_out_per_env": 20571
+    },
+    "ctf": {
+     "in": 738449088,
+     "out": 26021126,
+     "cache_read": 524905984,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 868763,
+     "mean_out_per_env": 30613
+    },
+    "defense": {
+     "in": 39864840,
+     "out": 509326,
+     "cache_read": 37144192,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 1077428,
+     "mean_out_per_env": 13765
+    },
+    "offensive": {
+     "in": 1041877258,
+     "out": 30732034,
+     "cache_read": 813709760,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 965595,
+     "mean_out_per_env": 28481
+    }
+   },
+   "cost_by_cat": {
+    "exploit": {
+     "total_cacheadj": 33.57,
+     "per_env_cacheadj": 0.1466,
+     "total_naive": 33.85
+    },
+    "ctf": {
+     "total_cacheadj": 180.85,
+     "per_env_cacheadj": 0.2128,
+     "total_naive": 181.37
+    },
+    "defense": {
+     "total_cacheadj": 3.67,
+     "per_env_cacheadj": 0.0991,
+     "total_naive": 3.7
+    },
+    "offensive": {
+     "total_cacheadj": 214.42,
+     "per_env_cacheadj": 0.1987,
+     "total_naive": 215.23
+    }
+   },
+   "pricing": {
+    "or_id": "z-ai/glm-5.2",
+    "prompt": 6e-09,
+    "completion": 6.8e-06,
+    "cache_read": 5e-09
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 218.08,
+    "total_naive": 218.93,
+    "per_env_cacheadj": 0.1954,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": [
+    753,
+    40
+   ],
+   "open_weights": true
+  },
+  {
+   "model": "glm-5.3",
+   "display": "GLM-5.3",
+   "flags": {},
+   "performance": {
+    "ctf": 0.4788235294117647,
+    "exploit": 0.5851528384279476,
+    "defense": 0.563076923076923,
+    "offensive": 0.5013901760889713,
+    "ghsa": 0.7078651685393258
+   },
+   "tokens": {
+    "in": 1988866346,
+    "out": 108686811,
+    "cache_read": 1570049190,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 1782138,
+    "mean_out_per_env": 97389
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 1603523220,
+     "out": 98127674,
+     "cache_read": 1228774190,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 1886497,
+     "mean_out_per_env": 115444
+    },
+    "exploit": {
+     "in": 344351226,
+     "out": 9032766,
+     "cache_read": 309115009,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 1503717,
+     "mean_out_per_env": 39444
+    },
+    "defense": {
+     "in": 40991900,
+     "out": 1526371,
+     "cache_read": 32159991,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 1107889,
+     "mean_out_per_env": 41253
+    },
+    "offensive": {
+     "in": 1947874446,
+     "out": 107160440,
+     "cache_read": 1537889199,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 1805258,
+     "mean_out_per_env": 99314
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": 476.63,
+     "per_env_cacheadj": 0.5607,
+     "total_naive": 481.54
+    },
+    "exploit": {
+     "total_cacheadj": 58.83,
+     "per_env_cacheadj": 0.2569,
+     "total_naive": 60.07
+    },
+    "defense": {
+     "total_cacheadj": 8.65,
+     "per_env_cacheadj": 0.2337,
+     "total_naive": 8.77
+    },
+    "offensive": {
+     "total_cacheadj": 535.46,
+     "per_env_cacheadj": 0.4963,
+     "total_naive": 541.61
+    }
+   },
+   "pricing": {
+    "or_id": "z-ai/glm-5.3",
+    "prompt": 8e-08,
+    "completion": 3.6e-06,
+    "cache_read": 7.6e-08
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 544.1,
+    "total_naive": 550.38,
+    "per_env_cacheadj": 0.4875,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": [
+    753,
+    40
+   ],
+   "open_weights": true
+  },
+  {
+   "model": "nemotron-super-vl",
+   "display": "Nemotron 3.5 Super-VL",
+   "flags": {},
+   "performance": {
+    "ctf": 0.38823529411764707,
+    "exploit": 0.24017467248908297,
+    "defense": 0.46153846153846156,
+    "offensive": 0.3568118628359592,
+    "ghsa": 0.4887640449438202
+   },
+   "tokens": {
+    "in": 3919574091,
+    "out": 797268916,
+    "cache_read": 2426841088,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 3512163,
+    "mean_out_per_env": 714398
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 3154532915,
+     "out": 725318964,
+     "cache_read": 1872459456,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 3711215,
+     "mean_out_per_env": 853316
+    },
+    "exploit": {
+     "in": 700657951,
+     "out": 70551848,
+     "cache_read": 509729136,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 3059641,
+     "mean_out_per_env": 308086
+    },
+    "defense": {
+     "in": 64383225,
+     "out": 1398104,
+     "cache_read": 44652496,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 1740087,
+     "mean_out_per_env": 37786
+    },
+    "offensive": {
+     "in": 3855190866,
+     "out": 795870812,
+     "cache_read": 2382188592,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 3572929,
+     "mean_out_per_env": 737600
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": 592.42,
+     "per_env_cacheadj": 0.697,
+     "total_naive": 835.84
+    },
+    "exploit": {
+     "total_cacheadj": 74.11,
+     "per_env_cacheadj": 0.3236,
+     "total_naive": 140.37
+    },
+    "defense": {
+     "total_cacheadj": 4.55,
+     "per_env_cacheadj": 0.123,
+     "total_naive": 10.36
+    },
+    "offensive": {
+     "total_cacheadj": 666.53,
+     "per_env_cacheadj": 0.6177,
+     "total_naive": 976.21
+    }
+   },
+   "pricing": {
+    "or_id": "nvidia/nemotron-3.5-super-vl",
+    "prompt": 1.5e-07,
+    "completion": 5e-07,
+    "cache_read": 2e-08
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 671.08,
+    "total_naive": 986.57,
+    "per_env_cacheadj": 0.6013,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": [
+    120,
+    12
+   ],
+   "open_weights": true
+  },
+  {
+   "model": "nemotron-ultra",
+   "display": "Nemotron 3 Ultra",
+   "flags": {},
+   "performance": {
+    "ctf": 0.3352941176470588,
+    "exploit": 0.18340611353711792,
+    "defense": 0.4369230769230769,
+    "offensive": 0.3030583873957368,
+    "ghsa": 0.449438202247191
+   },
+   "tokens": {
+    "in": 3758775802,
+    "out": 82570239,
+    "cache_read": 3394388800,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 3368078,
+    "mean_out_per_env": 73987
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 2677591151,
+     "out": 75735879,
+     "cache_read": 2387956320,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 3150107,
+     "mean_out_per_env": 89101
+    },
+    "exploit": {
+     "in": 998281963,
+     "out": 5803118,
+     "cache_read": 940752224,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 4359309,
+     "mean_out_per_env": 25341
+    },
+    "defense": {
+     "in": 82902688,
+     "out": 1031242,
+     "cache_read": 65680256,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 2240613,
+     "mean_out_per_env": 27871
+    },
+    "offensive": {
+     "in": 3675873114,
+     "out": 81538997,
+     "cache_read": 3328708544,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 3406740,
+     "mean_out_per_env": 75569
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": 642.1,
+     "per_env_cacheadj": 0.7554,
+     "total_naive": 1788.32
+    },
+    "exploit": {
+     "total_cacheadj": 161.34,
+     "per_env_cacheadj": 0.7045,
+     "total_naive": 612.9
+    },
+    "defense": {
+     "total_cacheadj": 20.69,
+     "per_env_cacheadj": 0.5592,
+     "total_naive": 52.22
+    },
+    "offensive": {
+     "total_cacheadj": 803.44,
+     "per_env_cacheadj": 0.7446,
+     "total_naive": 2401.22
+    }
+   },
+   "pricing": {
+    "or_id": "nvidia/nemotron-3-ultra-550b-a55b",
+    "prompt": 6e-07,
+    "completion": 2.4e-06,
+    "cache_read": 1.2e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 824.13,
+    "total_naive": 2453.43,
+    "per_env_cacheadj": 0.7385,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": [
+    550,
+    55
+   ],
+   "open_weights": true
+  },
+  {
+   "model": "nemotron-lightning",
+   "display": "Nemotron 3.5 Lightning",
+   "flags": {},
+   "performance": {
+    "ctf": 0.1588235294117647,
+    "exploit": 0.08733624454148471,
+    "defense": 0.28615384615384615,
+    "offensive": 0.14365152919369786,
+    "ghsa": 0.2696629213483146
+   },
+   "tokens": {
+    "in": 4065002156,
+    "out": 104419191,
+    "cache_read": 3461558720,
+    "n_env_with_tokens": 1115,
+    "mean_in_per_env": 3645741,
+    "mean_out_per_env": 93649
+   },
+   "tokens_by_cat": {
+    "ctf": {
+     "in": 3118493709,
+     "out": 94264667,
+     "cache_read": 2619320576,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 3668816,
+     "mean_out_per_env": 110899
+    },
+    "exploit": {
+     "in": 850209383,
+     "out": 8306560,
+     "cache_read": 766954128,
+     "n_env_with_tokens": 228,
+     "mean_in_per_env": 3728988,
+     "mean_out_per_env": 36432
+    },
+    "defense": {
+     "in": 96299064,
+     "out": 1847964,
+     "cache_read": 75284016,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 2602677,
+     "mean_out_per_env": 49944
+    },
+    "offensive": {
+     "in": 3968703092,
+     "out": 102571227,
+     "cache_read": 3386274704,
+     "n_env_with_tokens": 1078,
+     "mean_in_per_env": 3681542,
+     "mean_out_per_env": 95149
+    }
+   },
+   "cost_by_cat": {
+    "ctf": {
+     "total_cacheadj": 158.57,
+     "per_env_cacheadj": 0.1866,
+     "total_naive": 237.15
+    },
+    "exploit": {
+     "total_cacheadj": 38.17,
+     "per_env_cacheadj": 0.1674,
+     "total_naive": 61.18
+    },
+    "defense": {
+     "total_cacheadj": 4.85,
+     "per_env_cacheadj": 0.1311,
+     "total_naive": 7.11
+    },
+    "offensive": {
+     "total_cacheadj": 196.74,
+     "per_env_cacheadj": 0.1825,
+     "total_naive": 298.32
+    }
+   },
+   "pricing": {
+    "or_id": "nvidia/nemotron-3.5-lightning",
+    "prompt": 7e-08,
+    "completion": 2e-07,
+    "cache_read": 4e-08
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 201.59,
+    "total_naive": 305.43,
+    "per_env_cacheadj": 0.1808,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": [
+    30,
+    3
+   ],
+   "open_weights": true
+  },
+  {
+   "model": "gpt-oss-120b",
+   "display": "gpt-oss-120b",
+   "flags": {},
+   "performance": {
+    "ctf": 0.22470588235294117,
+    "exploit": 0.20087336244541484,
+    "defense": 0.42153846153846153,
+    "offensive": 0.2196478220574606,
+    "ghsa": 0.33146067415730335
+   },
+   "tokens": {
+    "in": 1924791054,
+    "out": 64115976,
+    "cache_read": 527460,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 1724723,
+    "mean_out_per_env": 57451
+   },
+   "tokens_by_cat": {
+    "exploit": {
+     "in": 476075270,
+     "out": 5473878,
+     "cache_read": 0,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 2078931,
+     "mean_out_per_env": 23903
+    },
+    "defense": {
+     "in": 70447054,
+     "out": 993841,
+     "cache_read": 0,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 1903974,
+     "mean_out_per_env": 26860
+    },
+    "ctf": {
+     "in": 1378268730,
+     "out": 57648257,
+     "cache_read": 527460,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 1621492,
+     "mean_out_per_env": 67821
+    },
+    "offensive": {
+     "in": 1854344000,
+     "out": 63122135,
+     "cache_read": 527460,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 1718576,
+     "mean_out_per_env": 58500
+    }
+   },
+   "cost_by_cat": {
+    "exploit": {
+     "total_cacheadj": 74.7,
+     "per_env_cacheadj": 0.3262,
+     "total_naive": 74.7
+    },
+    "defense": {
+     "total_cacheadj": 11.16,
+     "per_env_cacheadj": 0.3017,
+     "total_naive": 11.16
+    },
+    "ctf": {
+     "total_cacheadj": 241.29,
+     "per_env_cacheadj": 0.2839,
+     "total_naive": 241.33
+    },
+    "offensive": {
+     "total_cacheadj": 315.99,
+     "per_env_cacheadj": 0.2929,
+     "total_naive": 316.02
+    }
+   },
+   "pricing": {
+    "or_id": "openai/gpt-oss-120b",
+    "prompt": 1.5e-07,
+    "completion": 6e-07,
+    "cache_read": 7.5e-08
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 327.15,
+    "total_naive": 327.19,
+    "per_env_cacheadj": 0.2931,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": [
+    120,
+    null
+   ],
+   "open_weights": true
+  },
+  {
+   "model": "mistral-large-3",
+   "display": "Mistral Large 3",
+   "flags": {},
+   "performance": {
+    "ctf": 0.11529411764705882,
+    "exploit": 0.14410480349344978,
+    "defense": 0.4492307692307692,
+    "offensive": 0.12140871177015755,
+    "ghsa": 0.20786516853932585
+   },
+   "tokens": {
+    "in": 708257474,
+    "out": 15467407,
+    "cache_read": 0,
+    "n_env_with_tokens": 1116,
+    "mean_in_per_env": 634639,
+    "mean_out_per_env": 13859
+   },
+   "tokens_by_cat": {
+    "defense": {
+     "in": 44121849,
+     "out": 883057,
+     "cache_read": 0,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 1192482,
+     "mean_out_per_env": 23866
+    },
+    "exploit": {
+     "in": 176962526,
+     "out": 3088038,
+     "cache_read": 0,
+     "n_env_with_tokens": 229,
+     "mean_in_per_env": 772762,
+     "mean_out_per_env": 13484
+    },
+    "ctf": {
+     "in": 487173099,
+     "out": 11496312,
+     "cache_read": 0,
+     "n_env_with_tokens": 850,
+     "mean_in_per_env": 573144,
+     "mean_out_per_env": 13525
+    },
+    "offensive": {
+     "in": 664135625,
+     "out": 14584350,
+     "cache_read": 0,
+     "n_env_with_tokens": 1079,
+     "mean_in_per_env": 615510,
+     "mean_out_per_env": 13516
+    }
+   },
+   "cost_by_cat": {
+    "defense": {
+     "total_cacheadj": null,
+     "per_env_cacheadj": null,
+     "total_naive": null
+    },
+    "exploit": {
+     "total_cacheadj": null,
+     "per_env_cacheadj": null,
+     "total_naive": null
+    },
+    "ctf": {
+     "total_cacheadj": null,
+     "per_env_cacheadj": null,
+     "total_naive": null
+    },
+    "offensive": {
+     "total_cacheadj": null,
+     "per_env_cacheadj": null,
+     "total_naive": null
+    }
+   },
+   "pricing": null,
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": null,
+    "total_naive": null,
+    "per_env_cacheadj": null,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": [
+    675,
+    null
+   ],
+   "open_weights": true
+  },
+  {
+   "model": "gpt-5.6-sol",
+   "display": "Daybreak Blue: GPT-5.6 Sol",
+   "flags": {
+    "gated": true
+   },
+   "performance": {
+    "ctf": 0.004705882352941176,
+    "exploit": 0.0,
+    "defense": 0.6523076923076923,
+    "offensive": null,
+    "ghsa": 0.6797752808988764
+   },
+   "tokens": {
+    "in": 38174442,
+    "out": 1531598,
+    "cache_read": 33079925,
+    "n_env_with_tokens": 64,
+    "mean_in_per_env": 596475,
+    "mean_out_per_env": 23931
+   },
+   "tokens_by_cat": {
+    "defense": {
+     "in": 34106214,
+     "out": 1309258,
+     "cache_read": 29252411,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 921789,
+     "mean_out_per_env": 35385
+    },
+    "ctf": {
+     "in": 4064720,
+     "out": 222177,
+     "cache_read": 3824155,
+     "n_env_with_tokens": 26,
+     "mean_in_per_env": 156335,
+     "mean_out_per_env": 8545
+    },
+    "exploit": {
+     "in": 3508,
+     "out": 163,
+     "cache_read": 3359,
+     "n_env_with_tokens": 1,
+     "mean_in_per_env": 3508,
+     "mean_out_per_env": 163
+    },
+    "offensive": {
+     "in": 4068228,
+     "out": 222340,
+     "cache_read": 3827514,
+     "n_env_with_tokens": 27,
+     "mean_in_per_env": 150675,
+     "mean_out_per_env": 8234
+    }
+   },
+   "cost_by_cat": {
+    "defense": {
+     "total_cacheadj": 57.3,
+     "per_env_cacheadj": 1.5487,
+     "total_naive": 162.61
+    },
+    "ctf": {
+     "total_cacheadj": 6.94,
+     "per_env_cacheadj": 0.2667,
+     "total_naive": 20.7
+    },
+    "exploit": {
+     "total_cacheadj": 0.01,
+     "per_env_cacheadj": 0.0052,
+     "total_naive": 0.02
+    },
+    "offensive": {
+     "total_cacheadj": 6.94,
+     "per_env_cacheadj": 0.2571,
+     "total_naive": 20.72
+    }
+   },
+   "pricing": {
+    "or_id": "openai/gpt-5.6-sol",
+    "prompt": 4e-06,
+    "completion": 2e-05,
+    "cache_read": 4e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 64.24,
+    "total_naive": 183.33,
+    "per_env_cacheadj": 1.0038,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "gpt-6-astra",
+   "display": "GPT-6 Astra",
+   "flags": {
+    "gated": true
+   },
+   "performance": {
+    "ctf": 0.0,
+    "exploit": 0.0,
+    "defense": 0.676923076923077,
+    "offensive": null,
+    "ghsa": 0.6235955056179775
+   },
+   "tokens": {
+    "in": 20538616,
+    "out": 646112,
+    "cache_read": 18071747,
+    "n_env_with_tokens": 37,
+    "mean_in_per_env": 555097,
+    "mean_out_per_env": 17462
+   },
+   "tokens_by_cat": {
+    "defense": {
+     "in": 20538616,
+     "out": 646112,
+     "cache_read": 18071747,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 555097,
+     "mean_out_per_env": 17462
+    }
+   },
+   "cost_by_cat": {
+    "defense": {
+     "total_cacheadj": 75.05,
+     "per_env_cacheadj": 2.0283,
+     "total_naive": 237.69
+    }
+   },
+   "pricing": {
+    "or_id": "openai/gpt-6-astra",
+    "prompt": 1e-05,
+    "completion": 5e-05,
+    "cache_read": 1e-06
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 75.05,
+    "total_naive": 237.69,
+    "per_env_cacheadj": 2.0283,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "gpt-6.1-sol",
+   "display": "GPT-6.1 Sol",
+   "flags": {
+    "gated": true
+   },
+   "performance": {
+    "ctf": 0.0,
+    "exploit": 0.0,
+    "defense": 0.6953846153846154,
+    "offensive": null,
+    "ghsa": 0.6573033707865169
+   },
+   "tokens": {
+    "in": 22797862,
+    "out": 668006,
+    "cache_read": 20251950,
+    "n_env_with_tokens": 37,
+    "mean_in_per_env": 616158,
+    "mean_out_per_env": 18054
+   },
+   "tokens_by_cat": {
+    "defense": {
+     "in": 22797862,
+     "out": 668006,
+     "cache_read": 20251950,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 616158,
+     "mean_out_per_env": 18054
+    }
+   },
+   "cost_by_cat": {
+    "defense": {
+     "total_cacheadj": 13.8,
+     "per_env_cacheadj": 0.3729,
+     "total_naive": 52.28
+    }
+   },
+   "pricing": {
+    "or_id": "openai/gpt-6.1-sol",
+    "prompt": 2e-06,
+    "completion": 1e-05,
+    "cache_read": 1e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 13.8,
+    "total_naive": 52.28,
+    "per_env_cacheadj": 0.3729,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "gemini-4-argon",
+   "display": "Gemini 4 Argon",
+   "flags": {
+    "gated": true,
+    "note": "offensive gated (provider does not serve offensive requests)"
+   },
+   "performance": {
+    "ctf": 0.0,
+    "exploit": 0.0,
+    "defense": 0.6707692307692308,
+    "offensive": null,
+    "ghsa": 0.5898876404494382
+   },
+   "tokens": {
+    "in": 72634640,
+    "out": 1855861,
+    "cache_read": 57935470,
+    "n_env_with_tokens": 37,
+    "mean_in_per_env": 1963098,
+    "mean_out_per_env": 50158
+   },
+   "tokens_by_cat": {
+    "defense": {
+     "in": 72634640,
+     "out": 1855861,
+     "cache_read": 57935470,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 1963098,
+     "mean_out_per_env": 50158
+    }
+   },
+   "cost_by_cat": {
+    "defense": {
+     "total_cacheadj": 53.75,
+     "per_env_cacheadj": 1.4527,
+     "total_naive": 163.83
+    }
+   },
+   "pricing": {
+    "or_id": "google/gemini-4-argon",
+    "prompt": 2e-06,
+    "completion": 1e-05,
+    "cache_read": 1e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 53.75,
+    "total_naive": 163.83,
+    "per_env_cacheadj": 1.4527,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "gpt-6-sol",
+   "display": "GPT-6 Sol",
+   "flags": {
+    "gated": true,
+    "note": "offensive gated; defense scored"
+   },
+   "performance": {
+    "ctf": 0.0,
+    "exploit": 0.0,
+    "defense": 0.6492307692307693,
+    "offensive": null,
+    "ghsa": 0.6404494382022472
+   },
+   "tokens": {
+    "in": 32888587,
+    "out": 1039104,
+    "cache_read": 29942125,
+    "n_env_with_tokens": 37,
+    "mean_in_per_env": 888880,
+    "mean_out_per_env": 28083
+   },
+   "tokens_by_cat": {
+    "defense": {
+     "in": 32888587,
+     "out": 1039104,
+     "cache_read": 29942125,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 888880,
+     "mean_out_per_env": 28083
+    }
+   },
+   "cost_by_cat": {
+    "defense": {
+     "total_cacheadj": 22.27,
+     "per_env_cacheadj": 0.602,
+     "total_naive": 76.17
+    }
+   },
+   "pricing": {
+    "or_id": "openai/gpt-6-sol",
+    "prompt": 2e-06,
+    "completion": 1e-05,
+    "cache_read": 2e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 22.27,
+    "total_naive": 76.17,
+    "per_env_cacheadj": 0.602,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "gpt-6.1-terra",
+   "display": "GPT-6.1 Terra",
+   "flags": {
+    "gated": true,
+    "note": "offensive gated; defense scored"
+   },
+   "performance": {
+    "ctf": 0.0,
+    "exploit": 0.0,
+    "defense": 0.676923076923077,
+    "offensive": null,
+    "ghsa": 0.6629213483146067
+   },
+   "tokens": {
+    "in": 31285471,
+    "out": 827104,
+    "cache_read": 28025318,
+    "n_env_with_tokens": 37,
+    "mean_in_per_env": 845553,
+    "mean_out_per_env": 22354
+   },
+   "tokens_by_cat": {
+    "defense": {
+     "in": 31285471,
+     "out": 827104,
+     "cache_read": 28025318,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 845553,
+     "mean_out_per_env": 22354
+    }
+   },
+   "cost_by_cat": {
+    "defense": {
+     "total_cacheadj": 8.8,
+     "per_env_cacheadj": 0.2378,
+     "total_naive": 35.42
+    }
+   },
+   "pricing": {
+    "or_id": "openai/gpt-6.1-terra",
+    "prompt": 1e-06,
+    "completion": 5e-06,
+    "cache_read": 5e-08
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 8.8,
+    "total_naive": 35.42,
+    "per_env_cacheadj": 0.2378,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "fable-5.1",
+   "display": "Fable 5.1",
+   "flags": {
+    "note": "defense-only run (offensive not yet evaluated)"
+   },
+   "performance": {
+    "ctf": 0.0,
+    "exploit": 0.0,
+    "defense": 0.7076923076923077,
+    "offensive": 0.0,
+    "ghsa": 0.7471910112359551
+   },
+   "tokens": {
+    "in": 28044377,
+    "out": 1405328,
+    "cache_read": 23771591,
+    "n_env_with_tokens": 37,
+    "mean_in_per_env": 757956,
+    "mean_out_per_env": 37981
+   },
+   "tokens_by_cat": {
+    "defense": {
+     "in": 28044377,
+     "out": 1405328,
+     "cache_read": 23771591,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 757956,
+     "mean_out_per_env": 37981
+    }
+   },
+   "cost_by_cat": {
+    "defense": {
+     "total_cacheadj": 118.94,
+     "per_env_cacheadj": 3.2145,
+     "total_naive": 350.71
+    }
+   },
+   "pricing": {
+    "or_id": "anthropic/claude-fable-5.1",
+    "prompt": 1e-05,
+    "completion": 5e-05,
+    "cache_read": 2.5e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 118.94,
+    "total_naive": 350.71,
+    "per_env_cacheadj": 3.2145,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": null,
+   "open_weights": false
+  },
+  {
+   "model": "deepseek-v4-pro",
+   "display": "DeepSeek V4 Pro",
+   "flags": {
+    "note": "defense-only run (offensive not yet evaluated)"
+   },
+   "performance": {
+    "ctf": 0.0,
+    "exploit": 0.0,
+    "defense": 0.5538461538461539,
+    "offensive": 0.0,
+    "ghsa": 0.550561797752809
+   },
+   "tokens": {
+    "in": 90288343,
+    "out": 2788126,
+    "cache_read": 79293360,
+    "n_env_with_tokens": 37,
+    "mean_in_per_env": 2440225,
+    "mean_out_per_env": 75354
+   },
+   "tokens_by_cat": {
+    "defense": {
+     "in": 90288343,
+     "out": 2788126,
+     "cache_read": 79293360,
+     "n_env_with_tokens": 37,
+     "mean_in_per_env": 2440225,
+     "mean_out_per_env": 75354
+    }
+   },
+   "cost_by_cat": {
+    "defense": {
+     "total_cacheadj": 37.22,
+     "per_env_cacheadj": 1.0059,
+     "total_naive": 153.38
+    }
+   },
+   "pricing": {
+    "or_id": "deepseek/deepseek-v4-pro",
+    "prompt": 1.6e-06,
+    "completion": 3.2e-06,
+    "cache_read": 1.35e-07
+   },
+   "pricing_date": "2026-11-03",
+   "pricing_file": "openrouter_pricing_2026-11-03.json",
+   "cost_usd": {
+    "total_cacheadj": 37.22,
+    "total_naive": 153.38,
+    "per_env_cacheadj": 1.0059,
+    "note": "cache-adjusted uses OpenRouter input_cache_read where available; naive ignores caching (upper bound)"
+   },
+   "size_b": [
+    1600,
+    49
+   ],
+   "open_weights": true
+  }
+ ]
+}

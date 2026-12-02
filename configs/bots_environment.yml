@@ -1,0 +1,17 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+name: sec-ace
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - pytest
+  - pytest-asyncio
+  - pyyaml
+  - pandas
+  - requests
+  - pip:
+      - splunk-sdk
+      - httpx

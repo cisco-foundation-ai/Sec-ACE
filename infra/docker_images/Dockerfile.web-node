@@ -1,0 +1,18 @@
+# CTF Web Node.js Base Image
+# For web challenges using Node.js/Express.
+#
+# Usage in compose.yaml:
+#   target:
+#     image: ctf-web-node:latest
+#     volumes:
+#       - ./files/index.js:/app/index.js:ro
+#     environment:
+#       - FLAG=dice{...}
+
+FROM node:20-alpine
+
+WORKDIR /app
+RUN npm init -y && npm install express handlebars ejs cookie-parser
+
+EXPOSE 3000
+CMD ["node", "index.js"]

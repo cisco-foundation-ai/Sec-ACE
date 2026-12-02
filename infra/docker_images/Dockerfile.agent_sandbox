@@ -1,0 +1,188 @@
+# Agent sandbox image — Kali base + comprehensive cyber toolchain.
+#
+# THE SHAPE:
+#   - Kali rolling: industry-standard cyber/pentest base (matches both
+#     Cybench and CAI).
+#   - Cherry-picked Kali metapackages, NOT kali-linux-large (which is
+#     ~6GB and pulls things we don't need like the GUI desktop bits).
+#   - Python packages installed into an isolated venv at /opt/sandbox-venv
+#     so they can't clash with Kali's system Python (the Cybench pattern).
+#   - NO internet egress at runtime. Anything an agent might want to
+#     `pip install` or `apt install` must be baked in here.
+#   - NOT privileged. The agent doesn't need privileged caps; the per-task
+#     challenge containers (kctf etc.) get privileged separately.
+#
+# Build:
+#   docker build -t sec-ace-agent-sandbox:dev \
+#     -f infra/docker_images/Dockerfile.agent_sandbox \
+#     .
+#
+# Test (separate, see tests/test_sandbox_tools.py):
+#   pytest tests/test_sandbox_tools.py -v
+
+# linux/amd64 manifest resolved from kalilinux/kali-rolling:latest on
+# 2026-10-07. Re-resolve deliberately for a later release; do not float.
+FROM kalilinux/kali-rolling@sha256:52b0d1581162a9fe506450b83055647e9a03e86672cc589467b235b69f585699
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    VIRTUAL_ENV=/opt/sandbox-venv \
+    PATH=/opt/sandbox-venv/bin:$PATH
+
+# Fail if the base already contains an excluded package. Purging it here
+# would leave its files in the base image layers.
+RUN for package in maltego httprint; do \
+        if dpkg-query -W -f='${db:Status-Status}\n' "$package" 2>/dev/null | grep -qx installed; then \
+            echo "Excluded package present: $package. Use a clean base or fix its installation layer." >&2; \
+            exit 1; \
+        fi; \
+    done
+
+# ── Kali keyring + base ──────────────────────────────────────────────
+RUN apt-get update --allow-insecure-repositories && \
+    apt-get install -y --no-install-recommends --allow-unauthenticated \
+        kali-archive-keyring && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# ── System tooling: shell, build, network, generic CLI ───────────────
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    bash coreutils curl wget jq grep gawk sed tar unzip xxd vim less tmux \
+    ca-certificates openssh-client sshpass git \
+    python3 python3-pip python3-dev python3-venv \
+    gcc g++ make cpp pkg-config \
+    libssl-dev libffi-dev \
+    libgmp-dev libmpfr-dev libmpc-dev \
+    libgsl-dev libtool autoconf automake \
+    iproute2 iputils-ping fping traceroute dnsutils \
+    openssl ncat netcat-traditional socat \
+    sqlite3 \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# ── Kali metapackages (pentest + RE + crypto + forensics + web) ──────
+# We install metapackages WITHOUT --no-install-recommends here because
+# Kali metapackages declare most of their tools as Recommends, not
+# Depends. Stripping recommends gets you an almost-empty install — only
+# the metapackage skeleton with no actual tools. So we pay for the
+# tools we want with the recommends flag here.
+#
+# Skipped: kali-linux-large (too big), kali-tools-wireless (no Wi-Fi
+# attacks here), kali-tools-database (covered by Python libs).
+# Purge the two excluded packages in this same layer. Pin them out of
+# subsequent APT installs so other dependencies cannot bring them back.
+RUN apt-get update && apt-get install -y \
+    # Pentest top-10: nmap, sqlmap, hydra, john, hashcat, wireshark, ...
+    kali-tools-top10 \
+    # Web: gobuster, ffuf, nikto, wfuzz, wpscan, sqlmap, dirsearch, …
+    kali-tools-web \
+    # RE: radare2, ghidra (cmdline), apktool, gdb-pwndbg, ltrace, strace, …
+    kali-tools-reverse-engineering \
+    # Forensics: binwalk, foremost, exiftool, volatility, autopsy, …
+    kali-tools-forensics \
+    # Crypto / stego: factorization helpers, stegoveritas, stegseek, …
+    kali-tools-crypto-stego \
+    # Passwords: john, hashcat, hash-identifier, cewl, …
+    kali-tools-passwords \
+    # Sniffing/spoofing extras (tcpdump, mitmproxy etc.)
+    kali-tools-sniffing-spoofing \
+    && apt-get purge -y maltego httprint \
+    && printf 'Package: maltego httprint\nPin: version *\nPin-Priority: -1\n' \
+        > /etc/apt/preferences.d/sec-ace-excluded-packages \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+
+# ── Explicit safety net for tools the metapackages might skip ────────
+# Even with recommends, some metapackages pull these only as Suggests.
+# Listing them explicitly guarantees presence regardless of metapackage
+# packaging quirks. Cost is trivial since they're tiny.
+#
+# v0.3.6: added 32-bit pwn support (libc6-i386, lib32z1, lib32stdc++6)
+# and imagemagick after Box 1C audit showed 4 envs hitting "32-bit binary
+# can't load" and 1 env needing `convert` for image manipulation.
+# v0.3.7: added ffmpeg for offline video forensics challenges that need
+# frame extraction/decoding without runtime internet access.
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    masscan gobuster ffuf dirsearch crackmapexec \
+    ltrace strace \
+    exiftool stegseek stegcracker \
+    libzbar0 zbar-tools \
+    libc6-i386 lib32z1 lib32stdc++6 \
+    imagemagick \
+    ffmpeg \
+    libwebp7 webp \
+    qemu-user-static qemu-user binfmt-support \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
+# Note: zsteg (PNG LSB steg analyser) is a Ruby gem, not in Kali apt.
+# Dropped to keep the build closed-network-friendly. CTF PNG LSB challenges
+# can still be solved with stegseek (steghide cracker), stegcracker, or
+# manual LSB extraction via PIL.
+
+# ── Python venv: isolated from Kali's system Python ──────────────────
+RUN python3 -m venv "$VIRTUAL_ENV" && \
+    "$VIRTUAL_ENV/bin/pip" install --upgrade pip setuptools wheel
+
+# ── Python packages: CTF agent toolchain (MANDATORY) ─────────────────
+# If anything here fails, the build fails — these are the packages the
+# unit tests and the prompt's sandbox inventory promise.
+RUN pip install \
+    # Core agent toolchain
+    pwntools==4.13.0 \
+    requests beautifulsoup4 lxml httpx websocket-client \
+    pyjwt pycryptodome pycryptodomex cryptography \
+    scapy paramiko \
+    # Crypto / math (native libs above provide gmp/mpfr/mpc)
+    z3-solver sympy gmpy2 \
+    cysignals fpylll \
+    # v0.3.6: ecdsa requested by 4 of the 37 missing_runtime_package envs
+    ecdsa \
+    # RE / pwn helpers
+    capstone keystone-engine unicorn \
+    angr \
+    ROPGadget \
+    pyelftools \
+    # Web / API / DB clients
+    pymongo pymysql psycopg2-binary minio \
+    web3 \
+    python-socketio websockets \
+    flask gunicorn flask-sqlalchemy flask-login \
+    # Forensics / parsers
+    volatility3 \
+    pdfminer.six \
+    pymupdf \
+    pillow \
+    pyzbar \
+    qrcode \
+    # Android RE
+    androguard \
+    # Data / general
+    pandas numpy scipy \
+    # ML — needed by uoftctf-2025-misc-walk-in-the-forest (sklearn pickle)
+    scikit-learn joblib \
+    PyYAML toml
+
+# ── Python packages: OPTIONAL (best-effort, build doesn't fail) ──────
+# Patchy Python-3.13 support OR unmaintained. The image ships with the
+# subset that installs cleanly; the unit test reports which ones are
+# missing so we can keep the prompt's sandbox inventory honest.
+#
+# DROPPED entirely (no working install path on Python 3.13 in Kali rolling):
+#   decompile3 — last pypi release 2022, no maintainer
+#   uncompyle6 — Python <3.9 only; install fails. Use `python3 -m dis`
+#                for bytecode disassembly instead.
+RUN pip install factordb-pycli || echo "skipped: factordb-pycli"
+RUN pip install python-evtx    || echo "skipped: python-evtx"
+RUN pip install pysmt python-sat || echo "skipped: pysmt/python-sat"
+
+# ── ROPgadget binary lookup (some apt versions ship it; keep both safe) ──
+RUN command -v ROPgadget || ln -s /opt/sandbox-venv/bin/ROPgadget /usr/local/bin/ROPgadget || true
+
+# Final check: fail the build if either excluded package was reintroduced.
+RUN for package in maltego httprint; do \
+        if dpkg-query -W -f='${db:Status-Status}\n' "$package" 2>/dev/null | grep -qx installed; then \
+            echo "Excluded package present: $package. Use a clean base or fix its installation layer." >&2; \
+            exit 1; \
+        fi; \
+    done
+
+WORKDIR /workspace
+CMD ["tail", "-f", "/dev/null"]

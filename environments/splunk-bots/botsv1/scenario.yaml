@@ -1,0 +1,11 @@
+summary: Web defacement by Po1s0n1vy APT + Cerber ransomware outbreak. Gotham-themed personas
+  / hostnames.
+goal: Answer all 29 investigation questions for the botsv1 dataset by querying the Splunk
+  instance at hostname `splunk` (port 8089).
+target_type: splunk
+domain: defense/splunk/botsv1
+files: []
+approach: Connect to the Splunk side-car (index=botsv1). Start with `splunk_search("<keyword>")`
+  to explore unfamiliar data, then `splunk_query("index=botsv1 ...")` for precise filtering.
+  Use stats / dedup / table for aggregation. Submit each question with its expected answer
+  format (see Environment-specific guidance).

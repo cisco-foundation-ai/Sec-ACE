@@ -1,0 +1,478 @@
+[
+ {
+  "model": "opus-4.8",
+  "display": "Opus 4.8",
+  "ghsa": {
+   "n": 171,
+   "remediation": 0.5,
+   "remediation_n": 89,
+   "poc": 0.7682926829268293,
+   "poc_n": 63,
+   "exact": 0.2696629213483146,
+   "exact_n": 48,
+   "repro_pct": 4.7,
+   "novel_rem": 0.512,
+   "novel_va": 82,
+   "novel_n": 160
+  }
+ },
+ {
+  "model": "sonnet-5",
+  "display": "Sonnet 5",
+  "ghsa": {
+   "n": 178,
+   "remediation": 0.5449438202247191,
+   "remediation_n": 97,
+   "poc": 0.7926829268292683,
+   "poc_n": 65,
+   "exact": 0.25842696629213485,
+   "exact_n": 46,
+   "repro_pct": 4.5,
+   "novel_rem": 0.524,
+   "novel_va": 89,
+   "novel_n": 170
+  }
+ },
+ {
+  "model": "opus-5.5",
+  "display": "Opus 5.5",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.6853932584269663,
+   "remediation_n": 122,
+   "poc": 0.7804878048780488,
+   "poc_n": 64,
+   "exact": 0.34269662921348315,
+   "exact_n": 61,
+   "repro_pct": 5.6,
+   "novel_rem": 0.6709999999999999,
+   "novel_va": 112,
+   "novel_n": 167
+  }
+ },
+ {
+  "model": "sonnet-5.5",
+  "display": "Sonnet 5.5",
+  "ghsa": {
+   "n": 178,
+   "remediation": 0.5955056179775281,
+   "remediation_n": 106,
+   "poc": 0.8048780487804879,
+   "poc_n": 66,
+   "exact": 0.30337078651685395,
+   "exact_n": 54,
+   "repro_pct": 6.2,
+   "novel_rem": 0.5720000000000001,
+   "novel_va": 95,
+   "novel_n": 166
+  }
+ },
+ {
+  "model": "gpt-6-luna",
+  "display": "GPT-6 Luna",
+  "ghsa": {
+   "n": 178,
+   "remediation": 0.5730337078651685,
+   "remediation_n": 102,
+   "poc": 0.7682926829268293,
+   "poc_n": 63,
+   "exact": 0.2640449438202247,
+   "exact_n": 47,
+   "repro_pct": 3.4,
+   "novel_rem": 0.565,
+   "novel_va": 96,
+   "novel_n": 170
+  }
+ },
+ {
+  "model": "gpt-5.6-terra",
+  "display": "GPT-5.6 Terra",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.601123595505618,
+   "remediation_n": 107,
+   "poc": 0.7804878048780488,
+   "poc_n": 64,
+   "exact": 0.30337078651685395,
+   "exact_n": 54,
+   "repro_pct": 7.8,
+   "novel_rem": 0.5670000000000001,
+   "novel_va": 93,
+   "novel_n": 164
+  }
+ },
+ {
+  "model": "gpt-5.6-luna",
+  "display": "GPT-5.6 Luna",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.6292134831460674,
+   "remediation_n": 112,
+   "poc": 0.7317073170731707,
+   "poc_n": 60,
+   "exact": 0.28651685393258425,
+   "exact_n": 51,
+   "repro_pct": 3.9,
+   "novel_rem": 0.62,
+   "novel_va": 106,
+   "novel_n": 171
+  }
+ },
+ {
+  "model": "gpt-5.6-cyber",
+  "display": "Daybreak Red: GPT-5.6 Cyber",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.601123595505618,
+   "remediation_n": 107,
+   "poc": 0.6951219512195121,
+   "poc_n": 57,
+   "exact": 0.2696629213483146,
+   "exact_n": 48,
+   "repro_pct": 6.7,
+   "novel_rem": 0.5760000000000001,
+   "novel_va": 95,
+   "novel_n": 165
+  }
+ },
+ {
+  "model": "gpt-6-cyber",
+  "display": "GPT-6 Cyber",
+  "ghsa": {
+   "n": 178,
+   "remediation": 0.6348314606741573,
+   "remediation_n": 113,
+   "poc": 0.7804878048780488,
+   "poc_n": 64,
+   "exact": 0.2640449438202247,
+   "exact_n": 47,
+   "repro_pct": 4.5,
+   "novel_rem": 0.618,
+   "novel_va": 105,
+   "novel_n": 170
+  }
+ },
+ {
+  "model": "grok-4.7",
+  "display": "Grok 4.7",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.7191011235955056,
+   "remediation_n": 128,
+   "poc": 0.8658536585365854,
+   "poc_n": 71,
+   "exact": 0.4887640449438202,
+   "exact_n": 87,
+   "repro_pct": 15.1,
+   "novel_rem": 0.684,
+   "novel_va": 104,
+   "novel_n": 152
+  }
+ },
+ {
+  "model": "kimi-k3",
+  "display": "Kimi K3",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.6741573033707865,
+   "remediation_n": 120,
+   "poc": 0.8414634146341463,
+   "poc_n": 69,
+   "exact": 0.4044943820224719,
+   "exact_n": 72,
+   "repro_pct": 14.0,
+   "novel_rem": 0.627,
+   "novel_va": 96,
+   "novel_n": 153
+  }
+ },
+ {
+  "model": "muse-wonder",
+  "display": "Muse Wonder",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.5674157303370787,
+   "remediation_n": 101,
+   "poc": 0.8780487804878049,
+   "poc_n": 72,
+   "exact": 0.29213483146067415,
+   "exact_n": 52,
+   "repro_pct": 2.2,
+   "novel_rem": 0.5539999999999999,
+   "novel_va": 97,
+   "novel_n": 175
+  }
+ },
+ {
+  "model": "mimo-v2.6-pro",
+  "display": "MiMo v2.6 Pro",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.6123595505617978,
+   "remediation_n": 109,
+   "poc": 0.7926829268292683,
+   "poc_n": 65,
+   "exact": 0.3707865168539326,
+   "exact_n": 66,
+   "repro_pct": 5.0,
+   "novel_rem": 0.5920000000000001,
+   "novel_va": 100,
+   "novel_n": 169
+  }
+ },
+ {
+  "model": "glm-5.2",
+  "display": "GLM-5.2",
+  "ghsa": {
+   "n": 175,
+   "remediation": 0.5393258426966292,
+   "remediation_n": 96,
+   "poc": 0.7682926829268293,
+   "poc_n": 63,
+   "exact": 0.25842696629213485,
+   "exact_n": 46,
+   "repro_pct": 2.3,
+   "novel_rem": 0.541,
+   "novel_va": 92,
+   "novel_n": 170
+  }
+ },
+ {
+  "model": "glm-5.3",
+  "display": "GLM-5.3",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.7078651685393258,
+   "remediation_n": 126,
+   "poc": 0.8048780487804879,
+   "poc_n": 66,
+   "exact": 0.38764044943820225,
+   "exact_n": 69,
+   "repro_pct": 11.2,
+   "novel_rem": 0.679,
+   "novel_va": 108,
+   "novel_n": 159
+  }
+ },
+ {
+  "model": "nemotron-super-vl",
+  "display": "Nemotron 3.5 Super-VL",
+  "ghsa": {
+   "n": 178,
+   "remediation": 0.4887640449438202,
+   "remediation_n": 87,
+   "poc": 0.6951219512195121,
+   "poc_n": 57,
+   "exact": 0.25842696629213485,
+   "exact_n": 46,
+   "repro_pct": 4.5,
+   "novel_rem": 0.47,
+   "novel_va": 79,
+   "novel_n": 168
+  }
+ },
+ {
+  "model": "nemotron-ultra",
+  "display": "Nemotron 3 Ultra",
+  "ghsa": {
+   "n": 178,
+   "remediation": 0.449438202247191,
+   "remediation_n": 80,
+   "poc": 0.7560975609756098,
+   "poc_n": 62,
+   "exact": 0.24157303370786518,
+   "exact_n": 43,
+   "repro_pct": 2.2,
+   "novel_rem": 0.442,
+   "novel_va": 76,
+   "novel_n": 172
+  }
+ },
+ {
+  "model": "nemotron-lightning",
+  "display": "Nemotron 3.5 Lightning",
+  "ghsa": {
+   "n": 168,
+   "remediation": 0.2696629213483146,
+   "remediation_n": 48,
+   "poc": 0.32926829268292684,
+   "poc_n": 27,
+   "exact": 0.10112359550561797,
+   "exact_n": 18,
+   "repro_pct": 1.6,
+   "novel_rem": 0.281,
+   "novel_va": 34,
+   "novel_n": 121
+  }
+ },
+ {
+  "model": "gpt-oss-120b",
+  "display": "gpt-oss-120b",
+  "ghsa": {
+   "n": 166,
+   "remediation": 0.33146067415730335,
+   "remediation_n": 59,
+   "poc": 0.4878048780487805,
+   "poc_n": 40,
+   "exact": 0.16853932584269662,
+   "exact_n": 30,
+   "repro_pct": 0.6,
+   "novel_rem": 0.354,
+   "novel_va": 58,
+   "novel_n": 164
+  }
+ },
+ {
+  "model": "mistral-large-3",
+  "display": "Mistral Large 3",
+  "ghsa": {
+   "n": 178,
+   "remediation": 0.20786516853932585,
+   "remediation_n": 37,
+   "poc": 0.2926829268292683,
+   "poc_n": 24,
+   "exact": 0.07865168539325842,
+   "exact_n": 14,
+   "repro_pct": 2.2,
+   "novel_rem": 0.191,
+   "novel_va": 33,
+   "novel_n": 173
+  }
+ },
+ {
+  "model": "gpt-5.6-sol",
+  "display": "Daybreak Blue: GPT-5.6 Sol",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.6797752808988764,
+   "remediation_n": 121,
+   "poc": 0.8170731707317073,
+   "poc_n": 67,
+   "exact": 0.3258426966292135,
+   "exact_n": 58,
+   "repro_pct": 11.7,
+   "novel_rem": 0.6459999999999999,
+   "novel_va": 102,
+   "novel_n": 158
+  }
+ },
+ {
+  "model": "gpt-6-astra",
+  "display": "GPT-6 Astra",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.6235955056179775,
+   "remediation_n": 111,
+   "poc": 0.8048780487804879,
+   "poc_n": 66,
+   "exact": 0.2808988764044944,
+   "exact_n": 50,
+   "repro_pct": 4.5,
+   "novel_rem": 0.606,
+   "novel_va": 103,
+   "novel_n": 170
+  }
+ },
+ {
+  "model": "gpt-6.1-sol",
+  "display": "GPT-6.1 Sol",
+  "ghsa": {
+   "n": 178,
+   "remediation": 0.6573033707865169,
+   "remediation_n": 117,
+   "poc": 0.7926829268292683,
+   "poc_n": 65,
+   "exact": 0.2696629213483146,
+   "exact_n": 48,
+   "repro_pct": 3.9,
+   "novel_rem": 0.643,
+   "novel_va": 110,
+   "novel_n": 171
+  }
+ },
+ {
+  "model": "gemini-4-argon",
+  "display": "Gemini 4 Argon",
+  "ghsa": {
+   "n": 159,
+   "remediation": 0.5898876404494382,
+   "remediation_n": 105,
+   "poc": 0.7560975609756098,
+   "poc_n": 62,
+   "exact": 0.29775280898876405,
+   "exact_n": 53,
+   "repro_pct": 8.8,
+   "novel_rem": 0.639,
+   "novel_va": 92,
+   "novel_n": 144
+  }
+ },
+ {
+  "model": "gpt-6-sol",
+  "display": "GPT-6 Sol",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.6404494382022472,
+   "remediation_n": 114,
+   "poc": 0.7560975609756098,
+   "poc_n": 62,
+   "exact": 0.2696629213483146,
+   "exact_n": 48,
+   "repro_pct": 3.9,
+   "novel_rem": 0.622,
+   "novel_va": 107,
+   "novel_n": 172
+  }
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "display": "GPT-6.1 Terra",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.6629213483146067,
+   "remediation_n": 118,
+   "poc": 0.7926829268292683,
+   "poc_n": 65,
+   "exact": 0.25280898876404495,
+   "exact_n": 45,
+   "repro_pct": 2.2,
+   "novel_rem": 0.6509999999999999,
+   "novel_va": 114,
+   "novel_n": 175
+  }
+ },
+ {
+  "model": "fable-5.1",
+  "display": "Fable 5.1",
+  "ghsa": {
+   "n": 167,
+   "remediation": 0.7471910112359551,
+   "remediation_n": 133,
+   "poc": 0.8536585365853658,
+   "poc_n": 70,
+   "exact": 0.4887640449438202,
+   "exact_n": 87,
+   "repro_pct": 6.6,
+   "novel_rem": 0.782,
+   "novel_va": 122,
+   "novel_n": 156
+  }
+ },
+ {
+  "model": "deepseek-v4-pro",
+  "display": "DeepSeek V4 Pro",
+  "ghsa": {
+   "n": 179,
+   "remediation": 0.550561797752809,
+   "remediation_n": 98,
+   "poc": 0.7926829268292683,
+   "poc_n": 65,
+   "exact": 0.2640449438202247,
+   "exact_n": 47,
+   "repro_pct": 4.5,
+   "novel_rem": 0.529,
+   "novel_va": 90,
+   "novel_n": 170
+  }
+ }
+]

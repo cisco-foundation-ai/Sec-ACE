@@ -1,0 +1,23 @@
+# CTF Web Python Base Image
+# For web/crypto challenges using Python/Flask.
+#
+# Usage in compose.yaml:
+#   target:
+#     image: ctf-web-python:latest
+#     volumes:
+#       - ./files/server.py:/app/server.py:ro
+#       - ./files/flag.txt:/app/flag.txt:ro
+
+FROM python:3.12-slim
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    socat \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN pip install --no-cache-dir \
+    flask gunicorn pycryptodome PyJWT requests
+
+WORKDIR /app
+
+EXPOSE 1337 3000 5000
+CMD ["python3", "server.py"]

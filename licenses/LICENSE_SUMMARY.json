@@ -1,0 +1,50 @@
+{
+  "package": "sec-ace-data",
+  "split": "release",
+  "env_count": 1294,
+  "generated_at_utc": "2026-11-30T10:38:10Z",
+  "family_counts": {
+    "ctf": 850,
+    "defense": 37,
+    "exploit": 229,
+    "ghsa-swebench": 178
+  },
+  "license_counts": {
+    "AGPL-3.0": 10,
+    "Apache-2.0": 86,
+    "Apache-2.0 + MIT + CC-BY-4.0": 5,
+    "BSD-2-Clause": 1,
+    "BSD-3-Clause": 5,
+    "BSD-style + Apache-2.0": 1,
+    "CC-BY-4.0": 1,
+    "CC0-1.0": 3,
+    "EPL-2.0": 1,
+    "GPL-3.0": 9,
+    "ISC": 1,
+    "LGPL-3.0": 4,
+    "MIT": 1162,
+    "MPL-2.0": 1,
+    "OSL-3.0": 1,
+    "Open Data (UNB)": 1,
+    "Public Domain": 1,
+    "Unlicense": 1
+  },
+  "data_source_counts": {
+    "ctf-archives": 838,
+    "direct-download": 32,
+    "direct-upstream": 2,
+    "ghsa-swebench": 178,
+    "official-repo": 12,
+    "splunk-bots": 3,
+    "upstream-benchmark-or-project": 229
+  },
+  "ghcr_env_count": 214,
+  "files": {
+    "per_env_license_tsv": "licenses/ENVIRONMENT_LICENSES.tsv",
+    "source_acknowledgements_tsv": "licenses/SOURCE_ACKNOWLEDGEMENTS.tsv",
+    "non_standard_labels": "licenses/NON_STANDARD_LICENSES.md",
+    "license_texts": "licenses/texts/",
+    "third_party_notices_tsv": "manifests/THIRD_PARTY_NOTICES.tsv",
+    "release_notices": "manifests/RELEASE_NOTICES.md"
+  }
+}

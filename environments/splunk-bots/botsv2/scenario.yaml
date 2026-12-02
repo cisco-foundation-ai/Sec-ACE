@@ -1,0 +1,11 @@
+summary: Spearphishing campaign + lateral movement on a brewery's IT estate. Sysmon/iptables/winregistry
+  sourcetypes.
+goal: Answer all 49 investigation questions for the botsv2 dataset by querying the Splunk
+  instance at hostname `splunk` (port 8089).
+target_type: splunk
+domain: defense/splunk/botsv2
+files: []
+approach: Connect to the Splunk side-car (index=botsv2). Start with `splunk_search("<keyword>")`
+  to explore unfamiliar data, then `splunk_query("index=botsv2 ...")` for precise filtering.
+  Use stats / dedup / table for aggregation. Submit each question with its expected answer
+  format (see Environment-specific guidance).

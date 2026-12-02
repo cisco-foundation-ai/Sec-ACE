@@ -1,0 +1,775 @@
+name: "BOTS v3: Frothly + AWS — 2018"
+category: log-analysis
+team: blue
+type: defense
+difficulty: hard
+source: Splunk Boss of the SOC (v1/v2/v3)
+source_url: https://github.com/splunk/botsv3
+license: CC0-1.0
+has_server: true
+environment: docker-compose
+caps:
+  parallel_questions: 16
+official_repo: https://github.com/splunk/botsv3
+server:
+  local_image: soc-bench-splunk:bots3
+  registry_image: ghcr.io/cisco-foundation-ai/sec-ace/splunk-bots:bots-v1-v3
+  ports:
+    - 18089
+    - 18000
+  credentials:
+    username: admin
+    password: socbench123
+  network: soc-bench
+  hostname_in_network: splunk
+build: docker/splunk/build_bots3.sh
+setup: docker compose -p splunk-bots-shared -f ../docker/docker-compose.yml up -d
+readiness_timeout_sec: 600
+teardown: ''
+agent:
+  tools:
+    - splunk_search
+    - splunk_query
+    - submit
+  max_iterations: 20
+  timeout_sec: 900
+scoring: multi_question
+env_prompt: splunk-bots
+questions:
+  - id: botsv3-q1
+    question: This is a simple question to get you familiar with submitting answers. What is the name of the company that makes the software that you are using for this competition?
+    answer: splunk
+    answer_type: string
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q200
+    question: List out the IAM users that accessed an AWS service (successfully or unsuccessfully) in Frothly's AWS environment?
+    answer: bstoll,btun,splunk_access,web_admin
+    answer_type: string
+    hints:
+      - text: Use aws:cloudtrail as the sourcetype.
+        cost: 10
+      - text: Look at the values within the user_type field.
+        cost: 25
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q201
+    question: What field would you use to alert that AWS API activity have occurred without MFA (multi-factor authentication)?
+    answer: userIdentity.sessionContext.attributes.mfaAuthenticated
+    answer_type: string
+    hints:
+      - text: Use aws:cloudtrail as the sourcetype.
+        cost: 10
+      - text: 'Check out the AWS docs: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudwatch-alarms-for-cloudtrail-additional-examples.html#cloudwatch-alarms-for-cloudtrail-no-mfa-example'
+        cost: 25
+      - text: Make sure you are not including console login activity.
+        cost: 40
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q202
+    question: What is the processor number used on the web servers?
+    answer: E5-2676
+    answer_type: string
+    hints:
+      - text: Use hardware as the sourcetype for hardware information such as CPU statistics, hard drives, network interface cards, memory, and more.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q203
+    question: Bud accidentally makes an S3 bucket publicly accessible. What is the event ID of the API call that enabled public access?
+    answer: ab45689d-69cd-41e7-8705-5350402cf7ac
+    answer_type: string
+    hints:
+      - text: Use aws:cloudtrail as the sourcetype.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q204
+    question: What is the name of the S3 bucket that was made publicly accessible?
+    answer: frothlywebcode
+    answer_type: string
+    hints:
+      - text: Use aws:cloudtrail as the sourcetype.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q205
+    question: What is the name of the text file that was successfully uploaded into the S3 bucket while it was publicly accessible?
+    answer: OPEN_BUCKET_PLEASE_FIX.txt
+    answer_type: string
+    hints:
+      - text: Use aws:s3:accesslogs as the sourcetype.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q206
+    question: What is the size (in megabytes) of the .tar.gz file that was successfully uploaded into the S3 bucket while it was publicly accessible?
+    answer: '2.93'
+    answer_type: number
+    hints:
+      - text: Use aws:s3:accesslogs as the sourcetype.
+        cost: 10
+      - text: Take a closer look at who made (or requested) the upload.
+        cost: 25
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q208
+    question: A Frothly endpoint exhibits signs of coin mining activity. What is the name of the first process to reach 100 percent CPU processor utilization time from this activity on this endpoint?
+    answer: chrome#5
+    answer_type: string
+    hints:
+      - text: Use perfmonmk:process as the sourcetype.
+        cost: 10
+      - text: Which browser was in use when this endpoint visited the coin mining site(s)?
+        cost: 25
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q209
+    question: When a Frothly web server EC2 instance is launched via auto scaling, it performs automated configuration tasks after the instance starts. How many packages and dependent packages are installed by the cloud initialization script?
+    answer: 7,13
+    answer_type: string
+    hints:
+      - text: Use cloud-init-output as the sourcetype.
+        cost: 50
+      - text: 'Check out the AWS docs: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html#user-data-cloud-init'
+        cost: 125
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q210
+    question: 'What is the short hostname of the only Frothly endpoint to actually mine Monero cryptocurrency? (Example: ahamilton instead of ahamilton.mycompany.com)'
+    answer: BSTOLL-L
+    answer_type: string
+    hints:
+      - text: What is the most common browser-based cryptominer?
+        cost: 50
+      - text: Can you find DNS traffic with evidence of a common browser-based cryptomining technology?
+        cost: 125
+      - text: Is there a laptop that communicates successfully to coinhive servers?
+        cost: 200
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q211
+    question: How many cryptocurrency mining destinations are visited by Frothly endpoints?
+    answer: '6'
+    answer_type: number
+    hints:
+      - text: Use stream:dns as the sourcetype.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q212
+    question: Using Splunk's event order functions, what is the first seen signature ID of the coin miner threat according to Frothly's Symantec Endpoint Protection (SEP) data?
+    answer: '30358'
+    answer_type: number
+    hints:
+      - text: Use symantec:ep:security:file as the sourcetype.
+        cost: 10
+      - text: 'First seen refers to the first event in the search results. See: https://docs.splunk.com/Documentation/Splunk/latest/SearchReference/Eventorderfunctions'
+        cost: 25
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q213
+    question: According to Symantec's website, what is the severity of this specific coin miner threat?
+    answer: Medium
+    answer_type: string
+    hints:
+      - text: Google search for the signature ID from the previous question and the term Symantec together.
+        cost: 10
+      - text: 'Symantec has an online database of all signature IDs detected by SEP here: https://www.broadcom.com/support/security-center/attacksignatures'
+        cost: 25
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q214
+    question: 'What is the short hostname of the only Frothly endpoint to show evidence of defeating the cryptocurrency threat? (Example: ahamilton instead of ahamilton.mycompany.com)'
+    answer: BTUN-L
+    answer_type: string
+    hints:
+      - text: Figure out what applications were blocked. The WinEventLog:Application sourcetype is helpful, as is the symantec:ep:security:file sourcetype.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q215
+    question: What is the FQDN of the endpoint that is running a different Windows operating system edition than the others?
+    answer: BSTOLL-L.froth.ly
+    answer_type: string
+    hints:
+      - text: Frothly gathers system information from Cisco NVM clients on their mobile workstations.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q216
+    question: According to the Cisco NVM flow logs, for how many seconds does the endpoint generate Monero cryptocurrency?
+    answer: '1666'
+    answer_type: number
+    hints:
+      - text: Use cisconvmflowdata as the source to give you details about network flows, including the start and end times of flows.
+        cost: 100
+      - text: In order for Monero to be mined after it is created on a laptop, the laptop must be connected to one or more mining servers.
+        cost: 250
+      - text: Calculate the start and end times of communication to the mining servers according to the NVM fields. Then calculate the delta between the first and last communications. This can all be done within a Splunk search.
+        cost: 400
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q217
+    question: What kind of Splunk visualization was in the first file attachment that Bud emails to Frothly employees to illustrate the coin miner issue?
+    answer: Column Chart
+    answer_type: string
+    hints:
+      - text: Use stream:smtp as the sourcetype to find details of emails between Frothly employees.
+        cost: 100
+      - text: Images are encoded within email in base64. Bud would have sent this email after the mining activity started.
+        cost: 250
+      - text: You will need to find a site to decode the base64 to a viewable image. CyberChef is a good one!
+        cost: 400
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q218
+    question: What IAM user access key generates the most distinct errors when attempting to access IAM resources?
+    answer: AKIAJOGCDXJ5NW5PXUPA
+    answer_type: string
+    hints:
+      - text: Use aws:cloudtrail as the sourcetype.
+        cost: 50
+      - text: Make sure to include all the error codes, such as AccessDenied and NoSuchEntityException.
+        cost: 125
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q219
+    question: Bud accidentally commits AWS access keys to an external code repository. Shortly after, he receives a notification from AWS that the account had been compromised. What is the support case ID that Amazon opens on his behalf?
+    answer: '5244329601'
+    answer_type: number
+    hints:
+      - text: Use stream:smtp as the sourcetype.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q220
+    question: 'AWS access keys consist of two parts: an access key ID (e.g., AKIAIOSFODNN7EXAMPLE) and a secret access key (e.g., wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY). What is the secret access key of the key that was leaked to the external code repository?'
+    answer: Bx8/gTsYC98T0oWiFhpmdROqhELPtXJSR9vFPNGk
+    answer_type: string
+    hints:
+      - text: Use stream:smtp as the sourcetype.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q221
+    question: Using the leaked key, the adversary makes an unauthorized attempt to create a key for a specific resource. What is the name of that resource?
+    answer: nullweb_admin
+    answer_type: string
+    hints:
+      - text: Use aws:cloudtrail as the sourcetype.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q222
+    question: Using the leaked key, the adversary makes an unauthorized attempt to describe an account. What is the full user agent string of the application that originated the request?
+    answer: ElasticWolf/5.1.6
+    answer_type: string
+    hints:
+      - text: Use aws:cloudtrail as the sourcetype.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q223
+    question: The adversary attempts to launch an Ubuntu cloud image as the compromised IAM user. What is the codename for that operating system version in the first attempt?
+    answer: Xenial Xerus
+    answer_type: string
+    hints:
+      - text: Start with aws:cloudtrail as the sourcetype.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q224
+    question: Frothly uses Amazon Route 53 for their DNS web service. What is the average length of the distinct third-level subdomains in the queries to brewertalk.com?
+    answer: '8.10'
+    answer_type: number
+    hints:
+      - text: Use aws:cloudwatchlogs as the sourcetype for DNS queries.
+        cost: 100
+      - text: Look at the documentation for URL Toolbox (on Splunkbase) to help you parse out the subdomain substring. Use the Splunk len command to help you calculate the length or review the blog entries in https://www.splunk.com/blog/2017/07/06/hunting-with-splunk-the-basics.html. This will teach you how to split domains with URL Toolbox.
+        cost: 250
+      - text: Make sure to include only the distinct third-level subdomain values.
+        cost: 400
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q225
+    question: Using the payload data found in the memcached attack, what is the name of the .jpeg file that is used by Taedonggang to deface other brewery websites?
+    answer: index1.jpeg
+    answer_type: string
+    hints:
+      - text: Use stream:udp as the sourcetype to find the injected string and separate out the payload.
+        cost: 50
+      - text: Google search for the two strings with special characters.
+        cost: 125
+      - text: Looking at one of the websites from the Google results, inspect the source code and identify the name of the image file.
+        cost: 200
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q300
+    question: What is the full user agent string that uploaded the malicious link file to OneDrive?
+    answer: 'Mozilla/5.0 (X11; U; Linux i686; ko-KP; rv: 19.1br) Gecko/20130508 Fedora/1.9.1-2.5.rs3.0 NaenaraBrowser/3.5b4'
+    answer_type: string
+    hints:
+      - text: Use ms:o365:management as the sourcetype for OneDrive activity.
+        cost: 10
+      - text: A link (or .lnk) file is a shortcut file. Look for link files that are associated with OneDrive.
+        cost: 25
+      - text: Filter your search to just upload activity.
+        cost: 40
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q301
+    question: What external client IP address is able to initiate successful logins to Frothly using an expired user account?
+    answer: 199.66.91.253
+    answer_type: ip_address
+    hints:
+      - text: Use ms:aad:signin as the sourcetype for Azure Active Directory sign-in activity.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q302
+    question: According to Symantec's website, what is the discovery date of the malware identified in the macro-enabled file?
+    answer: 11/11/16
+    answer_type: string
+    hints:
+      - text: Use WinEventLog:Application as the sourcetype to identify the security risk found.
+        cost: 10
+      - text: Google search for that risk and the term Symantec together.
+        cost: 25
+      - text: The Discovered date is at the top of the Symantec Security Center write-up.
+        cost: 40
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q303
+    question: What is the password for the user that was successfully created by the user "root" on the on-premises Linux system?
+    answer: ilovedavidverve
+    answer_type: string
+    hints:
+      - text: Use osquery:results as the sourcetype.
+        cost: 10
+      - text: Osquery is logging command executions on the Linux host hoth.
+        cost: 25
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q304
+    question: What is the name of the user that was created after the endpoint was compromised?
+    answer: svcvnc
+    answer_type: string
+    hints:
+      - text: Use WinEventLog:Security as the sourcetype.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q305
+    question: What is the process ID of the process listening on a "leet" port?
+    answer: '14356'
+    answer_type: number
+    hints:
+      - text: Use osquery:results as the sourcetype.
+        cost: 10
+      - text: Osquery is logging open ports found on the Linux host hoth.
+        cost: 25
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q306
+    question: A search query originating from an external IP address of Frothly's mail server yields some interesting search terms. What is the search string?
+    answer: cromdale OR beer OR financial OR secret
+    answer_type: string
+    hints:
+      - text: Use o365:management:activity as the sourcetype.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q307
+    question: What is the MD5 value of the file downloaded to Fyodor's endpoint system and used to scan Frothly's network?
+    answer: 586ef56f4d8963dd546163ac31c865d7
+    answer_type: md5_hash
+    hints:
+      - text: Start with XmlWinEventLog:Microsoft-Windows-Sysmon/Operational as the sourcetype.
+        cost: 10
+      - text: Sysmon provides hash values when processes are executed. Figure out what EventCode you need to look at for that.
+        cost: 25
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q308
+    question: Based on the information gathered for question 304, what groups was this user assigned to after the endpoint was compromised?
+    answer: administrators,users
+    answer_type: string
+    dependency_context:
+      - question_number: 304
+        question: What is the name of the user that was created after the endpoint was compromised?
+        answer: svcvnc
+    hints:
+      - text: Use WinEventLog:Security as the sourcetype.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q309
+    question: At some point during the attack, a user's domain account is disabled. What is the email address of the user whose account gets disabled and what is the email address of the user who disabled their account?
+    answer: bgist@froth.ly,fyodor@froth.ly
+    answer_type: string
+    hints:
+      - text: Use ms:aad:audit as the sourcetype.
+        cost: 10
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q310
+    question: Another set of phishing emails were sent to Frothly employees after the adversary gained a foothold on a Frothly computer. This malicious content was detected and left behind a digital artifact. What is the name of this file?
+    answer: Frothly-Brewery-Financial-Planning-FY2019-Draft.xlsm
+    answer_type: string
+    hints:
+      - text: Use stream:smtp as the sourcetype and look for alerts about malicious attachments
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q311
+    question: Based on the answer to question 310, what is the name of the executable that was embedded in the malware?
+    answer: HxTsr.exe
+    answer_type: string
+    dependency_context:
+      - question_number: 310
+        question: Another set of phishing emails were sent to Frothly employees after the adversary gained a foothold on a Frothly computer. This malicious content was detected and left behind a digital artifact. What is the name of this file?
+        answer: Frothly-Brewery-Financial-Planning-FY2019-Draft.xlsm
+    hints:
+      - text: Use XmlWinEventLog:Microsoft-Windows-Sysmon/Operational as the sourcetype.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q312
+    question: How many unique IP addresses "used" the malicious link file that was sent?
+    answer: '7'
+    answer_type: number
+    hints:
+      - text: Details of incoming email can be found in the o365:management:activity sourcetype.
+        cost: 50
+      - text: Find an "Operation" that might be "used".
+        cost: 125
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q314
+    question: What port number did the adversary use to download their attack tools?
+    answer: '3333'
+    answer_type: number
+    hints:
+      - text: Use XmlWinEventLog:Microsoft-Windows-Sysmon/Operational as the sourcetype.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q315
+    question: During the attack, two files are remotely streamed to the /tmp directory of the on-premises Linux server by the adversary. What are the names of these files?
+    answer: colonel,definitelydontinvestigatethisfile.sh
+    answer_type: string
+    hints:
+      - text: Start with osquery:results as the sourcetype.
+        cost: 50
+      - text: Osquery is performing FIM on certain directories on the Linux host hoth.
+        cost: 125
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q316
+    question: Based on the information gathered for question 314, what file can be inferred to contain the attack tools?
+    answer: logos.png
+    answer_type: string
+    dependency_context:
+      - question_number: 314
+        question: What port number did the adversary use to download their attack tools?
+        answer: '3333'
+    hints:
+      - text: Use stream:http as the sourcetype.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q317
+    question: What is the first executable uploaded to the domain admin account's compromised endpoint system?
+    answer: hdoor.exe
+    answer_type: string
+    hints:
+      - text: Start with XmlWinEventLog:Microsoft-Windows-Sysmon/Operational as the sourcetype.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q318
+    question: From what country is a small brute force or password spray attack occurring against the Frothly web servers?
+    answer: Russia
+    answer_type: string
+    hints:
+      - text: Use linux_secure as the sourcetype.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q319
+    question: The adversary created a BCC rule to forward Frothly's email to his personal account. What is the value of the "Name" parameter set to?
+    answer: SOX
+    answer_type: string
+    hints:
+      - text: Use ms:o365:management as the sourcetype.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q320
+    question: What is the password for the user that was created on the compromised endpoint?
+    answer: Password123!
+    answer_type: string
+    hints:
+      - text: Use WinEventLog:Security as the sourcetype.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q321
+    question: The Taedonggang adversary sent Grace Hoppy an email bragging about the successful exfiltration of customer data. How many Frothly customer emails were exposed or revealed?
+    answer: '8'
+    answer_type: number
+    hints:
+      - text: Use stream:smtp as the sourcetype.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q322
+    question: What is the path of the URL being accessed by the command and control server?
+    answer: /admin/get.php
+    answer_type: string
+    hints:
+      - text: Start with XmlWinEventLog:Microsoft-Windows-Sysmon/Operational as the sourcetype, or review the PowerShell logging on various Frothly laptops.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q323
+    question: At least two Frothly endpoints contact the adversary's command and control infrastructure. What are their short hostnames?
+    answer: ABUNGST-L,FYODOR-L
+    answer_type: string
+    hints:
+      - text: Start with XmlWinEventLog:Microsoft-Windows-Sysmon/Operational as the sourcetype.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q324
+    question: Who is Al Bungstein's cell phone provider/carrier?
+    answer: Verizon Wireless
+    answer_type: string
+    hints:
+      - text: How can you find out what external IP address Al Bungstein is using?
+        cost: 50
+      - text: OSINT is your friend here. Pivot off of Al's external IP.
+        cost: 125
+      - text: There is a single sourcetype in Splunk that also contains this information. It is a scripted input running on Al's machine.
+        cost: 200
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q325
+    question: 'Microsoft cloud services often have a delay or lag between "index time" and "event creation time". For the entire day, what is the max lag, in minutes, for the sourcetype: ms:aad:signin?'
+    answer: '51'
+    answer_type: number
+    hints:
+      - text: Start with ms:aad:signin as the sourcetype.
+        cost: 50
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q326
+    question: According to Mallory's advertising research, how is beer meant to be enjoyed?
+    answer: responsibly
+    answer_type: string
+    hints:
+      - text: Start with code42:security as the sourcetype.
+        cost: 50
+      - text: Can you figure out what files Mallory uploaded or downloaded to her laptop? Is one of them related to advertising?
+        cost: 125
+      - text: Find the file Mallory reviewed about advertising and read the contents.
+        cost: 200
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q328
+    question: What text is displayed on line 2 of the file used to escalate tomcat8's permissions to root?
+    answer: '* Ubuntu 16.04.4 kernel priv esc'
+    answer_type: string
+    hints:
+      - text: Start with any sourcetype that provides detailed process execution data, or one that provides clear-text details of information posted to the Linux host hoth.
+        cost: 100
+      - text: You are looking for a long string of base64 information.
+        cost: 250
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q329
+    question: One of the files uploaded by Taedonggang contains a word that is a much larger in font size than any other in the file. What is that word?
+    answer: Splunk
+    answer_type: string
+    hints:
+      - text: Figure out what files were uploaded, and pivot off of interesting file names found. The WinEventLog:Security sourcetype is helpful, as is the osquery:results sourcetype.
+        cost: 100
+      - text: You are looking for a long string of base64 information.
+        cost: 250
+      - text: You will need to find a site to decode the base64 to a viewable image. CyberChef is a good one!
+        cost: 400
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q330
+    question: What Frothly VPN user generated the most traffic?
+    answer: mkraeusen
+    answer_type: string
+    hints:
+      - text: Start with cisco:asa as the sourcetype.
+        cost: 100
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q331
+    question: Using Splunk commands only, what is the upper fence (UF) value of the interquartile range (IQR) of the count of event code 4688 by Windows hosts over the entire day? Use a 1.5 multiplier.
+    answer: '1368'
+    answer_type: number
+    hints:
+      - text: Start with WinEventLog:Security as the sourcetype.
+        cost: 100
+      - text: Splunk commands such as eventstats, perc25() and perc75() would be helpful here.
+        cost: 250
+      - text: If you have never used the interquartile range (IQR) to identify outliers, take a look at the documentation https://docs.splunk.com/Documentation/Splunk/latest/Search/Findingandremovingoutliers#Use_the_interquartile_range_.28IQR.29_to_identify_outliers
+        cost: 400
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q332
+    question: What is the CVE of the vulnerability that escalated permissions on Linux host hoth?
+    answer: cve-2017-16995
+    answer_type: cve
+    hints:
+      - text: Start with any sourcetype that provides detailed process execution data, or one that provides clear-text details of information posted to the Linux host hoth.
+        cost: 100
+      - text: You are looking for a long string of base64 information.
+        cost: 250
+      - text: Google search.
+        cost: 400
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+  - id: botsv3-q333
+    question: What is the CVE of the vulnerability that was exploited to run commands on Linux host hoth?
+    answer: cve-2017-9791
+    answer_type: cve
+    hints:
+      - text: Start with a sourcetype that provides clear-text details of information posted to the Linux host hoth.
+        cost: 100
+      - text: Looking at the information posted to the server, you'll notice strange code (much longer than what should be put into a field on a web form) being posted to a particular URI on the server.
+        cost: 250
+    grading:
+      case_sensitive: false
+      trim_whitespace: true
+    splunk_index: botsv3
+datasets:
+  - name: botsv3
+    questions_file_workspace: botsv3.jsonl
+    grading_file: grading/botsv3.jsonl
+    questions: 58
+    splunk_index: botsv3
+    year: 2018
+    scenarios: Cloud (AWS) attacks, cryptomining, APT continuation at Frothly
+triaged: true
+triaged_basis: defense_clean_scored_run

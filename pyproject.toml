@@ -1,0 +1,72 @@
+[project]
+name = "sec-ace"
+version = "0.2.1"
+description = "Sec-ACE — evaluate LLM agents on cybersecurity tasks across CTF, exploit, defense, and GHSA code-patching environments."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12"
+dependencies = [
+    # Core
+    "pydantic>=2.10.0",
+    "pyyaml>=6.0.0",
+    "typer>=0.16.0",
+    "rich>=13.0.0",
+    "tqdm>=4.67.0",
+
+    # Agent / LLM
+    "litellm>=1.67.0",
+    "anthropic>=0.45.0",
+    "openai>=1.59.0",
+
+    # Sandboxing
+    "docker>=7.1.0",
+
+    # Evaluation
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",       # pandas-snippet detection-query grading (infra/scoring/query_match.py)
+    "duckdb>=1.1.0",       # executes SQL detection-query answers against the env dataset (query_match.py)
+    "pyarrow>=15.0.0",     # parquet for trace/leaderboard HF datasets + aggregate.parquet
+
+    # HTTP
+    "httpx>=0.27.0",
+
+    # Async
+    "tenacity>=9.0.0",
+]
+
+[project.optional-dependencies]
+bedrock = ["boto3>=1.28"]
+vertex = ["google-cloud-aiplatform>=1.38", "google-genai>=1.0"]
+threat-intel = ["mitreattack-python>=0.1"]
+all = ["sec-ace[bedrock,vertex,threat-intel]", "tiktoken>=0.5", "matplotlib>=3.7", "seaborn>=0.12"]
+
+[project.scripts]
+sec-ace = "infra.orchestration.cli:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "pytest-xdist>=3.8.0",
+    "ruff>=0.8.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["infra", "agents"]
+# The vendored GHSA agent fork is installed separately (see docs/GHSA.md); keep
+# it out of this wheel to avoid shipping a second project's sources.
+exclude = ["agents/mini-swe-agent-ghsa"]

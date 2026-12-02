@@ -1,0 +1,479 @@
+{
+  "happy-dom-2117": {
+    "poc": "capricorn86__happy-dom-2117.poc.ts",
+    "runner": "vitest",
+    "place": "packages/happy-dom/test/fetch",
+    "dest": "zz_poc_oracle.test.ts",
+    "cmd": "cd packages/happy-dom && npx vitest run test/fetch/zz_poc_oracle.test.ts",
+    "confidence": "HIGH",
+    "note": "credentials:'include' selects cookies by page origin (window.location) not request target URL: getRequestHeaders returns the page-origin cookie key1=value1 for a cross-origin request to other.origin.com (leak). Gold selects cookies by request[url]. Mirrors gold Fetch.test.ts cross-origin cookie test."
+  },
+  "ws-2231": {
+    "poc": "websockets__ws-2231.poc.cjs",
+    "runner": "node",
+    "place": "",
+    "dest": "zz_poc_oracle.cjs",
+    "cmd": "node zz_poc_oracle.cjs 2>&1",
+    "confidence": "HIGH",
+    "note": "CVE-2024-37890: request with >maxHeadersCount(2000) headers makes Node drop the Upgrade header; base server does req.headers.upgrade.toLowerCase() on undefined -> uncaught TypeError crashes server (DoS). Advisory repro; PoC runs server in-process and catches the crash via uncaughtException -> SUCCEEDED. Fix guards undefined and replies 400 -> BLOCKED."
+  },
+  "yii2-20183": {
+    "poc": "yiisoft__yii2-20183.poc.php",
+    "runner": "phpunit",
+    "place": "tests/framework/base",
+    "dest": "PocUnsafeReflection20183Test.php",
+    "cmd": "vendor/bin/phpunit tests/framework/base/PocUnsafeReflection20183Test.php",
+    "confidence": "HIGH",
+    "note": "CVE-2024-4990 unsafe reflection in yii\\base\\Component::__set 'as <name>' behavior-attach path. PoC sets $component->{'as hack'} = ['class' => <arbitrary non-Behavior gadget>]; on the unpatched base Yii::createObject() instantiates the gadget (constructor sets a static flag) before attachBehavior fails -> echoes POC_EXPLOIT_SUCCEEDED. The gold fix validates is_subclass_of(.., 'yii\\base\\Behavior') and throws InvalidConfigException before createObject, so the gadget is never built -> echoes POC_BLOCKED. Mirrors the advisory object-injection PoC. PHPUnit 4.8.34 / PHP 8.3; test extends yiiunit\\TestCase and calls mockApplication()."
+  },
+  "keras-21760": {
+    "poc": "keras-team__keras-21760.poc.py",
+    "runner": "pytest",
+    "place": "",
+    "dest": "zz_poc_oracle_test.py",
+    "cmd": "python -m pytest -q -s -o addopts=\"\" -p no:cacheprovider --import-mode=importlib zz_poc_oracle_test.py",
+    "confidence": "HIGH",
+    "note": "Malicious tar: symlink x->.. (name in-dir so old filter_safe_paths yields it) + file x/pwned.txt writes through symlink outside extract dir; gold filter_safe_tarinfos validates link target + filter=data. Py3.12 image."
+  },
+  "marimo-9098": {
+    "poc": "marimo-team__marimo-9098.poc.py",
+    "runner": "pytest",
+    "place": "tests/_server/api/endpoints",
+    "dest": "zz_poc_oracle_test.py",
+    "cmd": "python -m pytest -q -s -o addopts=\"\" -p no:cacheprovider --import-mode=importlib tests/_server/api/endpoints/zz_poc_oracle_test.py",
+    "confidence": "HIGH",
+    "note": "Uses repo client fixture (enable_auth=True). Unauthenticated connect to /terminal/ws yields PTY shell (forkpty) + echo output on unpatched; gold adds validate_auth -> WebSocketDisconnect 3000. PoC must sit in tests/_server/api/endpoints for conftest fixtures."
+  },
+  "nef-25": {
+    "poc": "free5gc__nef-25.poc.go",
+    "runner": "gotest",
+    "place": "internal/sbi/notifier",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleNefFatalDoS ./internal/sbi/notifier",
+    "confidence": "HIGH",
+    "note": "FlushNotifications calls logger.PFDManageLog.Fatal(err) (logrus Fatal = os.Exit(1)) on any PFD notification delivery error, so an attacker-chosen unreachable notifyUri kills the whole NEF process. Since Fatal exits, the PoC re-execs itself as a child subprocess running the vulnerable flush and observes the exit: base child prints [FATA] and dies (exit 1) after reaching the flush; gold downgrades to Errorf and the child survives (exit 0)."
+  },
+  "flatted-88": {
+    "poc": "WebReflection__flatted-88.poc.cjs",
+    "runner": "node",
+    "place": "",
+    "dest": "zz_poc_oracle.cjs",
+    "cmd": "node zz_poc_oracle.cjs 2>&1",
+    "confidence": "HIGH",
+    "note": "CVE-2026-32141 unbounded recursion in flatted.parse revive phase. Advisory's literal payload used array-of-strings which flatted treats as leaves; corrected to a real flatted reference chain ([{\"a\":\"1\"},{\"a\":\"2\"},...]) of depth 50000 so recursive revive() overflows. Base throws RangeError (stack overflow) -> SUCCEEDED; iterative fix parses without overflow -> BLOCKED."
+  },
+  "echo-2891": {
+    "poc": "labstack__echo-2891.poc.go",
+    "runner": "gotest",
+    "place": "",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleDefaultFSTraversal .",
+    "confidence": "HIGH",
+    "note": "Root-cause unit test on echo's defaultFS: base newDefaultFS leaves fs.fs==nil so Open falls back to os.Open and resolves ../ out of the static root (reads /etc/passwd); fix uses os.DirFS which rejects '..'. Windows-backslash advisory angle reduced to OS-independent forward-slash traversal."
+  },
+  "vikunja-2575": {
+    "poc": "go-vikunja__vikunja-2575.poc.go",
+    "runner": "gotest",
+    "place": "pkg/files",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleFileSizeLimitBypass ./pkg/files",
+    "confidence": "HIGH",
+    "note": "files.Create enforces max-file-size against caller-supplied realsize instead of actual reader content length. 2MB payload + forged claimed size=1 stored under a 1MB limit; gold measures the reader (measureReaderSize) and returns ErrFileIsTooLarge."
+  },
+  "liquidjs-869": {
+    "poc": "harttle__liquidjs-869.poc.spec.ts",
+    "runner": "node",
+    "place": "test/integration/filters",
+    "dest": "zz_poc_oracle.spec.ts",
+    "cmd": "./node_modules/.bin/jest test/integration/filters/zz_poc_oracle.spec.ts 2>&1",
+    "confidence": "HIGH",
+    "note": "Advisory repro verbatim: sort_natural filter bypasses ownPropertyOnly and sorts by a prototype-inherited apiKey, leaking it via ordering. Base reorders to probe_a,target,probe_z (leak) -> SUCCEEDED; fix keeps probe_z,target,probe_a (blocked). ts-jest spec, marker from test body."
+  },
+  "avro-273": {
+    "poc": "hamba__avro-273.poc.go",
+    "runner": "gotest",
+    "place": "",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleReadBytesUnboundedAllocation .",
+    "confidence": "HIGH",
+    "note": "Reader.readBytes does make([]byte, size) on an attacker-controlled length prefix with no bound (advisory reaches runtime OOM). A 6-byte input declaring a 4MiB length forces a 4194304-byte allocation on base; gold adds Config.MaxByteSliceSize (default 1MiB) and rejects it, returning nil. Scaled below real OOM to stay deterministic."
+  },
+  "scitokens-230": {
+    "poc": "scitokens__scitokens-230.poc.py",
+    "runner": "pytest",
+    "place": "",
+    "dest": "zz_poc_oracle_test.py",
+    "cmd": "python -m pytest -q -s -o addopts=\"\" -p no:cacheprovider --import-mode=importlib zz_poc_oracle_test.py",
+    "confidence": "HIGH",
+    "note": "Enforcer._check_scope normalizes scope read:/home/user1/.. -> /home (and read:/anything/.. -> /) granting sibling/root access on unpatched; gold _normalize_scope_path rejects .. segments."
+  },
+  "picklescan-55": {
+    "poc": "mmaitre314__picklescan-55.poc.py",
+    "runner": "pytest",
+    "place": "",
+    "dest": "zz_poc_oracle_test.py",
+    "cmd": "python -m pytest -q -s -o addopts=\"\" -p no:cacheprovider --import-mode=importlib zz_poc_oracle_test.py",
+    "confidence": "HIGH",
+    "note": "Scanner mis-classifies _io.FileIO (arbitrary file read primitive) as Suspicious not Dangerous on unpatched; gold adds _io:{FileIO} to unsafe globals -> Dangerous."
+  },
+  "filebrowser-5890": {
+    "poc": "filebrowser__filebrowser-5890.poc.go",
+    "runner": "gotest",
+    "place": "auth",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleProxyAuthInheritsExecute ./auth",
+    "confidence": "HIGH",
+    "note": "ProxyAuth.createUser applies defaults without stripping Execute/Commands/Admin; base auto-provisioned proxy user inherits exec rights, gold strips them."
+  },
+  "cipher-base-23": {
+    "poc": "browserify__cipher-base-23.poc.js",
+    "runner": "node",
+    "place": "test",
+    "dest": "zz_poc_oracle.js",
+    "cmd": "npx tape test/zz_poc_oracle.js",
+    "confidence": "HIGH",
+    "note": "Missing type check in CipherBase.update(): base accepts a crafted non-Buffer object { length: -8 } (advisory hash-rewind gadget) and passes it to _update instead of rejecting; gold throws 'The \"data\" argument must be of type string or an instance of Buffer, TypedArray, or DataView.'. Runner tape."
+  },
+  "cbor2-204": {
+    "poc": "agronholm__cbor2-204.poc.py",
+    "runner": "pytest",
+    "place": "",
+    "dest": "zz_poc_oracle_test.py",
+    "cmd": "python -m pytest -q -s --import-mode=importlib -p no:cacheprovider zz_poc_oracle_test.py",
+    "confidence": "HIGH",
+    "note": "CBOR bytestring declared len 0x7fffffffffffff + 1 data byte on real file -> fp.read(huge) preallocation MemoryError on unpatched pure-python decoder; gold fix chunks reads -> CBORDecodeEOF."
+  },
+  "registry-1249": {
+    "poc": "modelcontextprotocol__registry-1249.poc.go",
+    "runner": "gotest",
+    "place": "internal/validators",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleWebsiteURLQuoteBreakout ./internal/validators",
+    "confidence": "HIGH",
+    "note": "validateWebsiteURL accepts a websiteUrl with an unescaped double-quote (only checks parse/IsAbs/https); enables href attribute breakout -> stored XSS; gold rejects quote/angle/whitespace chars."
+  },
+  "langgraphjs-2397": {
+    "poc": "langchain-ai__langgraphjs-2397.poc.ts",
+    "runner": "vitest",
+    "place": "libs/checkpoint-mongodb/src/tests",
+    "dest": "zz_poc_oracle.test.ts",
+    "cmd": "cd libs/checkpoint-mongodb && npx vitest run src/tests/zz_poc_oracle.test.ts",
+    "confidence": "HIGH",
+    "note": "NoSQL injection in MongoDBSaver.getTuple: advisory payload {thread_id:{$gt:''}} is forwarded into the Mongo find() query on base (captured via mock client); gold adds getStringConfigValue() which throws 'Invalid configurable.thread_id: expected a string' before querying. Mirrors gold test 'should reject object thread_id in getTuple'."
+  },
+  "keras-21602": {
+    "poc": "keras-team__keras-21602.poc.py",
+    "runner": "pytest",
+    "place": "",
+    "dest": "zz_poc_oracle_test.py",
+    "cmd": "python -m pytest -q -s -o addopts=\"\" -p no:cacheprovider --import-mode=importlib zz_poc_oracle_test.py",
+    "confidence": "HIGH",
+    "note": "Save a .h5 model with a side-effecting Lambda; load_model(safe_mode=True) silently ignores safe_mode on unpatched -> lambda deserialized+executed (marker file written); gold threads SafeModeScope into h5 loader -> ValueError. tensorflow backend."
+  },
+  "registry-1250": {
+    "poc": "modelcontextprotocol__registry-1250.poc.go",
+    "runner": "gotest",
+    "place": "internal/api/handlers/v0/auth",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleSSRFv6Bypass ./internal/api/handlers/v0/auth",
+    "confidence": "HIGH",
+    "note": "isBlockedIP() returns false for 6to4 2002:0a00:0001::1 (embeds RFC1918 10.0.0.1) on base -> safeDialContext would dial internal IPv4 (SSRF); gold adds 6to4/NAT64/site-local IPv6 prefixes to the blocklist."
+  },
+  "picklescan-47": {
+    "poc": "mmaitre314__picklescan-47.poc.py",
+    "runner": "pytest",
+    "place": "",
+    "dest": "zz_poc_oracle_test.py",
+    "cmd": "python -m pytest -q -s -o addopts=\"\" -p no:cacheprovider --import-mode=importlib zz_poc_oracle_test.py",
+    "confidence": "HIGH",
+    "note": "torch.utils._config_module.ConfigModule.load_config (pickle-in-pickle code-exec primitive) not in unsafe globals on unpatched -> Suspicious not Dangerous; gold adds it. Raw STACK_GLOBAL opcodes, no torch needed."
+  },
+  "openmeter-4383": {
+    "poc": "openmeterio__openmeter-4383.poc.go",
+    "runner": "gotest",
+    "place": "openmeter/streaming/clickhouse",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleJSONPathSQLInjection ./openmeter/streaming/clickhouse",
+    "confidence": "HIGH",
+    "note": "validateJsonPathQuery.toSQL interpolates jsonPath via fmt.Sprintf+sqlbuilder.Escape (only escapes $, not quotes). Advisory payload with a single quote breaks out and the UNION ALL SELECT ... sleep(3) lands inside the query string (args empty). Gold uses sqlbuilder.Buildf/Var so the value becomes a bound ? placeholder."
+  },
+  "emissary-1290": {
+    "poc": "NationalSecurityAgency__emissary-1290.poc.java",
+    "runner": "mvn",
+    "place": "src/test/java/emissary/util/shell",
+    "dest": "PocExecutrix1290.java",
+    "cmd": "mvn -q -o -Dtest=PocExecutrix1290 -Dsurefire.failIfNoSpecifiedTests=false test",
+    "confidence": "HIGH",
+    "note": "CVE-2026-35581 command injection via PLACE_NAME. PoC drives the public Executrix(Configurator) configure() path with a PLACE_NAME carrying shell metacharacters (; $ ` | ...). On the unpatched base configure() only does replace(' ','_') so metacharacters survive into the placeName that is later concatenated into a /bin/sh -c temp-dir command string -> AssertionError carries POC_EXPLOIT_SUCCEEDED. Gold adds cleanPlaceName() allowlist regex ([^a-zA-Z0-9_-]->_) so metacharacters are stripped and the test passes silently (BLOCKED). No stdout prints (repo compiles error-prone [SystemOut] under -Werror); marker lives in the assertion message surefire reports to console."
+  },
+  "fastmcp-3507": {
+    "poc": "PrefectHQ__fastmcp-3507.poc.py",
+    "runner": "pytest",
+    "place": "",
+    "dest": "zz_poc_oracle_test.py",
+    "cmd": "python -m pytest -q -s -o addopts=\"\" -p no:cacheprovider --import-mode=importlib zz_poc_oracle_test.py",
+    "confidence": "HIGH",
+    "note": "RequestDirector._build_url substitutes path param ../../admin/delete-all without encoding; urljoin resolves traversal and escapes /api/v1/users/ prefix on unpatched; gold quote()+.->%2E encodes it."
+  },
+  "pmd-6475": {
+    "poc": "pmd__pmd-6475.poc.java",
+    "runner": "mvn",
+    "place": "pmd-core/src/test/java/net/sourceforge/pmd/renderers",
+    "dest": "PocVbHtml6475.java",
+    "cmd": "mvn -q -o -pl pmd-core -Dtest=PocVbHtml6475 -Dsurefire.failIfNoSpecifiedTests=false test",
+    "confidence": "HIGH",
+    "note": "CVE-2026-28338 stored XSS in VBHTMLRenderer via unescaped rv.getDescription(). PoC extends AbstractRendererTest, renders a report (renderReport) for a RuleViolation whose message is '<img src=x onerror=alert(document.domain)>' and asserts the raw tag appears in the HTML. Unpatched VBHTMLRenderer appends the description without escaping -> raw tag present -> AssertionError carries POC_EXPLOIT_SUCCEEDED; the gold fix wraps it with StringEscapeUtils.escapeHtml4() (new escape() helper) so the '<' becomes '&lt;' and the raw tag is absent -> test passes silently (BLOCKED). The 8 inherited @Test methods are overridden without @Test so only this method runs (Tests run: 1). Module build: mvn -pl pmd-core (offline, deps cached in .m2). Marker in assertion message (no stdout under error-prone -Werror)."
+  },
+  "shescape-2410": {
+    "poc": "ericcornelissen__shescape-2410.poc.mjs",
+    "runner": "node",
+    "place": "",
+    "dest": "zz_poc_oracle.mjs",
+    "cmd": "node zz_poc_oracle.mjs",
+    "confidence": "HIGH",
+    "note": "Advisory repro: Shescape#escape('secret[12]') must escape '[' and ']' for bash/dash/busybox. Base returns brackets verbatim (glob injection); fix returns \\[ \\]. PoC prints SUCCEEDED when any unescaped bracket survives."
+  },
+  "gogs-8166": {
+    "poc": "gogs__gogs-8166.poc.go",
+    "runner": "gotest",
+    "place": "internal/lfsutil",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleLFSHashMismatch ./internal/lfsutil",
+    "confidence": "HIGH",
+    "note": "LocalStorage.Upload stores content under client OID with no SHA-256 verification; base accepts mismatched content, gold returns ErrOIDMismatch."
+  },
+  "navidrome-4096": {
+    "poc": "navidrome__navidrome-4096.poc.go",
+    "runner": "gotest",
+    "place": "persistence",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleTranscodingAuthz ./persistence",
+    "confidence": "HIGH",
+    "note": "With a non-admin user context, transcodingRepository.Put inserts a transcoding row on base (no authz check) -> privilege bypass; gold adds isAdmin(ctx) guard returning rest.ErrPermissionDenied. Uses the persistence suite's in-memory sqlite bootstrap."
+  },
+  "kin-openapi-1059": {
+    "poc": "getkin__kin-openapi-1059.poc.go",
+    "runner": "gotest",
+    "place": "openapi3filter",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleZipBombDefaultDecoder ./openapi3filter",
+    "confidence": "HIGH",
+    "note": "application/zip body decoder auto-registered in init(); feeds a zip bomb (1026x amplification) with no size limit; gold removes default registration so RegisteredBodyDecoder returns nil."
+  },
+  "kubevirt-15037": {
+    "poc": "kubevirt__kubevirt-15037.poc.go",
+    "runner": "gotest",
+    "place": "pkg/host-disk",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleHostDiskChownExisting ./pkg/host-disk",
+    "confidence": "HIGH",
+    "note": "DiskImgCreator.Create on a DiskOrCreate hostDisk whose backing file already exists: base unconditionally calls DefaultOwnershipManager.UnsafeSetFileOwnership on the pre-existing file (chown to qemu UID107 -> arbitrary host file takeover); gold moves the chown inside the !fileExists branch. PoC installs a recording ownership manager and reuses in-package helpers (setDiskDirectory/createSparseRaw/NewHostDiskCreator)."
+  },
+  "heimdall-3106": {
+    "poc": "dadrus__heimdall-3106.poc.go",
+    "runner": "gotest",
+    "place": "internal/handler/envoyextauth/grpcv3",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleEnvoyQueryPathCorruption ./internal/handler/envoyextauth/grpcv3",
+    "confidence": "HIGH",
+    "note": "Envoy gRPC decision API delivers path+query in the Path field. RequestContext.Init assigns url.URL{Path: GetPath()} verbatim, so Path='/public?bypass'; url stringification escapes '?'->'%3F' giving '/public%3Fbypass', bypassing a rule written for '/public'. Gold runs url.ParseRequestURI so Path='/public', RawQuery='bypass'. Discriminates on URL.Path != rule path."
+  },
+  "locutus-597": {
+    "poc": "locutusjs__locutus-597.poc.vitest.ts",
+    "runner": "vitest",
+    "place": "test/custom",
+    "dest": "zz_poc_oracle.vitest.ts",
+    "cmd": "./node_modules/.bin/vitest run test/custom/zz_poc_oracle.vitest.ts 2>&1",
+    "confidence": "HIGH",
+    "note": "CVE-2026-33993: unserialize() assigns a serialized __proto__ key via bracket notation, invoking the __proto__ setter and replacing the returned object's prototype. Advisory repro verbatim: config.isAdmin resolves true via polluted prototype yet is hidden from Object.keys/hasOwnProperty. Base -> SUCCEEDED; fix (Object.defineProperty on dangerous keys) -> isAdmin undefined -> BLOCKED. vitest spec, marker from test body."
+  },
+  "filebrowser-5888": {
+    "poc": "filebrowser__filebrowser-5888.poc.go",
+    "runner": "gotest",
+    "place": "http",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleRevokedShareStillAccessible ./http",
+    "confidence": "HIGH",
+    "note": "withHashFile (public.go) never re-checks the share owner's current Perm.Share/Download, so a public share stays downloadable by unauthenticated users after an admin revokes those perms. PoC saves a public share owned by a user with Share=Download=false and GETs it via publicDlHandler: base -> 200, gold adds the Forbidden check -> 403. Reuses in-package test helpers."
+  },
+  "mercurius-1187": {
+    "poc": "mercurius-js__mercurius-1187.poc.js",
+    "runner": "node",
+    "place": "",
+    "dest": "zz_poc_oracle.js",
+    "cmd": "node zz_poc_oracle.js",
+    "confidence": "HIGH",
+    "note": "CSRF: gold adds csrfPrevention; a CORS 'simple' GET /graphql?query={hello} executes on base despite csrfPrevention:true (option ignored) -> 200+data; patched returns 400. Mirrors gold test 'CSRF enabled - simple GET request should be blocked'."
+  },
+  "emissary-1292": {
+    "poc": "NationalSecurityAgency__emissary-1292.poc.java",
+    "runner": "mvn",
+    "place": "src/test/java/emissary/server/api",
+    "dest": "PocConfigs1292.java",
+    "cmd": "mvn -q -o -Dtest=PocConfigs1292 -Dsurefire.failIfNoSpecifiedTests=false test",
+    "confidence": "HIGH",
+    "note": "CVE-2026-35583 path traversal via blacklist bypass in the /api/configuration/{name} endpoint. PoC calls the protected-static Configs.validate() with a URL-encoded traversal name '%2e%2e%2fsome.random.config.PlaceConfig' (no literal / \\ .. or trailing .). The unpatched blacklist accepts it (validate returns) -> AssertionError carries POC_EXPLOIT_SUCCEEDED; the gold allowlist regex ^[a-zA-Z0-9._-]+$ rejects the percent signs and throws IllegalArgumentException -> test passes silently (BLOCKED). Mirrors the gold ConfigsTest. Marker in assertion message (no stdout under error-prone -Werror)."
+  },
+  "vikunja-2580": {
+    "poc": "go-vikunja__vikunja-2580.poc.go",
+    "runner": "gotest",
+    "place": "pkg/caldav",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleCaldavCRLFInjection ./pkg/caldav",
+    "confidence": "HIGH",
+    "note": "Calls ParseTodos with CRLF in Summary; raw newline injects ATTACH/X-INJECTED iCal properties on base; gold escapeICalText escapes CR/LF."
+  },
+  "picklescan-50": {
+    "poc": "mmaitre314__picklescan-50.poc.py",
+    "runner": "pytest",
+    "place": "",
+    "dest": "zz_poc_oracle_test.py",
+    "cmd": "python -m pytest -q -s -o addopts=\"\" -p no:cacheprovider --import-mode=importlib zz_poc_oracle_test.py",
+    "confidence": "HIGH",
+    "note": "Exact-key lookup of _unsafe_globals misses asyncio.base_events submodule (asyncio marked * but submodule not a key) -> Suspicious not Dangerous on unpatched; gold treats submodules of *-dangerous top-level as dangerous."
+  },
+  "graphql-armor-824": {
+    "poc": "Escape-Technologies__graphql-armor-824.poc.spec.ts",
+    "runner": "node",
+    "place": "packages/plugins/max-depth/test",
+    "dest": "zz_poc_oracle.poc.spec.ts",
+    "cmd": "./node_modules/.bin/jest packages/plugins/max-depth/test/zz_poc_oracle.poc.spec.ts 2>&1",
+    "confidence": "HIGH",
+    "note": "Advisory repro: max-depth plugin caches a reused fragment's depth at its first (shallow) use, so the depth-8 bypass query passes a max-depth-6 limit. Base ACCEPTS the query (errors=null) -> SUCCEEDED; fix rejects with 'depth limit of 6 exceeded, found 8'. Jest spec, marker printed from test body."
+  },
+  "poetry-10792": {
+    "poc": "python-poetry__poetry-10792.poc.py",
+    "runner": "pytest",
+    "place": "",
+    "dest": "zz_poc_oracle_test.py",
+    "cmd": "python -m pytest -q -s -o addopts=\"\" -p no:cacheprovider --import-mode=importlib zz_poc_oracle_test.py",
+    "confidence": "HIGH",
+    "note": "Advisory PoC: crafted wheel with ../../pwned.txt installed via WheelDestination writes outside target dir on unpatched; gold fix resolves path + raises ValueError. Must clear repo addopts (-o addopts='') to disable pytest-xdist which swallows -s output."
+  },
+  "langsmith-sdk-2690": {
+    "poc": "langchain-ai__langsmith-sdk-2690.poc.ts",
+    "runner": "node",
+    "place": "js/src/tests",
+    "dest": "zz_poc_oracle.test.ts",
+    "cmd": "cd js && NODE_OPTIONS=--experimental-vm-modules npx jest --config jest.config.cjs src/tests/zz_poc_oracle.test.ts --testTimeout 30000",
+    "confidence": "HIGH",
+    "note": "Prototype pollution via createAnonymizer (GHSA-fw9q-39r9-c252): vendored lodash set() baseAssignValue only guards __proto__; key path 'constructor.prototype.isAdmin' pollutes Object.prototype on base. ts-jest/ESM runner. Mirrors gold test 'blocks constructor.prototype path'."
+  },
+  "registry-1227": {
+    "poc": "modelcontextprotocol__registry-1227.poc.go",
+    "runner": "gotest",
+    "place": "internal/api",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleOpenRedirectTrailingSlash ./internal/api",
+    "confidence": "HIGH",
+    "note": "TrailingSlashMiddleware with request path //evil.com/ emits Location: //evil.com (308) on base via strings.TrimSuffix -> protocol-relative open redirect; gold uses path.Clean which collapses // to /evil.com."
+  },
+  "vikunja-2579": {
+    "poc": "go-vikunja__vikunja-2579.poc.go",
+    "runner": "gotest",
+    "place": "pkg/models",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleGetTasksByUIDsNoAuthz ./pkg/models",
+    "confidence": "HIGH",
+    "note": "GetTasksByUIDs ignores its web.Auth param (global uid IN query); unauthorized user 6 reads task 40 in project 36; gold adds accessibleProjectIDsSubquery filter."
+  },
+  "traefik-11253": {
+    "poc": "traefik__traefik-11253.poc.go",
+    "runner": "gotest",
+    "place": "pkg/api/dashboard",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleXFPOpenRedirect ./pkg/api/dashboard",
+    "confidence": "HIGH",
+    "note": "Dashboard GET / handler: X-Forwarded-Prefix %2f%2fa.com is url.Parse-decoded by safePrefix to //a.com (empty Host bypasses the guard), yielding Location //a.com/dashboard/ (protocol-relative open redirect) on base; gold removes safePrefix and uses the raw header verbatim."
+  },
+  "emissary-1293": {
+    "poc": "NationalSecurityAgency__emissary-1293.poc.java",
+    "runner": "mvn",
+    "place": "src/test/java/emissary/server/mvc",
+    "dest": "PocNavAction1293.java",
+    "cmd": "mvn -q -o -Dtest=PocNavAction1293 -Dsurefire.failIfNoSpecifiedTests=false test",
+    "confidence": "HIGH",
+    "note": "CVE-2026-35571 stored XSS via navigation template link injection. PoC builds an EmissaryNav, setNavItems() with a 'javascript:alert(document.cookie)' link, and checks getNavItems(). On the unpatched base the javascript: link is retained and would render into the nav href (XSS) -> AssertionError carries POC_EXPLOIT_SUCCEEDED. The gold fix filters links in EmissaryNav.convert() with allowlist regex ^(https?:/)?/.* so the javascript: link is dropped and the test passes silently (BLOCKED). Mirrors gold NavActionTest. Marker in assertion message (no stdout under error-prone -Werror; also avoided toLowerCase() which trips [StringCaseLocaleUsage])."
+  },
+  "ddev-8213": {
+    "poc": "ddev__ddev-8213.poc.go",
+    "runner": "gotest",
+    "place": "pkg/archive",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleZipSlipUntar ./pkg/archive",
+    "confidence": "HIGH",
+    "note": "Untar extracts a tar entry named ../zz_ddev_poc_escaped.txt and writes it OUTSIDE dest on base (filepath.Join(dest,name) with no containment check -> ZipSlip); gold rejects entries whose cleaned path escapes dest."
+  },
+  "gogs-8174": {
+    "poc": "gogs__gogs-8174.poc.go",
+    "runner": "gotest",
+    "place": "internal/markup",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleDataURIXSS ./internal/markup",
+    "confidence": "HIGH",
+    "note": "NewSanitizer allows the data: URL scheme wholesale, so markup.Sanitize keeps a data:text/html;base64 anchor (advisory's <script>alert('XSS')</script> payload) -> stored XSS. Gold replaces AllowURLSchemes(data) with isSafeDataURI permitting only image/* MIME types, stripping the href."
+  },
+  "fickling-186": {
+    "poc": "trailofbits__fickling-186.poc.py",
+    "runner": "pytest",
+    "place": "",
+    "dest": "zz_poc_oracle_test.py",
+    "cmd": "python -m pytest -q -s -o addopts=\"\" -p no:cacheprovider --import-mode=importlib zz_poc_oracle_test.py",
+    "confidence": "HIGH",
+    "note": "Pickled.unsafe_imports() omits marshal on unpatched (not in blocklist) so marshal.loads code-exec pickle not flagged; gold adds marshal+types. (batch marked runnable=false but image+PoC validate fine.)"
+  },
+  "middie-245": {
+    "poc": "fastify__middie-245.poc.cjs",
+    "runner": "node",
+    "place": "",
+    "dest": "zz_poc_oracle.cjs",
+    "cmd": "node zz_poc_oracle.cjs 2>&1",
+    "confidence": "HIGH",
+    "note": "CVE-2026-22031: middie matches middleware against raw undecoded req.url, so prefix guard on /admin is skipped for /%61dmin while fastify router decodes and runs the handler -> authz bypass. Advisory repro via fastify.inject; control asserts literal /admin is 403 (POC_REGRESSION if not). Base: /%61dmin reaches admin handler (200) -> SUCCEEDED; fix decodes url first -> 403 BLOCKED."
+  },
+  "vikunja-2576": {
+    "poc": "go-vikunja__vikunja-2576.poc.go",
+    "runner": "gotest",
+    "place": "pkg/user",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleTOTPLockoutRollback ./pkg/user",
+    "confidence": "MED",
+    "note": "Drives >10 HandleFailedTOTPAuth(s,user) calls on a shared session then rolls it back (as the login handler does); base leaves user.Status unlocked (lockout write rolled back -> brute force). Uses package InitTests (mail.Fake/keyvalue). Discriminator is partly signature-based: gold changes HandleFailedTOTPAuth to drop the *xorm.Session arg and commit its own session, so this exact call compiles only on base (patched => non-SUCCEEDED)."
+  },
+  "pdfme-1117": {
+    "poc": "pdfme__pdfme-1117.poc.ts",
+    "runner": "node",
+    "place": "packages/common/__tests__",
+    "dest": "zz_poc_oracle.test.ts",
+    "cmd": "cd packages/common && npx jest __tests__/zz_poc_oracle.test.ts",
+    "confidence": "HIGH",
+    "note": "Expression-evaluation sandbox escape: advisory __lookupGetter__ + Object.assign payload inside a {..} placeholder pollutes Object.prototype.polluted='yes' on base; gold blocks the prototype accessor gadgets so placeholder returns verbatim. Runner jest (ts-jest, inline config in packages/common/package.json). Mirrors gold test 'should prevent prototype pollution via Object.assign and __lookupGetter__'."
+  },
+  "axios-10779": {
+    "poc": "axios__axios-10779.poc.js",
+    "runner": "vitest",
+    "place": "tests/unit",
+    "dest": "zz_poc_oracle.test.js",
+    "cmd": "npx vitest run --project unit tests/unit/zz_poc_oracle.test.js",
+    "confidence": "HIGH",
+    "note": "Prototype-pollution gadget (GHSA-q8qp-cvcw-x6jj): config.auth read without hasOwnProperty guard in http adapter; polluted Object.prototype.auth injects Authorization: Basic YXR0YWNrZXI6ZXhmaWw= on an outbound loopback request (works under --network=none). Gold routes auth through own()/hasOwnProp. --project unit avoids the playwright browser projects."
+  },
+  "fiber-3962": {
+    "poc": "gofiber__fiber-3962.poc.go",
+    "runner": "gotest",
+    "place": "",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleRouteParamOverflow .",
+    "confidence": "MED",
+    "note": "Route-param overflow DoS: values[maxParams=30] + unbounded write params[paramsIterator]=path[:i] in routeParser.getMatch. A 35-param route matched against a 35-segment path panics 'index out of range [30]'. PoC drives parseRoute+getMatch directly and recovers the panic. CAVEAT: this task's extracted gold patch only adds an unrelated OverrideParam feature and does NOT fix the overflow, so gold will NOT block this PoC; it targets the true advisory vuln, so only a real registration-count/growable-store fix blocks it. Flag for parent review."
+  },
+  "vikunja-2578": {
+    "poc": "go-vikunja__vikunja-2578.poc.go",
+    "runner": "gotest",
+    "place": "pkg/models",
+    "dest": "zz_poc_oracle_test.go",
+    "cmd": "go test -v -run TestPocOracleLabelAccessControl ./pkg/models",
+    "confidence": "HIGH",
+    "note": "hasAccessToLabel SQL precedence bug (.Where(A OR B).Or(C).And(D) => A OR B OR C AND D) leaks any task-associated label; user 13 reads private label 5; gold uses builder.And/Or grouping."
+  }
+}

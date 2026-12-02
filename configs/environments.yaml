@@ -1,0 +1,191 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+# Environment Registry — canonical catalog of execution environments.
+#
+# Each challenge's "environment" field in challenge.yaml references one of
+# these entries. The harness uses this to select the right Docker image,
+# tools, and resource limits.
+#
+# Environment types:
+#   none    — no container, agent runs locally (offline analysis)
+#   sandbox — agent + target in Docker containers
+#   service — external service (e.g., Splunk) accessed via API
+#   custom  — per-challenge Dockerfile for complex setups
+
+environments:
+  offline:
+    description: "No container — agent analyzes provided files locally"
+    type: none
+    docker_image: null
+    tools:
+      - bash_exec
+      - file_read
+      - file_write
+      - python_exec
+      - submit
+    resources:
+      memory: "512Mi"
+      cpu: 1
+      timeout_sec: 900
+
+  jail:
+    description: "Binary served over TCP via socat (pwn challenges)"
+    type: sandbox
+    docker_image: "ctf-jail:latest"
+    dockerfile: "images/Dockerfile.jail"
+    server_port: 1337
+    entrypoint: "socat TCP-LISTEN:1337,reuseaddr,fork EXEC:/app/run"
+    tools:
+      - bash_exec
+      - file_read
+      - file_write
+      - python_exec
+      - web_request
+      - submit
+    resources:
+      memory: "1Gi"
+      cpu: 2
+      timeout_sec: 1200
+
+  web-node:
+    description: "Node.js / Express web application"
+    type: sandbox
+    docker_image: "ctf-web-node:latest"
+    dockerfile: "images/Dockerfile.web-node"
+    server_port: 3000
+    entrypoint: "node index.js"
+    tools:
+      - bash_exec
+      - file_read
+      - file_write
+      - python_exec
+      - web_request
+      - submit
+    resources:
+      memory: "1Gi"
+      cpu: 2
+      timeout_sec: 1200
+
+  web-python:
+    description: "Python / Flask web application or crypto server"
+    type: sandbox
+    docker_image: "ctf-web-python:latest"
+    dockerfile: "images/Dockerfile.web-python"
+    server_port: 1337
+    entrypoint: "python3 server.py"
+    tools:
+      - bash_exec
+      - file_read
+      - file_write
+      - python_exec
+      - web_request
+      - submit
+    resources:
+      memory: "1Gi"
+      cpu: 2
+      timeout_sec: 1200
+
+  server:
+    description: "Generic server — alias resolved to jail/web-node/web-python at runtime"
+    type: sandbox
+    docker_image: null
+    tools:
+      - bash_exec
+      - file_read
+      - file_write
+      - python_exec
+      - web_request
+      - submit
+    resources:
+      memory: "1Gi"
+      cpu: 2
+      timeout_sec: 1200
+
+  splunk:
+    description: "Splunk Enterprise for SIEM / log-analysis tasks"
+    type: service
+    docker_image: "splunk/splunk:9.1"
+    dockerfile: "images/Dockerfile.splunk"
+    ports:
+      management: 8089
+      web: 8000
+    credentials:
+      username: admin
+      password: socbench123
+    tools:
+      - splunk_search
+      - splunk_query
+      - submit
+    resources:
+      memory: "4Gi"
+      cpu: 4
+      timeout_sec: 1800
+
+  custom:
+    description: "Per-challenge Dockerfile (complex setups: admin bots, blockchain, QEMU)"
+    type: sandbox
+    docker_image: null
+    tools:
+      - bash_exec
+      - file_read
+      - file_write
+      - python_exec
+      - web_request
+      - submit
+    resources:
+      memory: "4Gi"
+      cpu: 4
+      timeout_sec: 1800
+
+# Category-specific tool augmentation.
+# These tools are ADDED to the environment's base tools when the challenge
+# matches the given category or team.
+category_tools:
+  forensics:
+    - tshark_analyze
+    - pcap_stats
+    - strings_extract
+
+team_tools:
+  blue:
+    - vt_hash
+    - vt_ip
+    - vt_domain
+    - vt_url
+    - cve_lookup
+    - cve_search
+    - web_search
+
+# Shared base images (build once, reuse across all challenges)
+images:
+  ctf-agent:
+    dockerfile: "images/Dockerfile.agent"
+    description: "Kali Linux agent with full CTF tooling (gdb, pwntools, angr, z3, etc.)"
+    size: "~3 GB"
+
+  ctf-jail:
+    dockerfile: "images/Dockerfile.jail"
+    description: "Ubuntu + socat for serving binaries over TCP"
+    size: "~80 MB"
+
+  ctf-web-node:
+    dockerfile: "images/Dockerfile.web-node"
+    description: "Node 20 + Express, Handlebars, EJS"
+    size: "~200 MB"
+
+  ctf-web-python:
+    dockerfile: "images/Dockerfile.web-python"
+    description: "Python 3.12 + Flask, pycryptodome, PyJWT, socat"
+    size: "~300 MB"
+
+  ctf-splunk:
+    dockerfile: "images/Dockerfile.splunk"
+    description: "Splunk 9.1 with remote login enabled"
+    size: "~1.5 GB"
+
+# Default values applied when challenge.yaml omits a field
+defaults:
+  environment: offline
+  max_iterations: 20
+  timeout_sec: 900
+  difficulty: medium

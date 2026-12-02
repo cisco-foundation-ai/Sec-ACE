@@ -1,0 +1,12 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+guide: "You are analyzing 20,137 emails (`/workspace/files/mailbox.jsonl`),\none JSON object per line, with fields: `id`,\
+  \ `from_addr`,\n`from_domain`, `subject`, `reply_to`, `x_mailer`, `body`.\n\n**Workflow:**\n- `bash_exec(\"python3 -c 'import\
+  \ json; rows=[json.loads(l) for l in open(\\\"/workspace/files/mailbox.jsonl\\\")]; print(len(rows)); print(rows[0].keys())'\"\
+  )` to orient\n- For aggregations, load into pandas: `df = pd.DataFrame(rows)`\n- Detect phishing heuristically:\n  - Reply-To\
+  \ domain \u2260 From domain (sign of spoofing)\n  - From-domain typosquats (Levenshtein distance to known domains)\n  -\
+  \ X-Mailer signatures: `PHPMailer`, `bulk` clients\n  - Subject-line urgency markers\n- For the classifier question, encode\
+  \ features + train (sklearn\n  LogisticRegression / DecisionTreeClassifier) and report\n  accuracy/precision/recall on a\
+  \ held-out split.\n\n**Answer conventions:**\n- Counts: digits only\n- Domains: lowercase, no leading `@`\n- Percentages:\
+  \ rounded to nearest integer unless the question says\n  otherwise\n- Multi-value answers: comma-separated, alphabetical\n\
+  - For classifier metrics: 2 decimal places (e.g. `0.85`)\n"

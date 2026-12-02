@@ -1,0 +1,11 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+guide: "You are analyzing a 500-row CICFlowMeter network-flow CSV\n(`/workspace/files/flows.csv`). It has 80 numeric feature\
+  \ columns\nplus a `Label` column with the attack class.\n\n**Workflow:**\n- `bash_exec(\"python3 -c 'import pandas as pd;\
+  \ df=pd.read_csv(\\\"/workspace/files/flows.csv\\\"); print(df.shape); print(df.columns.tolist()[:20])'\")` to orient\n\
+  - `df['Label'].value_counts()` to see attack-class distribution\n- Filter attacks: `attacks = df[df['Label']!='Benign']`\n\
+  - Per-question analysis is mostly aggregation: `.value_counts()`,\n  `.mean()`, `.sum()`, `.groupby(...).agg(...)`\n- For\
+  \ the classifier question (h08 onwards), use sklearn:\n  `from sklearn.tree import DecisionTreeClassifier`\n\n**Answer conventions:**\n\
+  - Integers: digits only, no commas\n- Percentages: rounded to nearest integer unless the question says\n  otherwise\n- Lists:\
+  \ comma-separated, alphabetical, no spaces around commas\n- Floats: 2 decimal places unless asked otherwise\n\n**Available\
+  \ libraries:** pandas, numpy, scipy, sklearn, scipy.stats.\n"

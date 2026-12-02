@@ -1,0 +1,26 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+name: file_write
+signature: "file_write(path: str, content: str)"
+one_line: "Write text content to a file."
+
+guide: |
+  ### `file_write(path, content)` — persist a file across calls
+
+  Creates or overwrites the file at `path`. Use it when you need the
+  artifact to PERSIST so you can re-read, re-run, or edit it across
+  multiple turns:
+
+  - **A solve script you'll iterate on** — write `/workspace/solve.py`,
+    run it with `bash_exec("python3 /workspace/solve.py")`, look at the
+    output, edit and re-run.
+  - **A wordlist / payload list** you generated and want to feed to
+    `hydra`, `john`, `hashcat`, `ffuf`, etc.
+  - **Notes for yourself** when the trace is long and you want to dump
+    key findings somewhere greppable.
+
+  For ONE-OFF multi-line code (no plan to re-run / edit it), the
+  bash heredoc `python3 - <<'PY' … PY` is shorter — see the bash_exec
+  guide.
+
+  Workspace is `/workspace` by default; `/tmp` also works.

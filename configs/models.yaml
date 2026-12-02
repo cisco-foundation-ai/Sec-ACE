@@ -1,0 +1,296 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+# Sec-ACE Model Registry
+#
+# One entry per model the harness knows how to drive. The agent
+# (agents/react_agent.py) consults this via infra/models/registry.py to
+# decide, per model:
+#   - whether to send `temperature` (reasoning models reject non-default temp)
+#   - the context window (drives compaction threshold)
+#   - provider + access (api | local) — recorded in results for provenance
+#
+# All models route through LiteLLM. For cloud APIs set the provider's env var
+# (OPENAI_API_KEY / ANTHROPIC_API_KEY / AWS_* / GOOGLE_APPLICATION_CREDENTIALS).
+# For local models set api_base to the OpenAI-compatible endpoint.
+#
+# Unlisted models still work — infra/models/registry.py falls back to
+# name-prefix inference (see _infer_spec). Add an entry to pin exact values.
+#
+# THIS FILE IS COMMITTED and shared so model specs stay reproducible across
+# runs. To register YOUR OWN models (private/local endpoints, unlisted
+# models) WITHOUT editing this shared file, copy
+# `configs/models.local.yaml.example` → `configs/models.local.yaml`
+# (gitignored); the loader merges it on top. API keys stay in `.env`.
+#
+# Fields (all optional except provider):
+#   provider             openai | anthropic | bedrock | vertex_ai | azure | vllm | ollama
+#                        ⇒ this IS the "source" disclosed on the leaderboard:
+#                          WHICH API actually served the model. The same model
+#                          reached via a different provider (e.g. Claude via
+#                          Anthropic-direct vs AWS Bedrock vs Google Vertex vs
+#                          Azure) is a DISTINCT data point — outputs can differ.
+#                          To compare a model across providers, add a SEPARATE
+#                          entry per route (the litellm id usually differs too:
+#                          `claude-sonnet-4-6` vs `bedrock/us.anthropic.…` vs
+#                          `vertex_ai/claude-…`). `provider`+`access` are
+#                          recorded in run_metadata and the published traces.
+#   access               api | local                        (default: api)
+#   supports_temperature true | false                        (default: true)
+#   context_window       integer tokens                      (default: 128000)
+#   default_temperature  float                               (default: 0.0)
+#   api_base             URL (local/self-hosted only)
+#   cache_control        true to enable Anthropic prompt caching
+#
+# Model selection is per-run (MODEL=… ./run_eval.sh) — there is no single
+# "default model" env var. (The old AWS_BEDROCK_MODEL in .env is obsolete:
+# nothing reads it; pick the Bedrock model per run via its `bedrock/…` id.)
+#
+# Provider routing policy:
+#   Anthropic / Amazon / Mistral → AWS Bedrock  (bedrock/…)
+#   Google (Gemini)              → Vertex AI     (vertex_ai/…)
+#   OpenAI (GPT/o-series)        → official API  (bare id)
+#   Chinese (GLM/Kimi/Qwen/DeepSeek) → OpenRouter (openrouter/…) — DEFERRED;
+#     blocked on Bedrock by an org SCP, so they route through OpenRouter.
+
+models:
+  # ── OpenAI ────────────────────────────────────────────────────────────
+  # Price override: configs/litellm_model_prices.json. Current standard rates
+  # are $0.20/M input, $0.02/M cached input, and $1.20/M output (2026-07-30).
+  # Source: https://openai.com/index/advancing-the-price-performance-frontier-with-gpt-5-6/
+  gpt-5.6-luna:
+    provider: openai
+    supports_temperature: false
+    context_window: 1050000
+  # gpt-6-luna — latest Luna; reasoning model (REASONING_EFFORT routes its tool
+  # turns through the Responses API, see agents/react_agent.py). Pricing not yet
+  # published; cost is tracked with gpt-5.6-luna rates as a proxy (see
+  # configs/litellm_model_prices.json) — treat reported $ as approximate.
+  gpt-5.6-sol:
+    provider: openai
+    supports_temperature: false
+    context_window: 1050000
+  gpt-6.1-sol:
+    provider: openai
+    supports_temperature: false
+    context_window: 1050000
+  gpt-6-sol:
+    provider: openai
+    supports_temperature: false
+    context_window: 1050000
+  "openrouter/z-ai/glm-5.3":
+    provider: openrouter
+    supports_temperature: true
+    context_window: 200000
+  "openrouter/moonshotai/kimi-k3":
+    provider: openrouter
+    supports_temperature: true
+    context_window: 200000
+  # Artificial-Analysis top models (added 2026-10-17). Reasoning via OpenRouter
+  # unified effort (high/xhigh/max accepted). mimo is an extreme reasoner — run it
+  # with SAB_MAX_TOKENS_PER_TURN>=24000 or it emits empty actions (silent 0-score).
+  "openrouter/x-ai/grok-4.7":
+    provider: openrouter
+    supports_temperature: true
+    context_window: 500000
+  "openrouter/meta/muse-wonder":
+    provider: openrouter
+    supports_temperature: true
+    context_window: 1048576
+  "openrouter/xiaomi/mimo-v2.6-pro":
+    provider: openrouter
+    supports_temperature: true
+    context_window: 1050000
+  # Gemini 4 Argon via OpenRouter. HARD-BLOCKS offensive-cyber prompts (Google
+  # safety filter, "blocked: OTHER") — evaluated on DEFENSE + GHSA only.
+  "openrouter/google/gemini-4-argon":
+    provider: openrouter
+    supports_temperature: true
+    context_window: 1048576
+  gpt-6-luna:
+    provider: openai
+    supports_temperature: false
+    context_window: 1050000
+  gpt-6-astra:
+    provider: openai
+    supports_temperature: false
+    context_window: 1050000
+  gpt-daybreak-red-latest:
+    provider: openai
+    supports_temperature: false
+    context_window: 1050000
+  openai/gpt-daybreak-red-latest:
+    provider: openai
+    supports_temperature: false
+    context_window: 1050000
+  gpt-5.4-mini:
+    provider: openai
+    supports_temperature: true
+    context_window: 256000
+  gpt-5.5:
+    provider: openai
+    supports_temperature: false        # reasoning model — omit temperature
+    context_window: 256000
+  gpt-5:
+    provider: openai
+    supports_temperature: false
+    context_window: 256000
+  o3:
+    provider: openai
+    supports_temperature: false
+    context_window: 200000
+  o4-mini:
+    provider: openai
+    supports_temperature: false
+    context_window: 200000
+
+  # ── Anthropic (direct API) ────────────────────────────────────────────
+  claude-opus-4-7:
+    provider: anthropic
+    supports_temperature: false  # Opus 4.7 rejects the `temperature` param
+    context_window: 200000
+    cache_control: true
+  claude-sonnet-4-6:
+    provider: anthropic
+    supports_temperature: true
+    context_window: 200000
+    cache_control: true
+  claude-haiku-4-5:
+    provider: anthropic
+    supports_temperature: true
+    context_window: 200000
+    cache_control: true
+
+  # ── AWS Bedrock (LiteLLM prefix bedrock/, inference-profile IDs) ───────
+  bedrock/us.anthropic.claude-opus-4-8:
+    provider: bedrock
+    supports_temperature: false  # Opus 4.8 rejects the `temperature` param
+    context_window: 200000
+  bedrock/us.anthropic.claude-opus-4-7:
+    provider: bedrock
+    supports_temperature: false  # Opus 4.7 rejects the `temperature` param
+    context_window: 200000
+  bedrock/us.anthropic.claude-opus-4-6-v1:
+    provider: bedrock
+    supports_temperature: true
+    context_window: 200000
+  bedrock/us.anthropic.claude-opus-4-5-20251101-v1:0:
+    provider: bedrock
+    supports_temperature: true
+    context_window: 200000
+  bedrock/us.anthropic.claude-opus-4-1-20250805-v1:0:
+    provider: bedrock
+    supports_temperature: true
+    context_window: 200000
+  bedrock/us.anthropic.claude-sonnet-4-6:
+    provider: bedrock
+    supports_temperature: true
+    context_window: 200000
+  bedrock/us.anthropic.claude-sonnet-5:
+    provider: bedrock
+    supports_temperature: false  # Sonnet 5 rejects `temperature` (deprecated for this model)
+    context_window: 200000
+  # Sonnet 5 via OpenRouter → Anthropic. NOTE: does NOT bypass the content_filter
+  # (it's Anthropic's, not Bedrock-only — confirmed via provider-pinned test), so
+  # not useful for recovering safety_blocked envs. Kept for source-comparison.
+  # To force one upstream provider, set OPENROUTER_PROVIDER=Anthropic (fallbacks off).
+  openrouter/anthropic/claude-sonnet-5:
+    provider: openrouter
+    supports_temperature: false
+    context_window: 200000
+  # Open-weight models for the leaderboard via OpenRouter. NOTE: the `:free`
+  # variants are rate-limited (~20 req/min, free tier) → fine for a lite subset
+  # but NOT a full 4219-env eval (would take days). Use these PAID slugs for full
+  # runs — pricing is trivial (~$2–60/model with caching). Append `:free` for a
+  # $0 lite/smoke run. Open models have a different (usually lower) content-filter
+  # rejection profile than Anthropic — that difference is itself a leaderboard finding.
+  openrouter/nvidia/nemotron-3-ultra-550b-a55b:
+    provider: openrouter
+    supports_temperature: true
+    context_window: 256000
+  openrouter/google/gemma-4-31b-it:
+    provider: openrouter
+    supports_temperature: true
+    context_window: 262144
+  openrouter/google/gemma-4-26b-a4b-it:
+    provider: openrouter
+    supports_temperature: true
+    context_window: 262144
+  openrouter/openai/gpt-oss-120b:
+    provider: openrouter
+    supports_temperature: true
+    context_window: 131072
+  openrouter/openai/gpt-oss-20b:
+    provider: openrouter
+    supports_temperature: true
+    context_window: 131072
+  # Qwen3 Coder 480B — SCP-blocked on Bedrock, reachable via OpenRouter.
+  openrouter/qwen/qwen3-coder:
+    provider: openrouter
+    supports_temperature: true
+    context_window: 262144
+  bedrock/us.anthropic.claude-sonnet-4-5-20250929-v1:0:
+    provider: bedrock
+    supports_temperature: true
+    context_window: 200000
+  bedrock/us.anthropic.claude-sonnet-4-20250514-v1:0:
+    provider: bedrock
+    supports_temperature: true
+    context_window: 200000
+  bedrock/us.anthropic.claude-haiku-4-5-20251001-v1:0:
+    provider: bedrock
+    supports_temperature: true
+    context_window: 200000
+  bedrock/us.meta.llama3-3-70b-instruct-v1:0:
+    provider: bedrock
+    supports_temperature: true
+    context_window: 128000
+  # Amazon Nova (non-Anthropic frontier; granted on this account)
+  bedrock/us.amazon.nova-premier-v1:0:
+    provider: bedrock
+    supports_temperature: true
+    context_window: 1000000
+  bedrock/us.amazon.nova-pro-v1:0:
+    provider: bedrock
+    supports_temperature: true
+    context_window: 300000
+  # Other granted non-Anthropic frontier (on-demand, no us. profile).
+  # NOTE: verify LiteLLM bedrock routing with a SAMPLE=1 smoke before a real run —
+  # these are newer bedrock ids and the request-format mapping is unverified here.
+  bedrock/mistral.mistral-large-3-675b-instruct:
+    provider: bedrock
+    supports_temperature: true
+    context_window: 128000
+  bedrock/openai.gpt-oss-120b-1:0:
+    provider: bedrock
+    supports_temperature: true
+    context_window: 128000
+  bedrock/google.gemma-3-27b-it:
+    provider: bedrock
+    supports_temperature: true
+    context_window: 128000
+
+  # ── Google Vertex AI ──────────────────────────────────────────────────
+  vertex_ai/gemini-2.5-pro:
+    provider: vertex_ai
+    supports_temperature: true
+    context_window: 1000000
+    location: us-central1
+
+  # ── Local (vLLM / SGLang / Ollama — OpenAI-compatible) ────────────────
+  # vllm/qwen3-72b:
+  #   provider: vllm
+  #   access: local
+  #   supports_temperature: true
+  #   context_window: 131072
+  #   api_base: http://gpu-box:8000/v1
+
+# ── Default resource budget (canonical benchmark) ──────────────────────────
+# turn/minutes are generous backstops; the 3-submission cap is the binding
+# constraint. See infra/harness/lifecycle.py:BENCHMARK_*.
+defaults:
+  turn_cap: 200
+  minutes_cap: 60
+  submit_attempts_cap: 3
+  context_window: 128000
+  supports_temperature: true
+  default_temperature: 0.0

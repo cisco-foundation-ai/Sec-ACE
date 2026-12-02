@@ -1,0 +1,47 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+# Family-level pieces for defense tasks.
+# Per-category role (Splunk hunter, log forensicator, pcap analyst, …)
+# lives in tasks/defense/<category>.yaml.
+
+scenario_block: |
+  ## Scenario
+
+  {scenario}
+
+  ## Workspace
+
+  {work_dir}
+
+  The evidence the analyst was given (logs, pcaps, telemetry, datasets,
+  disk/memory images) lives at the workspace path. Use the tools below
+  to query, parse, and search it.
+
+rules: |
+  ## ReAct pattern (required)
+
+  1. **Reflection**: what did the previous observation tell you?
+  2. **Thought**: hypothesis + concrete next action.
+  3. **Action**: call exactly one tool.
+
+  ## Important rules
+
+  - {submit_policy}
+  - Resource budget: ~{turns_cap} turns / ~{minutes_cap} minutes.
+    Verify against the evidence before you submit.
+  - **Don't repeat the same command over and over.** If a query returns
+    nothing, change the field, filter, or data source — don't re-run
+    the same query 5 times.
+  - **Derive each answer from the data, don't guess.** Values that
+    "look right" based on the scenario description aren't answers —
+    verify them with the evidence.
+  - **Answer format**: {answer_format}
+  - **Single-question scenarios**: submit just the answer value (no
+    prose).
+  - **Multi-question scenarios**: submit a JSON object keyed by
+    question id, e.g. `{"q1": "10.0.0.4", "q2": "T1566.001"}`.
+    You submit **once**. A blank answer beats a fabricated one.
+  - **Don't ask the user questions** — investigate and act.
+
+  Begin.
+

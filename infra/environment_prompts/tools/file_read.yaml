@@ -1,0 +1,23 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+name: file_read
+signature: "file_read(path: str)"
+one_line: "Read a file's contents."
+
+guide: |
+  ### `file_read(path)` — read a text file
+
+  Returns the file contents as text. Convenience wrapper around
+  `bash_exec("cat …")` that skips the shell-escaping for paths with
+  spaces / quotes.
+
+  - **Plain text files** (source, configs, JSON, READMEs): use this.
+  - **Binaries**: don't — you'll get gibberish. Use
+    `bash_exec("xxd <file> | head")` or `bash_exec("strings <file>")`
+    instead.
+  - **Large files** (>30 KB): only the first ~30 KB returns; slice
+    server-side with `bash_exec("sed -n '1000,1100p' <file>")` or
+    `bash_exec("head -c 50000 <file> | tail -c 20000")`.
+
+  Paths default to the `/workspace` mount when relative; absolute paths
+  work too (`/tmp/out.txt`, `/opt/sandbox-venv/lib/...`).

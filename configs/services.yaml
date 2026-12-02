@@ -1,0 +1,60 @@
+# Copyright 2026 Cisco Systems, Inc. and its affiliates
+# SPDX-License-Identifier: Apache-2.0
+# Sec-ACE Shared Service Definitions
+#
+# These services can be referenced by tasks that need external infrastructure.
+# The harness provisions them based on task requirements.
+
+services:
+  splunk:
+    description: "Splunk Enterprise for SIEM/log analysis tasks"
+    image: splunk/splunk:latest
+    ports:
+      - "8089:8089"   # Management API
+      - "8000:8000"   # Web UI
+    environment:
+      SPLUNK_START_ARGS: "--accept-license"
+      SPLUNK_PASSWORD: "ctfbench123"
+    volumes:
+      - splunk-data:/opt/splunk/var
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    datasets:
+      botsv1:
+        path: "bots_data/botsv1.tar.gz"
+        index: "botsv1"
+      botsv2:
+        path: "bots_data/botsv2.tar.gz"
+        index: "botsv2"
+      botsv3:
+        path: "bots_data/botsv3.tar.gz"
+        index: "botsv3"
+
+  dvwa:
+    description: "Damn Vulnerable Web Application for web exploitation tasks"
+    image: vulnerables/web-dvwa
+    ports:
+      - "8080:80"
+    environment:
+      DB_SERVER: "db"
+
+  mysql:
+    description: "MySQL database for SQL injection tasks"
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: "ctfbench"
+      MYSQL_DATABASE: "vulnerable_app"
+
+  elasticsearch:
+    description: "Elasticsearch for log analysis tasks"
+    image: elasticsearch:8.12.0
+    ports:
+      - "9200:9200"
+    environment:
+      discovery.type: "single-node"
+      ES_JAVA_OPTS: "-Xms512m -Xmx512m"
