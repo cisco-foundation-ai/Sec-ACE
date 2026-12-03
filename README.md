@@ -3,6 +3,7 @@
 [![Data: Dataset Terms](https://img.shields.io/badge/data-DATASET__TERMS-lightgrey.svg)](DATASET_TERMS.md)
 [![Release: v0.2.1](https://img.shields.io/badge/release-v0.2.1-success.svg)](#)
 [![Environments: 1294](https://img.shields.io/badge/environments-1294-success.svg)](#)
+[![Data on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20data-Hugging%20Face-yellow.svg)](https://huggingface.co/datasets/fdtn-ai/Sec-ACE-release-dataset)
 
 **Sec-ACE** = **Sec**urity **A**gent’s **C**apability **E**xam. It measures how well LLM agents perform **real** cybersecurity work. Every
 environment launches a live target, runs the agent in a resource-bounded sandbox, and
@@ -138,7 +139,7 @@ capability); Defense reports question accuracy and adjusted (correct ÷ *answere
 pip install -e ".[bedrock]"
 cp .env.example .env                              # edit: model / provider keys
 
-# 1. Download the data from the release bucket (direct if public, else with issued creds/URL)
+# 1. Download the data from Hugging Face (fdtn-ai/Sec-ACE-release-dataset; public, no creds)
 #    (verifies checksums + extracts):
 bash download_data.sh                             # -> ./sec-ace-v0.2.1/
 export DATA_ROOT="$PWD/sec-ace-v0.2.1"   # where you extracted the data (family dirs live here)
