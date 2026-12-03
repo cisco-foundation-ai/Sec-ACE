@@ -13,7 +13,7 @@ caps:
 official_repo: https://github.com/splunk/botsv3
 server:
   local_image: soc-bench-splunk:bots3
-  registry_image: ghcr.io/cisco-foundation-ai/sec-ace/splunk-bots:bots-v1-v3
+  registry_image: ghcr.io/cisco-foundation-ai/sec-ace/defense/splunk-bots/splunk:v0.2.1
   ports:
     - 18089
     - 18000
