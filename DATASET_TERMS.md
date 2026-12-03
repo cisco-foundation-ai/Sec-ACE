@@ -17,7 +17,7 @@ exploit/pentesting scenarios, defensive/SOC investigation scenarios, and
 security code-patching tasks) collected from publicly available sources for the
 purpose of evaluating AI agents. Cisco Systems, Inc. is **not** the author or
 owner of the underlying third-party challenge content; it has curated,
-packaged, and annotated that content into a benchmark.
+packaged, and annotated that content into a benchmark. The curated dataset is distributed as a versioned archive from the official Sec-ACE release bucket; these terms (together with the per-environment upstream licenses in Section 3) govern its use regardless of how a copy was obtained.
 
 ## 2. How the dataset may be used
 

@@ -43,7 +43,7 @@ cannot be shipped as public images.
 
 ## Upstream images — pin the versions
 
-The 208 `upstream-recipe` envs reference **37 distinct** upstream images. The exact
+The 208 `upstream-recipe` envs reference **36 distinct** upstream images. The exact
 list is in `image_sourcing.json`; the reproducibility concern is the **unpinned** ones.
 
 **Pinned (26 distinct) — good.** All Vulhub targets are pinned to a specific version,

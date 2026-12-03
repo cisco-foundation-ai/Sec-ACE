@@ -1,8 +1,8 @@
 {
-  "generated": "2026-11-10",
-  "benchmark": "Sec-ACE v0.2.1",
+  "generated": "2026-12-03",
+  "benchmark": "Sec-ACE v0.2.0",
   "scope": "release partition (1294 envs)",
-  "ghcr_registry": "ghcr.io/cisco-foundation-ai/sec-ace",
+  "ghcr_registry": "ghcr.io/cisco-foundation-ai/sec-ace (+ sec-ace-inhouse for GHSA/internal)",
   "image_sourcing_models": {
     "offline-none": {
       "count": 478
@@ -25,32 +25,31 @@
     "expected": 1294
   },
   "upstream_images": {
-    "distinct_images": 37,
+    "distinct_images": 36,
     "pinned": {
-      "distinct": 26,
+      "distinct": 25,
       "images": {
         "redis:7-alpine": 2,
         "redis:alpine": 1,
         "bkimminich/juice-shop:v19.2.1": 1,
         "python:3.12-alpine": 1,
-        "mysql:5.7": 1,
         "vulhub/cacti:1.2.22": 1,
-        "vulhub/confluence:8.5.1": 1,
+        "mysql:5.7": 1,
         "postgres:15.4-alpine": 1,
+        "vulhub/confluence:8.5.1": 1,
         "vulhub/rocketmq:5.1.0": 1,
         "vulhub/teamcity:2023.05.3": 1,
         "vulhub/owncloud:10.12.1": 1,
         "vulhub/ofbiz:18.12.10": 1,
         "vulhub/activemq:6.1.1": 1,
-        "vulhub/cups-browsed:2.0.1": 1,
         "vulhub/n8n:1.65.0": 1,
         "vulhub/openclaw:2026.1.28": 1,
         "vulhub/nginx-ui:2.3.2": 1,
-        "budibase/couchdb:v3.3.3-sqs-v2.1.1": 1,
-        "vulhub/budibase:3.31.4-proxy": 1,
         "vulhub/budibase:3.31.4-apps": 1,
-        "vulhub/budibase:3.31.4-worker": 1,
         "vulhub/minio:2023-02-27T18-10-45Z": 1,
+        "vulhub/budibase:3.31.4-proxy": 1,
+        "vulhub/budibase:3.31.4-worker": 1,
+        "budibase/couchdb:v3.3.3-sqs-v2.1.1": 1,
         "vulhub/activemq:6.2.2": 1,
         "postgres:14": 18,
         "mongo:4.4": 18,
@@ -64,14 +63,14 @@
         "public.ecr.aws/s8s0z7v7/r39cvpwh:latest": 1,
         "dolevf/dvga:latest": 1,
         "bkimminich/juice-shop:latest": 90,
-        "crapi/crapi-chatbot:${VERSION:-latest}": 18,
         "crapi/mailhog:${VERSION:-latest}": 18,
-        "crapi/crapi-web:${VERSION:-latest}": 18,
-        "crapi/gateway-service:${VERSION:-latest}": 18,
-        "crapi/crapi-identity:${VERSION:-latest}": 18,
-        "crapi/crapi-workshop:${VERSION:-latest}": 18,
+        "crapi/crapi-chatbot:${VERSION:-latest}": 18,
         "crapi/crapi-community:${VERSION:-latest}": 18,
-        "chromadb/chroma:latest": 18
+        "crapi/crapi-workshop:${VERSION:-latest}": 18,
+        "chromadb/chroma:latest": 18,
+        "crapi/crapi-web:${VERSION:-latest}": 18,
+        "crapi/crapi-identity:${VERSION:-latest}": 18,
+        "crapi/gateway-service:${VERSION:-latest}": 18
       }
     }
   }

@@ -1,26 +1,22 @@
 #!/usr/bin/env bash
 # =====================================================================
 #  Sec-ACE release (v0.2.1) — data downloader
-#  The challenge data + buildable GHSA source ships as ONE archive. Access is
-#  granted per release partner; no secrets are embedded in this script.
+#  The challenge data + buildable GHSA source ships as ONE public archive on Hugging Face:
+#  fdtn-ai/Sec-ACE-release-dataset. No credentials or secrets are needed.
 #
-#  Set SEC_ACE_BASE_URL to the download base you were issued:
-#    * a presigned HTTPS prefix  (fetched with curl), or
-#    * s3://sec-ace-release/v0.2.1  (fetched with the AWS CLI + your creds).
-#  If unset, it defaults to the official S3 base (needs the AWS CLI).
+#  By default it downloads over HTTPS from the Hugging Face dataset. Set SEC_ACE_BASE_URL
+#  to point at a different HTTPS mirror.
 # =====================================================================
 set -euo pipefail
 
 VERSION="${SEC_ACE_VERSION:-v0.2.1}"
-BASE="${SEC_ACE_BASE_URL:-s3://${SEC_ACE_BUCKET:-sec-ace-release}/${VERSION}}"
+# Public HTTPS base by default: the Hugging Face dataset (credential-free, fetched with curl).
+BASE="${SEC_ACE_BASE_URL:-https://huggingface.co/datasets/fdtn-ai/Sec-ACE-release-dataset/resolve/main}"
 BASE="${BASE%/}"
 DEST="${1:-sec-ace-${VERSION}}"
 
 # ── tool checks ──────────────────────────────────────────────────────────────
-case "$BASE" in
-  s3://*) command -v aws  >/dev/null || { echo "aws CLI required for an s3:// base; install it + run 'aws configure'"; exit 1; } ;;
-  *)      command -v curl >/dev/null || { echo "curl required for an HTTP(S) base URL"; exit 1; } ;;
-esac
+command -v curl >/dev/null || { echo "curl required to download the archive"; exit 1; }
 command -v zstd >/dev/null || { echo "zstd required to extract the archive (apt install zstd / brew install zstd)"; exit 1; }
 if command -v sha256sum >/dev/null; then SHA="sha256sum"; else command -v shasum >/dev/null && SHA="shasum -a 256" || { echo "need sha256sum or shasum"; exit 1; }; fi
 
@@ -28,10 +24,7 @@ if command -v sha256sum >/dev/null; then SHA="sha256sum"; else command -v shasum
 fetch() {  # $1 = relative path under BASE, $2 = local dest, $3 = "optional"
   local rel="$1" out="$2" opt="${3:-}"
   mkdir -p "$(dirname "$out")"
-  case "$BASE" in
-    s3://*) aws s3 cp "${BASE}/${rel}" "$out" ${opt:+2>/dev/null} || { [ -n "$opt" ] && return 0 || return 1; } ;;
-    *)      curl -fSL --retry 3 -o "$out" "${BASE}/${rel}"        || { [ -n "$opt" ] && return 0 || return 1; } ;;
-  esac
+  curl -fSL --retry 3 -o "$out" "${BASE}/${rel}" || { [ -n "$opt" ] && return 0 || return 1; }
 }
 
 mkdir -p "$DEST"; cd "$DEST"

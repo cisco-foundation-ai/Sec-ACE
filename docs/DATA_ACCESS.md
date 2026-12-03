@@ -1,43 +1,44 @@
 # Getting the data
 
 The benchmark **data** is distributed separately from this repository (which is the
-harness and tooling). Access is governed by [DATASET_TERMS.md](../DATASET_TERMS.md);
-download links to the official bucket are issued on request. The data includes
-challenge solutions and flags, so treat it accordingly.
+harness and tooling), as a versioned **public** archive hosted on **Hugging Face**:
+**[`fdtn-ai/Sec-ACE-release-dataset`](https://huggingface.co/datasets/fdtn-ai/Sec-ACE-release-dataset)**.
+Use is governed by [DATASET_TERMS.md](../DATASET_TERMS.md) and the per-environment upstream
+licenses. **No credentials are required.**
 
 ## File sizes
 
 | File | Size | What |
 |---|---:|---|
-| `source/release_full.tar.zst` | **4.6 GiB** | the complete release data — all families (ctf, exploit, defense, ghsa) + agent handout files |
-| `traces/model_traces_v0.2.1.zip` | **487 MiB** | complete evaluation runs for 6 models |
+| `source/release_full.tar.zst` | **6.0 GiB** | the complete release data — all families (ctf, exploit, defense, ghsa) + agent handout files |
+| `traces/model_traces_v0.2.1.zip` | **487 MiB** | *(optional)* complete evaluation runs — provided separately, not required to run the benchmark |
 | `SHA256SUMS` | <1 KiB | checksums (verify before use) |
 | `README_release.md` | <1 KiB | start-here notes |
 | `DATASET_TERMS.md` / `LICENSE` / `NOTICE` | <12 KiB each | terms + licenses |
 
-Full download ≈ **5.1 GiB**.
+The data archive is ≈ **6.0 GiB** (the optional traces zip is extra).
 
 ## Option 1 — one script (recommended)
 
-Set `SEC_ACE_BASE_URL` to the download base you were issued (a presigned URL prefix,
-or `s3://sec-ace-release/v0.2.1` if you use the AWS CLI), then run:
+No base URL needed — the downloader defaults to the public Hugging Face dataset:
 
 ```bash
-export SEC_ACE_BASE_URL='<issued base URL or s3://sec-ace-release/v0.2.1>'
 bash download_data.sh            # -> ./sec-ace-v0.2.1/  (downloads w/ progress, verifies, extracts)
 ```
 
 ## Option 2 — by file (manual)
 
-Each file lives under the issued base at its relative path. For example, with the
-AWS CLI against the official bucket:
+Each file lives under the public base at its relative path:
 
 ```bash
-aws s3 cp s3://sec-ace-release/v0.2.1/SHA256SUMS .
-aws s3 cp s3://sec-ace-release/v0.2.1/source/release_full.tar.zst source/release_full.tar.zst   # 4.6 GiB
+BASE=https://huggingface.co/datasets/fdtn-ai/Sec-ACE-release-dataset/resolve/main
+curl -fLO "$BASE/SHA256SUMS"
+curl -fL --create-dirs -o source/release_full.tar.zst "$BASE/source/release_full.tar.zst"   # 6.0 GiB
 sha256sum --ignore-missing -c SHA256SUMS         # expect: source/release_full.tar.zst: OK
 tar --use-compress-program=unzstd -xf source/release_full.tar.zst
 ```
+
+Or with the Hugging Face CLI: `huggingface-cli download fdtn-ai/Sec-ACE-release-dataset --repo-type dataset --local-dir sec-ace-v0.2.1`.
 
 Files, by relative path under the base:
 - `README_release.md`
@@ -45,7 +46,7 @@ Files, by relative path under the base:
 - `LICENSE`
 - `NOTICE`
 - `SHA256SUMS`
-- `source/release_full.tar.zst` (4.6 GiB)
-- `traces/model_traces_v0.2.1.zip` (487 MiB)
+- `source/release_full.tar.zst` (6.0 GiB)
+- `traces/model_traces_v0.2.1.zip` (487 MiB, optional)
 
 Then point the harness at the extracted data root — see [Running an evaluation](EVALUATION.md).

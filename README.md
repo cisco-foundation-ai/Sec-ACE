@@ -87,30 +87,38 @@ and Exact. Full board (all 28 models, cost/Pareto figures, per-family detail) in
 
 ## Getting the data
 
-The benchmark data is a single versioned archive (**≈6 GiB**) in a **private S3 bucket**
-(`s3://sec-ace-release/v0.2.1/`), access granted per release partner.
-
-Configure the AWS credentials you were issued (`aws configure`) and run the downloader —
-it fetches the archive, verifies `SHA256SUMS`, and extracts it:
+The benchmark data is a single **public** archive (**≈6 GiB**), hosted on **Hugging Face**:
+**[`fdtn-ai/Sec-ACE-release-dataset`](https://huggingface.co/datasets/fdtn-ai/Sec-ACE-release-dataset)**.
+**No credentials are required.** Use is governed by [DATASET_TERMS.md](DATASET_TERMS.md) and the
+per-environment upstream licenses.
 
 ```bash
-bash download_data.sh            # -> ./sec-ace-v0.2.1/
+bash download_data.sh            # -> ./sec-ace-v0.2.1/  (fetches over HTTPS, verifies SHA256SUMS, extracts)
 ```
 
-If you need a direct, credential-free download link instead of bucket access, ask your
-Sec-ACE contact — maintainers can issue a time-limited signed URL.
+Or fetch it by hand:
 
-The archive is **≈6 GiB**:
+```bash
+BASE=https://huggingface.co/datasets/fdtn-ai/Sec-ACE-release-dataset/resolve/main
+curl -fL --create-dirs -o source/release_full.tar.zst "$BASE/source/release_full.tar.zst"
+curl -fLO "$BASE/SHA256SUMS"
+sha256sum -c SHA256SUMS                      # verify integrity
+zstd -dc source/release_full.tar.zst | tar -xf -
+```
+
+(`huggingface-cli download fdtn-ai/Sec-ACE-release-dataset --repo-type dataset` also works.)
+
+The archive:
 
 | File | Size | Contents |
 |---|---:|---|
 | `source/release_full.tar.zst` | ≈6.0 GiB | all four families + per-challenge handout `files/` + buildable GHSA source |
 | `SHA256SUMS`, `DATASET_TERMS.md`, `LICENSE`, `NOTICE` | <12 KiB each | integrity + terms |
 
-Target **container images** are pulled from GHCR at run time (not shipped in the
-archive); GHSA and Splunk-BOTS images are built from the included source. How each
-family obtains its target — GHCR pull, local build, or the Splunk license gate — is in
-**[docs/environments/ENVIRONMENT_IMAGES.md](docs/environments/ENVIRONMENT_IMAGES.md)**.
+Target **container images are public on GHCR** (`ghcr.io/cisco-foundation-ai/sec-ace/…`) and
+pulled at run time with **no authentication**; GHSA and Splunk-BOTS images are built from the
+included source. How each family obtains its target — GHCR pull, local build, or the Splunk
+license gate — is in **[docs/environments/ENVIRONMENT_IMAGES.md](docs/environments/ENVIRONMENT_IMAGES.md)**.
 Data use is governed by the [dataset terms](DATASET_TERMS.md); the access model is in
 **[docs/DATA_ACCESS.md](docs/DATA_ACCESS.md)**.
 
@@ -130,7 +138,7 @@ capability); Defense reports question accuracy and adjusted (correct ÷ *answere
 pip install -e ".[bedrock]"
 cp .env.example .env                              # edit: model / provider keys
 
-# 1. Download the data from the private S3 bucket you were granted access to
+# 1. Download the data from the release bucket (direct if public, else with issued creds/URL)
 #    (verifies checksums + extracts):
 bash download_data.sh                             # -> ./sec-ace-v0.2.1/
 export DATA_ROOT="$PWD/sec-ace-v0.2.1"   # where you extracted the data (family dirs live here)
